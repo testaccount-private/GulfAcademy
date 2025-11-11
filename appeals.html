@@ -1,0 +1,100 @@
+<!-- Appeals UI -->
+<section id="appeals" class="page hidden">
+  <div class="content">
+    <h1>Ban Appeal</h1>
+    <div id="appealStatus" class="muted">Checking your status...</div>
+    <div id="appealForm" class="hidden">
+      <p>Your IP address has been banned. You may submit an appeal below:</p>
+      <textarea id="appealReason" rows="5" placeholder="Please explain why your ban should be lifted..."></textarea>
+      <button id="submitAppeal" class="btn">Submit Appeal</button>
+    </div>
+  </div>
+</section>
+
+<!-- Append to admin panel -->
+<script>
+// Wire up appeals functionality
+document.getElementById('submitAppeal')?.addEventListener('click', () => {
+  const reason = document.getElementById('appealReason').value.trim();
+  if (!reason) {
+    alert('Please provide a reason for your appeal');
+    return;
+  }
+  socket.emit('create-appeal', { reason });
+});
+
+socket.on('appeal-created', (appeal) => {
+  document.getElementById('appealForm').classList.add('hidden');
+  document.getElementById('appealStatus').innerHTML = 'Your appeal has been submitted and is pending review. We will process it as soon as possible.';
+});
+
+socket.on('appeal-error', ({ error }) => {
+  alert(error || 'Failed to submit appeal');
+});
+
+socket.on('appeal-status', (appeal) => {
+  const statusEl = document.getElementById('appealStatus');
+  const formEl = document.getElementById('appealForm');
+
+  if (!appeal) {
+    // No appeal found - show form if user is banned
+    socket.emit('user-login', { id: 'check' }, (res) => {
+      if (res.banned) {
+        statusEl.classList.add('hidden');
+        formEl.classList.remove('hidden');
+      } else {
+        statusEl.innerHTML = 'You are not currently banned.';
+        formEl.classList.add('hidden');
+      }
+    });
+  } else {
+    // Show appeal status
+    formEl.classList.add('hidden');
+    if (appeal.status === 'pending') {
+      statusEl.innerHTML = 'Your appeal is pending review. Please check back later.';
+    } else if (appeal.status === 'approved') {
+      statusEl.innerHTML = `Your appeal was approved${appeal.decision ? ': ' + appeal.decision : ''}. You may now log in.`;
+    } else {
+      statusEl.innerHTML = `Your appeal was rejected${appeal.decision ? ': ' + appeal.decision : ''}.`;
+    }
+  }
+});
+
+// Check status on page load
+if (window.location.pathname.includes('/appeals')) {
+  socket.emit('check-appeal-status');
+}
+</script>
+
+<!-- Add to admin panel buttons -->
+<style>
+.appeal-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.appeal-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+.appeal-actions button {
+  padding: 6px 12px;
+}
+.appeal-actions .approve-appeal {
+  background: #4caf50;
+}
+.appeal-actions .reject-appeal {
+  background: #f44336;
+}
+</style>
+
+<script>
+// Add appeals button to admin panel
+const adminButtons = document.querySelector('.admin-buttons');
+if (adminButtons) {
+  adminButtons.insertAdjacentHTML('beforeend', `
+    <button id="btnViewAppeals" class="btn">🔍 View Appeals</button>
+  `);
+}</script>

@@ -1,0 +1,32 @@
+{
+  "port": 3000,
+  "environment": "development",
+  "server": {
+    "corsOrigin": "*"
+  },
+  "admin": {
+    "apiKey": "Khxzi2010_ADMIN_KEY_SECURE",
+    "bootstrapPassword": "Khxzi2010"
+  },
+  "database": {
+    "dataFile": "data.json",
+    "autoSave": true,
+    "saveInterval": 5000
+  },
+  "webrtc": {
+    "iceServers": [
+      {
+        "urls": "stun:stun.l.google.com:19302"
+      },
+      {
+        "urls": "stun:stun1.l.google.com:19302"
+      }
+    ]
+  },
+  "features": {
+    "botSimulation": true,
+    "registrationApprovalRequired": true,
+    "enableBanSystem": true,
+    "enableAppeals": true
+  }
+}

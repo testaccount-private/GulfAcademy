@@ -1,0 +1,4079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gulf Academy — Academy al Khaleej</title>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Socket.io client (served from server) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    /* Theme variables */
+    :root {
+      --primary: #1e88e5;
+      --accent: #42a5f5;
+      --text: #ffffff;
+      --text-muted: rgba(255,255,255,0.7);
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --surface-hover: #2d2d2d;
+      --border: rgba(255,255,255,0.1);
+      --card-bg: #1e1e1e;
+      --input-bg: #2d2d2d;
+      --header-bg: #1a1a1a;
+      --success: #4caf50;
+      --danger: #f44336;
+      --shadow: rgba(0,0,0,0.2);
+    }
+
+    /* Theme variants */
+    .theme-purple {
+      --primary: #9c27b0;
+      --accent: #e040fb;
+      --bg: #1a1017;
+      --surface: #261a26;
+      --surface-hover: #2d1f2d;
+      --card-bg: #2d1f2d;
+      --input-bg: #382d38;
+      --header-bg: #1f141f;
+    }
+
+    .theme-white {
+      --primary: #2196f3;
+      --accent: #1976d2;
+      --text: #000000;
+      --text-muted: rgba(0,0,0,0.6);
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --surface-hover: #f0f0f0;
+      --border: rgba(0,0,0,0.1);
+      --card-bg: #ffffff;
+      --input-bg: #f5f5f5;
+      --header-bg: #ffffff;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    .theme-blackred {
+      --primary: #f44336;
+      --accent: #d32f2f;
+      --bg: #000000;
+      --surface: #1a1a1a;
+      --surface-hover: #2d2d2d;
+      --card-bg: #1a1a1a;
+      --input-bg: #2d2d2d;
+      --header-bg: #0a0a0a;
+    }
+
+    .theme-darkblue {
+      --primary: #3949ab;
+      --accent: #1a237e;
+      --bg: #0a0a1a;
+      --surface: #151524;
+      --surface-hover: #1a1a2d;
+      --card-bg: #1a1a2d;
+      --input-bg: #202035;
+      --header-bg: #0d0d1a;
+    }
+
+    /* Apply theme colors globally */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* Header styling */
+    .topbar {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+
+    /* Cards and panels */
+    .card, .panel, .modal-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    /* Inputs and form elements */
+    input, select, textarea {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background-color: var(--accent);
+    }
+
+    .btn.danger {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Chat elements */
+    .chat-bubble {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .chat-bubble.sent {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Notifications */
+    .goal-notif {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    /* Stats and cards */
+    .stat-box, .leader-card, .user-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .stat-box:hover, .leader-card:hover, .user-card:hover {
+      background-color: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Profile elements */
+    .profile-header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--header-bg);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Links */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Formation / pitch helpers */
+    .pitch { position: relative; background-size: cover; background-position: center; }
+    .field-player { position: absolute; transform: translate(-50%, -50%); width: 120px; text-align: center; cursor: grab; user-select: none; }
+    .field-player .fp-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.9); display: block; margin: 0 auto 6px; }
+    .field-player .fp-name { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.6); font-size: 0.95rem; }
+    .field-player .pos-slot-hint { font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 400; margin-top:4px; }
+    .field-player .pos-tag { display:block; margin-top:6px; font-size:0.75rem; color: #222; background: #fff; padding:2px 6px; border-radius:8px; }
+    .field-player.slot.invalid { animation: shake 0.5s; }
+    @keyframes shake { 0%{transform:translate(-50%,-50%) translateX(0);}25%{transform:translate(-50%,-50%) translateX(-6px);}50%{transform:translate(-50%,-50%) translateX(6px);}75%{transform:translate(-50%,-50%) translateX(-4px);}100%{transform:translate(-50%,-50%) translateX(0);} }
+    /* Improve bench and available layout */
+    .available-players, .bench { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; align-items:flex-start; }
+
+    /* Notification badge */
+    .notif-bell { position: relative; margin-left: 12px; cursor: pointer; }
+    .notif-count { position: absolute; top: -6px; right: -8px; background: #e53935; color: white; width: 20px; height: 20px; border-radius: 50%; display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700; }
+    .dm-badge { background: #ff3b30; color: white; padding: 2px 6px; border-radius: 12px; font-weight:700; font-size:0.75rem; margin-left:6px; }
+    .goal-notif.clickable { cursor: pointer; }
+
+  /* Appeals styles */
+  #appealForm {
+    margin-top: 20px;
+  }
+  #appealReason {
+    width: 100%;
+    min-height: 120px;
+    margin: 12px 0;
+    padding: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: inherit;
+    resize: vertical;
+  }
+  .appeal-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .appeal-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+  .appeal-actions button {
+    padding: 6px 12px;
+  }
+  .appeal-actions .approve-appeal {
+    background: #4caf50;
+  }
+  .appeal-actions .reject-appeal {
+    background: #f44336;
+  }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <img id="logo" src="/assets/logo.png" alt="Gulf Academy" onerror="this.style.display='none'">
+    <div class="title">
+      <div class="arabic" data-i18n="common.title.ar">أكاديمية الخليج</div>  
+      <div class="english" data-i18n="common.title.en">Gulf Academy</div>
+    </div>
+  <div id="userMini" class="user-mini hidden"></div>
+  <div id="notifBell" class="notif-bell" title="Notifications" onclick="openNotifications()">🔔<div id="notifCount" class="notif-count hidden">0</div></div>
+  <button id="settingsBtn" class="btn" style="margin-left: 8px;">⚙️</button>
+  </header>
+
+  <main id="app">
+    <!-- LOGIN / REGISTER -->
+    <section id="page-login" class="page">
+      <div class="card auth-card">
+        <h2>Welcome to Gulf Academy</h2>
+        <form id="loginForm">
+          <input id="loginUsername" data-i18n-placeholder="auth.username" required />
+          <input id="loginPassword" type="password" data-i18n-placeholder="auth.password" required />
+          <label class="checkbox">
+            <input id="stayLogged" type="checkbox" /> 
+            <span data-i18n="auth.stayLogged">Stay logged in</span>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn primary" data-i18n="auth.login">Login</button>
+            <button id="showRegister" type="button" class="btn" data-i18n="auth.register">Register</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="page-home" class="page hidden">
+      <div class="home-grid">
+        <div class="left-col">
+          <div class="panel user-info">
+            <img id="profileAvatar" class="avatar" src="/assets/logo.png" alt="avatar" onerror="this.src='/assets/default-avatar.png'" />
+            <div>
+              <div id="profileName" class="name"></div>
+              <div id="profileRole" class="role"></div>
+              <div class="xpbar-wrap">
+                <div id="xpBar" class="xpbar"><div id="xpFill"></div></div>
+                <div id="xpLabel" class="xplabel"></div>
+              </div>
+            </div>
+          </div>
+
+            <div class="panel big-buttons">
+            <button class="big-btn" data-nav="stats" data-i18n="nav.stats">🏆 Stats</button>
+            <button class="big-btn" data-nav="leaderboard" data-i18n="nav.leaderboard">🥇 Leaderboard</button>
+            <button class="big-btn" data-nav="compare" data-i18n="nav.compare">⚔️ Compare</button>
+            <button class="big-btn" data-nav="users" data-i18n="nav.players">👥 Players</button>
+            <button class="big-btn" data-nav="formation" data-i18n="nav.formation">🧩 Formation</button>
+            <button class="big-btn" data-nav="chat" data-i18n="nav.chat">💬 Chat</button>
+            <button class="big-btn" data-nav="vc" data-i18n="nav.vc">🎙️ VC</button>
+            <button id="btnMyProfile" class="big-btn" data-nav="myprofile" data-i18n="nav.myProfile">👤 My Profile</button>
+            <button id="btnAdmin" class="big-btn hidden" data-nav="admin" data-i18n="nav.admin">🛡️ Admin</button>
+          </div>
+        </div>
+
+        <div class="right-col">
+          <div class="panel activity-feed">
+            <h3 data-i18n="activity.title">Live Activity</h3>
+            <div id="feedList" class="feedList"></div>
+          </div>
+
+          <div class="panel recent">
+            <h3 data-i18n="actions.title">Quick Actions</h3>
+            <div class="row">
+              <button id="quickGoal" class="btn" data-i18n="actions.addGoal">+ Add Goal</button>
+              <button id="quickAssist" class="btn" data-i18n="actions.addAssist">+ Add Assist</button>
+              <button id="exportData" class="btn" data-i18n="actions.exportData">Export Data</button>
+            </div>
+            <small data-i18n="common.academyDays">Academy Days: <b>Thursday & Friday</b> — Match day gives 2× XP</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="page-stats" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home" data-i18n="common.back">← Back</button>
+          <h2 data-i18n="stats.title">Stats</h2>
+          <div class="actions">
+            <button id="addGoalBtn" class="btn" data-i18n="stats.addGoal">+ Goal</button>
+            <button id="addAssistBtn" class="btn" data-i18n="stats.addAssist">+ Assist</button>
+          </div>
+        </div>
+        <div id="statsList"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="page-leaderboard" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home">← Back</button>
+          <h2>Leaderboard</h2>
+        </div>
+        <div id="leaderboardList"></div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section id="page-compare" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home">← Back</button>
+          <h2>Compare Players</h2>
+        </div>
+        <div class="compare-grid">
+          <select id="compareA"></select>
+          <select id="compareB"></select>
+          <button id="doCompare" class="btn">Compare</button>
+        </div>
+        <div id="compareResult"></div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="page-users" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home">← Back</button>
+          <h2>Players</h2>
+        </div>
+        <div id="usersList"></div>
+      </div>
+    </section>
+
+    <!-- MY PROFILE -->
+    <section id="page-myprofile" class="page hidden">
+      <div class="panel">
+          <div class="panel-head">
+            <button class="btn back" data-back="home">← Back</button>
+            <h2>My Profile</h2>
+          </div>
+
+          <div class="profile-page">
+            <div class="profile-banner">
+              <img src="/assets/logo.png" alt="Football Field" class="banner-img">
+              <div class="profile-photo-container">
+                <img id="myprofileAvatar" src="/assets/default-avatar.png" alt="Profile Photo" 
+                     class="profile-photo">
+                <div class="profile-photo-overlay">Change Photo</div>
+                <input id="myprofileAvatarInput" type="file" accept="image/*" class="profile-photo-input" />
+              </div>
+            </div>
+
+            <div class="profile-content">
+              <h1 class="profile-username">Username</h1>
+              
+              <div class="profile-stats">
+                <div class="stat">
+                  <span class="stat-number">1</span>
+                  <span class="stat-label">Level</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number" id="displayOVR">-</span>
+                  <span class="stat-label">OVR</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">-</span>
+                  <span class="stat-label">Position</span>
+                </div>
+              </div>
+
+              <form id="myProfileForm">
+                <div class="form-block">
+                  <h2>Basic Information</h2>
+                  <div class="form-row">
+                    <label>Username</label>
+                    <input id="p_username" required type="text" />
+                  </div>
+                  <div class="form-row">
+                    <label>Password</label>
+                    <input id="p_password" type="password" />
+                    <span class="help-text">Leave blank to keep current password</span>
+                  </div>
+                </div>
+
+                <div class="form-block">
+                  <h2>Player Details</h2>
+                  <div class="form-row">
+                    <label>Position</label>
+                    <input id="p_position" type="text" />
+                  </div>
+                  <div class="form-row">
+                    <label>Jersey Number</label>
+                    <input id="p_jersey" type="number" min="0" />
+                  </div>
+                  <div class="form-row">
+                    <label>Overall Rating (OVR)</label>
+                    <input id="p_ovr" type="number" min="0" max="999" />
+                  </div>
+                  <div class="form-row">
+                    <label>Avatar URL</label>
+                    <input id="p_avatar" type="text" placeholder="/assets/logo.png" />
+                  </div>
+                </div>
+
+                <div class="button-group">
+                  <button type="submit" class="save-btn">Save Changes</button>
+                  <button type="button" id="deleteAccount" class="delete-btn">Delete Account</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section id="page-formation" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home">← Back</button>
+          <h2>Formation</h2>
+        </div>
+        <div class="formation-area" style="display:flex;gap:12px;align-items:flex-start;">
+          <div id="pitch" class="pitch" style="flex:1; min-height:520px; background-image: url('/assets/Football Field.png'); background-size: cover; background-position:center; position:relative;"></div>
+
+          <aside class="formation-sidebar" style="width:320px;">
+            <div class="sidebar-section">
+              <h4>Available Players</h4>
+              <div id="availablePlayers" class="available-players"></div>
+            </div>
+
+            <div class="sidebar-section">
+              <h4>Substitutes (Sidebar)</h4>
+              <div id="bench" class="bench" style="max-height:440px; overflow:auto; border-left:1px solid rgba(0,0,0,0.04); padding-left:8px;"></div>
+            </div>
+
+            <div class="sidebar-section">
+              <label><input id="enablePositionLimits" type="checkbox" /> Enforce Position Limits</label>
+              <div id="positionLimitsConfig" style="margin-top:8px;">
+                <small>Set max allowed per position (empty = no limit)</small>
+                <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+                  <select id="posLimitSelect">
+                    <option value="GK">GK</option>
+                    <option value="CB">CB</option>
+                    <option value="LB">LB</option>
+                    <option value="RB">RB</option>
+                    <option value="LWB">LWB</option>
+                    <option value="RWB">RWB</option>
+                    <option value="CM">CM</option>
+                    <option value="CDM">CDM</option>
+                    <option value="CAM">CAM</option>
+                    <option value="LM">LM</option>
+                    <option value="RM">RM</option>
+                    <option value="LW">LW</option>
+                    <option value="RW">RW</option>
+                    <option value="ST">ST</option>
+                    <option value="CF">CF</option>
+                  </select>
+                  <input id="posLimitValue" type="number" min="0" placeholder="max" style="width:70px" />
+                  <button id="posLimitAdd" class="btn">Add</button>
+                </div>
+                <div id="posLimitsList" style="margin-top:8px;font-size:0.9rem;"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="row">
+          <button id="best11" class="btn">Auto Best 11</button>
+          <button id="exportFormation" class="btn">Export Formation</button>
+          <button id="saveFormationBtn" class="btn">Save Formation</button>
+          <button id="sendFormationChat" class="btn">Send Formation to Chat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="page-chat" class="page hidden">
+      <div class="panel chat-panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home" data-i18n="common.back">← Back</button>
+          <h2 data-i18n="chat.publicChat">Public Chat</h2>
+        </div>
+        <div id="chatBox" class="chatBox"></div>
+        <div class="chat-controls">
+          <input id="chatInput" data-i18n-placeholder="chat.message" placeholder="Message..." />
+          <input id="chatFile" type="file" accept="image/*,audio/*" style="display:none" />
+          <button id="attachBtn" class="btn" data-i18n-title="chat.attach" title="Attach">📎</button>
+          <button id="recordBtn" class="btn" data-i18n-title="chat.record" title="Record">🎤</button>
+          <button id="sendChat" class="btn" data-i18n="chat.send">Send</button>
+          <button id="createPoll" class="btn" data-i18n-title="chat.createPoll" title="Create Poll">📊 Poll</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VC -->
+    <section id="page-vc" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home">← Back</button>
+          <h2>Voice / Video Calls</h2>
+        </div>
+        <div class="vc-controls">
+          <input id="roomIdInput" placeholder="Room ID (leave empty to create)" />
+          <label style="margin-left:8px"><input type="radio" name="vcMode" value="voice" checked /> Voice Call</label>
+          <label style="margin-left:8px"><input type="radio" name="vcMode" value="video" /> Video Call</label>
+          <button id="createRoom" class="btn" style="margin-left:8px">Create / Join Room</button>
+          <button id="copyRoomLink" class="btn hidden" title="Copy room link">Copy Link</button>
+          <button id="leaveRoom" class="btn danger hidden">Leave Room</button>
+        </div>
+        <div id="videoGrid" class="videoGrid"></div>
+        <div id="audioList" class="audioList" style="display:none; padding:8px;"></div>
+      </div>
+    </section>
+
+      <!-- ADMIN -->
+    <section id="page-admin" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="home" data-i18n="common.back">← Back</button>
+          <h2 data-i18n="admin.title">Admin Panel</h2>
+        </div>
+        <div class="admin-controls">
+          <button id="approvePending" class="btn" data-i18n="admin.approveGoals">Approve Pending Goals</button>
+          <button id="resetAll" class="btn danger" data-i18n="admin.resetData">Reset All Data</button>
+          <button id="btnViewChats" class="btn" data-i18n="admin.viewChats">View Chats</button>
+          <button id="btnViewDMs" class="btn" data-i18n="admin.viewDMs">View DMs</button>
+          <button id="btnViewVCs" class="btn" data-i18n="admin.viewVCs">View VC Sessions</button>
+          <button id="btnBanIP" class="btn danger" data-i18n="admin.banIP">Ban IP</button>
+          <button id="btnUnbanIP" class="btn" data-i18n="admin.unbanIP">Unban IP</button>
+        </div>
+        <div id="adminLog"></div>
+        <div id="adminPanelArea" style="margin-top:12px; max-height:420px; overflow:auto; background:rgba(0,0,0,0.04); padding:8px; border-radius:8px;"></div>
+      </div>
+    </section>    <!-- USER PROFILE -->
+    <section id="page-user-profile" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <button class="btn back" data-back="users">← Back</button>
+          <h2>Player Profile</h2>
+        </div>
+        <div id="userProfileContent" class="profile-content">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALS -->
+    <div id="modalRoot"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left" data-i18n="footer.copyright">© 2025 Khxzi's Dev Services. All rights reserved.</div>
+      <div class="footer-center"><a href="https://Khxzi.com" target="_blank" rel="noopener">https://Khxzi.com</a></div>
+      <div class="footer-right">
+        <a href="/tos" data-i18n="footer.tos">Terms Of Service</a>
+        <span class="sep">|</span>
+        <a href="/privacypolicy" data-i18n="footer.privacy">Privacy Policy</a>
+        <span class="sep">|</span>
+        <a href="/rules" data-i18n="footer.rules">Rules</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Terms of Service page -->
+  <section id="page-tos" class="page hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="btn back" data-back="home">← Back</button>
+        <h2>Terms of Service</h2>
+      </div>
+      <div class="long-doc">
+        <h3>Introduction</h3>
+        <p>Welcome to Khxzi's Dev Services powered web application ("the Service"). These Terms of Service ("Terms") govern your access to and use of the Service. By using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
+
+        <h3>1. Acceptance and Changes</h3>
+        <p>We may modify these Terms at any time. Material changes will be reasonably communicated (for example via email or a conspicuous site notice). Continued use of the Service after changes constitutes acceptance of the updated Terms.</p>
+
+        <h3>2. Use of Service</h3>
+        <p>The Service is provided for lawful, non-commercial use unless otherwise agreed in writing. You agree to use the Service in compliance with applicable laws and not to engage in activities that interfere with, disable, or impair the Service.</p>
+
+        <h3>3. User Accounts</h3>
+        <p>You are responsible for maintaining the confidentiality of account credentials and for all activities that occur under your account. If you suspect unauthorized access, you must notify us immediately.</p>
+
+        <h3>4. Content and Conduct</h3>
+        <p>Users control the content they submit. You agree not to post content that is illegal, infringing, abusive, harassing, obscene, or otherwise objectionable. We reserve the right to remove content that violates these Terms.</p>
+
+        <h3>5. Moderation and Admin Powers</h3>
+        <p>Administrators have supervisory access that may include viewing private messages and taking corrective actions (warning, suspension, or removal). Admin actions are final unless otherwise specified in policies.</p>
+
+        <h3>6. Intellectual Property</h3>
+        <p>We or our licensors own all rights to the Service and its content, except for user-submitted content where you retain ownership but grant the Service a worldwide, royalty-free license to host and display it.</p>
+
+        <h3>7. Privacy & Data</h3>
+        <p>We collect and process data as described in our Privacy Policy. By using the Service you consent to such processing.</p>
+
+        <h3>8. Disclaimers and Limitation of Liability</h3>
+        <p>The Service is provided "as is" without warranties. To the fullest extent permitted by law, we disclaim all warranties and our liability is limited as described in the Privacy Policy and these Terms.</p>
+
+        <h3>9. Termination</h3>
+        <p>We may suspend or terminate accounts that violate these Terms. You may terminate by discontinuing use. Termination does not waive accrued rights or remedies.</p>
+
+        <h3>10. Governing Law</h3>
+        <p>These Terms are governed by the laws applicable in the Service operator's jurisdiction unless otherwise provided.</p>
+
+        <h3>Contact</h3>
+        <p>Questions about these Terms can be directed to the contact page or to https://Khxzi.com.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy page -->
+  <section id="page-privacypolicy" class="page hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="btn back" data-back="home">← Back</button>
+        <h2>Privacy Policy</h2>
+      </div>
+      <div class="long-doc">
+        <h3>Overview</h3>
+        <p>Your privacy is important. This Privacy Policy explains what information we collect, how it is used, and the choices you have regarding your information.</p>
+
+        <h3>What We Collect</h3>
+        <p>We collect information you provide (account details, profile information, messages, uploaded files) and usage data (logs, device and connection information). We may also collect cookies and analytics data.</p>
+
+        <h3>How We Use Data</h3>
+        <p>We use data to provide and improve the Service, to personalize features, to communicate with you, and to enforce policies. We may process data for research, analytics, and safety purposes.</p>
+
+        <h3>Sharing and Access</h3>
+        <p>We do not sell personal data. Data may be shared with service providers, and administrators may have access to private messages for moderation and safety. Legal requests and security incidents may require us to disclose data.</p>
+
+        <h3>Data Retention</h3>
+        <p>We retain personal data as long as necessary for the purposes described. Users may request deletion subject to legal or operational constraints.</p>
+
+        <h3>Third-Party Services</h3>
+        <p>We may use third-party services for hosting, analytics, and payment processing. Their policies also apply for data they process on our behalf.</p>
+
+        <h3>Your Rights</h3>
+        <p>You may access, correct, or request deletion of your data where applicable. For requests, please contact us through the site contact methods.</p>
+
+        <h3>Security</h3>
+        <p>We implement reasonable technical and organizational measures to protect data, but no system is 100% secure.</p>
+
+        <h3>Changes</h3>
+        <p>We will notify about material changes to this policy. Continued use indicates acceptance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules page -->
+  <section id="page-appeals" class="page hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="btn back" data-back="home">← Back</button>
+        <h2>Ban Appeals</h2>
+      </div>
+      <div class="content">
+        <div id="appealStatus" class="muted">Checking your status...</div>
+        <div id="appealForm" class="hidden">
+          <p>Your IP address has been banned. You may submit an appeal below:</p>
+          <textarea id="appealReason" rows="5" placeholder="Please explain why your ban should be lifted..."></textarea>
+          <button id="submitAppeal" class="btn">Submit Appeal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-rules" class="page hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="btn back" data-back="home">← Back</button>
+        <h2>Community Rules & Guidelines</h2>
+      </div>
+      <div class="long-doc">
+        <h3>Purpose</h3>
+        <p>These rules are designed to keep the community healthy, fair, and fun. By participating you agree to follow them.</p>
+
+        <h3>Be Respectful</h3>
+        <p>No harassment, hate speech, discrimination, or threats. Respect members regardless of background.</p>
+
+        <h3>No Illegal Activity</h3>
+        <p>Do not use the Service to plan, promote, or commit illegal acts. Do not upload illegal content.</p>
+
+        <h3>No Spam or Self-Promotion</h3>
+        <p>Unsolicited advertising, bulk messaging, phishing, or scams are prohibited.</p>
+
+        <h3>Account Safety</h3>
+        <p>Do not share account credentials. Impersonation of other users, including admins, is prohibited.</p>
+
+        <h3>Private Messages</h3>
+        <p>Private messages are expected to be used responsibly. Administrators may review DMs in certain circumstances for safety and policy enforcement.</p>
+
+        <h3>Enforcement</h3>
+        <p>Violations may result in warnings, temporary suspension, or permanent bans. Appeals may be submitted as specified on the site.</p>
+
+        <h3>Reporting</h3>
+        <p>Report violations to the admin team or via the in-app reporting facilities. Provide evidence where possible.</p>
+
+        <h3>Updates</h3>
+        <p>Rules may be updated over time. Notifying users will be done reasonably; continued participation constitutes acceptance of changes.</p>
+      </div>
+    </div>
+  </section>
+
+<script>
+/* ========= Socket / in-memory helpers ========= */
+let users = [], goals = [], chats = [], events = [];
+let sessionUser = null;
+
+// Initialize translations if not already defined
+window.translations = window.translations || {
+  en: {
+    common: {
+      loading: "Loading...",
+      error: "Error",
+      success: "Success",
+      save: "Save",
+      cancel: "Cancel",
+      delete: "Delete",
+      edit: "Edit",
+      back: "Back",
+      submit: "Submit",
+      close: "Close",
+      welcome: "Welcome",
+      logout: "Logout",
+      switchLang: "العربية",
+      otherLang: "English",
+      academyDays: "Academy Days: <b>Thursday & Friday</b> — Match day gives 2× XP"
+    },
+    activity: {
+      title: "Live Activity"
+    },
+    actions: {
+      title: "Quick Actions",
+      addGoal: "+ Add Goal",
+      addAssist: "+ Add Assist",
+      exportData: "Export Data"
+    },
+    footer: {
+      copyright: "© 2025 Khxzi's Dev Services. All rights reserved.",
+      tos: "Terms Of Service",
+      privacy: "Privacy Policy",
+      rules: "Rules"
+    },
+    admin: {
+      title: "Admin Panel",
+      approveGoals: "Approve Pending Goals",
+      resetData: "Reset All Data",
+      viewChats: "View Chats",
+      viewDMs: "View DMs",
+      viewVCs: "View VC Sessions",
+      banIP: "Ban IP",
+      unbanIP: "Unban IP"
+    }
+  },
+  ar: {
+    common: {
+      loading: "جاري التحميل...",
+      error: "خطأ",
+      success: "نجاح",
+      save: "حفظ",
+      cancel: "إلغاء",
+      delete: "حذف",
+      edit: "تعديل",
+      back: "رجوع",
+      submit: "إرسال",
+      close: "إغلاق",
+      welcome: "مرحباً",
+      logout: "تسجيل الخروج",
+      switchLang: "English",
+      otherLang: "العربية",
+      academyDays: "أيام الأكاديمية: <b>الخميس والجمعة</b> — يوم المباراة يمنح XP مضاعف"
+    },
+    activity: {
+      title: "النشاط المباشر"
+    },
+    actions: {
+      title: "إجراءات سريعة",
+      addGoal: "+ إضافة هدف",
+      addAssist: "+ إضافة تمريرة",
+      exportData: "تصدير البيانات"
+    },
+    footer: {
+      copyright: "© 2025 خدمات خوزي للتطوير. جميع الحقوق محفوظة.",
+      tos: "شروط الخدمة",
+      privacy: "سياسة الخصوصية",
+      rules: "القواعد"
+    },
+    admin: {
+      title: "لوحة الإدارة",
+      approveGoals: "الموافقة على الأهداف المعلقة",
+      resetData: "إعادة تعيين كافة البيانات",
+      viewChats: "عرض المحادثات",
+      viewDMs: "عرض الرسائل الخاصة",
+      viewVCs: "عرض جلسات الصوت",
+      banIP: "حظر IP",
+      unbanIP: "إلغاء حظر IP"
+    }
+  }
+};
+
+function getUsers(){ return users; }
+function setUsers(u){ users = u || []; try{ socket.emit('sync-users', users); }catch(e){}; renderAll(); }
+function getGoals(){ return goals; }
+function setGoals(g){ goals = g || []; try{ socket.emit('sync-goals', goals); }catch(e){}; renderAll(); }
+function getChats(){ return chats; }
+function setChats(c){ chats = c || []; /* local update only; server will broadcast chat-message when a new message is sent */ renderChat(); }
+function getEvents(){ return events; }
+function setEvents(e){ events = e || []; try{ socket.emit('sync-events', events); }catch(e){}; renderFeed(); }
+
+function setCurrent(user){ sessionUser = user; if(user) localStorage.setItem('current_user', JSON.stringify(user)); else localStorage.removeItem('current_user'); }
+function getCurrent(){ if(!sessionUser){ try{ sessionUser = JSON.parse(localStorage.getItem('current_user')); }catch(e){ sessionUser = null; } } return sessionUser; }
+
+/* Render small user mini card in the header */
+function renderUserMini(){
+  const el = document.getElementById('userMini');
+  if(!el) return;
+  const cur = getCurrent();
+  if(!cur){ el.classList.add('hidden'); el.innerHTML = ''; return; }
+  el.classList.remove('hidden');
+  const avatar = cur.avatar || '/assets/default-avatar.png';
+  el.innerHTML = `
+    <div class="user-mini-inner">
+      <img src="${avatar}" class="mini-avatar" onerror="this.src='/assets/default-avatar.png'" />
+      <div class="mini-meta">
+        <div class="mini-name">${escapeHtml(cur.username)}</div>
+        <div class="mini-actions"><button id="logoutBtn" class="btn small">Logout</button></div>
+      </div>
+    </div>`;
+  // wire logout
+  const btn = document.getElementById('logoutBtn'); if(btn) btn.onclick = ()=>{ setCurrent(null); renderAll(); showPage('login'); };
+}
+
+/* ========= Socket.io setup ========= */
+const socket = io();
+
+// ensure globals used by chat/formation UI exist early to avoid ReferenceErrors
+var selectedDMUser = typeof selectedDMUser !== 'undefined' ? selectedDMUser : null;
+if(typeof renderSavedFormations !== 'function'){
+  function renderSavedFormations(){ /* stub, real impl defined later */ }
+}
+
+// DM notifications map: senderId -> unread count
+window.dmNotifications = window.dmNotifications || {};
+
+socket.on('dm-received', (d) => {
+  try{
+    if(!d || !d.from) return;
+    window.dmNotifications[d.from] = (window.dmNotifications[d.from] || 0) + 1;
+    renderNotifications();
+    // clickable toast that opens the DM when clicked
+    const t = document.createElement('div'); t.className = 'goal-notif animate clickable'; t.innerHTML = `<div style="font-weight:700">${escapeHtml(d.fromName)}</div><div style="font-size:0.9rem;margin-top:4px">${escapeHtml(d.msgPreview||'Sent you a message')}</div><div style="font-size:0.8rem;margin-top:6px;color:var(--muted)">Click to open DMs</div>`;
+    document.body.appendChild(t);
+    t.addEventListener('click', ()=>{ try{ openDM(d.from); }catch(e){} });
+    setTimeout(()=> t.classList.add('hide'), 3200); setTimeout(()=> t.remove(), 3800);
+    renderUsers();
+  }catch(e){ console.warn('dm received render err', e); }
+});
+
+function renderNotifications(){
+  const el = document.getElementById('notifCount');
+  if(!el) return;
+  let total = 0;
+  Object.values(window.dmNotifications || {}).forEach(v=> total += Number(v)||0);
+  if(total <= 0){ el.classList.add('hidden'); el.innerText = '0'; return; }
+  el.classList.remove('hidden');
+  el.innerText = total > 9 ? '9+' : String(total);
+}
+
+function openNotifications(){
+  const entries = Object.entries(window.dmNotifications || {}).filter(([k,v])=> v>0);
+  if(entries.length===0) return alert('No new messages');
+  const first = entries[0][0];
+  openDM(first);
+}
+
+socket.on('connect', ()=> {
+  console.log('Socket connected', socket.id);
+  // request full sync
+  socket.emit('request-sync');
+  // announce presence if we have a session
+  const cur = getCurrent();
+  if(cur) socket.emit('presence', { userId: cur.id, username: cur.username });
+});
+
+socket.on('sync-data', data => {
+  users = data.users || [];
+  goals = data.goals || [];
+  chats = data.chats || [];
+  events = data.events || [];
+  renderAll();
+});
+
+socket.on('users-updated', d => { users = d || []; renderAll(); });
+socket.on('user-created', u => { users.unshift(u); renderAll(); });
+socket.on('user-updated', u => { const i = users.findIndex(x=>x.id===u.id); if(i>=0) users[i]=u; renderAll(); });
+socket.on('user-deleted', id => { users = users.filter(x=>x.id!==id); renderAll(); });
+
+socket.on('goals-updated', d => { goals = d || []; renderAll(); });
+socket.on('goal-added', data => {
+  try{
+    // use server-provided totals to avoid double counting
+    goals.push(data);
+    const p = users.find(u=>u.id===data.playerId);
+    if(p && typeof data.totalGoals === 'number'){
+      p.goals = data.totalGoals;
+    } else if(p){
+      p.goals = (p.goals||0) + 1; // fallback
+    }
+    // update assist if provided
+    if(data.assistBy){
+      const a = users.find(u=>u.id===data.assistBy);
+      if(a && typeof data.assistTotal === 'number') a.assists = data.assistTotal;
+      else if(a) a.assists = (a.assists||0) + 1;
+    }
+
+    // UI updates
+    renderStats(); renderLeaderboard(); renderUsers();
+    pushFeed(`${data.playerName}: GOAL`);
+    showGoalNotif(data.playerName, p ? p.goals : (data.totalGoals||0));
+  }catch(e){ console.warn('client goal-added handler err', e); }
+});
+
+socket.on('chats-updated', d => { chats = d || []; renderChat(); });
+socket.on('chat-message', msg => { chats.push(msg); renderChat(); pushFeed(`${msg.fromName}: ${msg.msg}`); });
+
+// Registration notifications for admins
+socket.on('registration-notification', (reg) => {
+  // show a modal with Approve / Deny
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `
+    <div class="modal-card">
+      <h3>New Registration</h3>
+      <div><strong>${escapeHtml(reg.username)}</strong> applied to join.</div>
+      <div style="margin-top:8px;">
+        <div>Position: ${escapeHtml(reg.position||'-')}</div>
+        <div>Jersey: ${escapeHtml(reg.jersey||'-')}</div>
+        <div>Submitted: ${new Date(reg.createdAt).toLocaleString()}</div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button id="approve_reg_${reg.id}" class="btn primary">Approve</button>
+        <button id="deny_reg_${reg.id}" class="btn danger">Deny</button>
+        <button id="dismiss_reg_${reg.id}" class="btn">Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalRoot').appendChild(html);
+  document.getElementById(`approve_reg_${reg.id}`).onclick = ()=>{
+    socket.emit('approve-registration', { userId: reg.id });
+    html.remove();
+  };
+  document.getElementById(`deny_reg_${reg.id}`).onclick = ()=>{
+    const reason = prompt('Optional reason for denial:');
+    socket.emit('deny-registration', { userId: reg.id, reason });
+    html.remove();
+  };
+  document.getElementById(`dismiss_reg_${reg.id}`).onclick = ()=> html.remove();
+});
+
+// Applicant receives decision
+socket.on('registration-decision', (d) => {
+  if(!d) return;
+  if(d.approved){
+    alert('Your application was approved. You can now log in.');
+  } else {
+    alert('Your application was denied. ' + (d.reason || ''));
+    // remove local pending user if present
+    const users = getUsers();
+    const filtered = users.filter(u=>u.id!==d.userId);
+    setUsers(filtered);
+    // show login
+    showPage('login');
+  }
+});
+
+socket.on('events-updated', d => { events = d || []; renderFeed(); });
+
+// formations list updated from server
+let savedFormations = [];
+socket.on('formations-updated', (f) => { savedFormations = f || []; renderSavedFormations(); });
+socket.on('formation-changed', (payload) => {
+  // apply live changes from others (non-persistent unless saved)
+  if(payload && payload.slotAssignments){ slotAssignments = payload.slotAssignments || {}; renderFormation(); }
+});
+
+// passthrough signaling listeners are still handled later in file
+
+function uid(){ return 'u'+Math.random().toString(36).slice(2,9); }
+function nowISO(){ return new Date().toISOString(); }
+function isMatchday(dateISO){
+  // matchday if Thursday (4) or Friday (5)
+  const d = new Date(dateISO || Date.now());
+  const day = d.getDay(); // 0 Sun ... 4 Thu 5 Fri
+  return day===4 || day===5;
+}
+
+/* ========= UI Navigation ========= */
+const pages = document.querySelectorAll('.page');
+function showPage(id){
+  pages.forEach(p=> p.classList.add('hidden'));
+  document.getElementById('page-'+id).classList.remove('hidden');
+  // update user mini
+  renderUserMini();
+}
+
+document.body.addEventListener('click', e=>{
+  if(e.target.matches('[data-nav]')) {
+  const nav = e.target.getAttribute('data-nav');
+  const path = '/' + nav;
+  history.pushState(null, '', path);
+  showPage(nav);
+  } else if(e.target.matches('[data-back]')) {
+  const to = e.target.getAttribute('data-back');
+  const path = to === 'home' ? '/' : '/' + to;
+  history.pushState(null, '', path);
+  showPage(to);
+  }
+});
+
+/* ========= Initial rendering ========= */
+const loginForm = document.getElementById('loginForm');
+const showRegisterBtn = document.getElementById('showRegister');
+
+showRegisterBtn.addEventListener('click', ()=> showRegisterModal());
+
+loginForm.addEventListener('submit', (ev)=>{
+  ev.preventDefault();
+  const u = document.getElementById('loginUsername').value.trim();
+  const p = document.getElementById('loginPassword').value;
+  const stay = document.getElementById('stayLogged').checked;
+  if(!u || !p) return alert('Enter username & password.');
+  handleLogin(u,p,stay);
+});
+
+async function handleLogin(username, password, stay){
+  // Prevent login if this username has a pending registration on the server
+  try{
+    const isPending = await new Promise(resolve => {
+      try{ socket.emit('check-pending', username, (res) => resolve(!!res)); }
+      catch(e){ resolve(false); }
+    });
+    if(isPending){ return alert('Your registration is pending approval. You cannot login until an admin approves your application.'); }
+  }catch(e){ /* ignore and proceed if check fails */ }
+
+  // special admin bootstrap: if username/password match admin creds, create admin user if not exists
+  let users = getUsers();
+  const adminUsername = 'Khxzi';
+  const adminPassword = 'Khxzi2010';
+  let found = users.find(x=>x.username===username && x.password===password);
+  if(!found && username===adminUsername && password===adminPassword){
+    // create admin user
+    const admin = {
+      id: uid(),
+      username: adminUsername,
+      password: adminPassword,
+      role: 'admin',
+      ovr: 0,
+      jersey: null,
+      position: '',
+      goals: 0,
+      assists: 0,
+      xp: 0,
+      level: 1,
+      avatar: '/assets/logo.png',
+      createdAt: nowISO()
+    };
+    users.push(admin); setUsers(users);
+    found = admin;
+  }
+
+  if(!found){
+    // if user not found, ask to create account
+    if(confirm('User not found. Create account with these credentials?')){
+      const newU = {
+        id: uid(),
+        username,
+        password,
+        role: 'user',
+        ovr: 0,
+        jersey: null,
+        position: '',
+        goals: 0,
+        assists: 0,
+        xp: 0,
+        level: 1,
+        avatar: '/assets/logo.png',
+        createdAt: nowISO()
+      };
+      users.push(newU); setUsers(users);
+      found = newU;
+    } else return;
+  }
+
+  // Block login for local 'pending' users just in case client-side state contains them
+  if(found && found.role === 'pending'){
+    return alert('Your registration is still pending approval. You cannot login until an admin approves your application.');
+  }
+
+  // ask server to validate IP / ban / pending status before finalizing login
+  socket.emit('user-login', { id: found.id }, (res) => {
+    if(!res || !res.ok){
+      if(res && res.banned){
+        alert('Your IP or account is banned. You can open an appeal at /appeals/ban/chat');
+        window.location.href = res.redirect || '/appeals/ban/chat';
+        return;
+      }
+      if(res && res.reason === 'registration-pending') return alert('Your registration is pending approval.');
+      return alert('Login blocked: ' + (res && res.reason ? res.reason : 'Server denied login'));
+    }
+    // login success
+    setCurrent(found);
+    if(stay) saveSession(found);
+    pushEvent({ type: 'login', text: `${found.username} logged in`, date: nowISO() });
+    renderAll();
+    showPage('home');
+    try{ socket.emit('presence', { userId: found.id, username: found.username }); }catch(e){}
+  });
+}
+
+/* Add session management */
+function checkSession() {
+  const session = localStorage.getItem('gulf_session');
+  if (session) {
+    try {
+      const { user, expires } = JSON.parse(session);
+      if (new Date().getTime() < expires) {
+        // Valid session
+        setCurrent(user);
+        return true;
+      }
+    } catch(e) {}
+    // Invalid/expired session
+    localStorage.removeItem('gulf_session');
+  }
+  return false;
+}
+
+function saveSession(user) {
+  const expires = new Date().getTime() + (12 * 60 * 60 * 1000); // 12 hours
+  localStorage.setItem('gulf_session', JSON.stringify({
+    user,
+    expires
+  }));
+}
+
+/* Replace showUserProfile function */
+function showUserProfile(userId) {
+  const users = getUsers();
+  const user = users.find(u => u.id === userId);
+  if(!user) return;
+  
+  const isOwnProfile = user.id === getCurrent()?.id;
+  const goals = getGoals();
+  const userGoals = goals.filter(g => g.playerId === userId);
+  const userAssists = goals.filter(g => g.assistById === userId);
+  
+  // Calculate badges
+  const badges = [
+    {id: 'scorer', name: '⚽ Scorer', earned: user.goals >= 5},
+    {id: 'playmaker', name: '👟 Playmaker', earned: user.assists >= 5},
+    {id: 'veteran', name: '🌟 Veteran', earned: user.level >= 5},
+    {id: 'elite', name: '👑 Elite', earned: user.ovr >= 85},
+    {id: 'pro', name: '🏆 Pro', earned: (user.goals + user.assists) >= 20}
+  ];
+
+  document.getElementById('userProfileContent').innerHTML = `
+    <div class="profile-header">
+      <div class="profile-avatar-wrap">
+        <img src="${user.avatar || '/assets/default-avatar.png'}" 
+             class="big-avatar" 
+             onerror="this.src='/assets/default-avatar.png'"
+             ${isOwnProfile ? 'onclick="changePFP()"' : ''}>
+        ${isOwnProfile ? '<div class="avatar-hint">Click to change</div>' : ''}
+      </div>
+      <div class="profile-info">
+        <h3>${escapeHtml(user.username)}</h3>
+        <div class="profile-details">
+          <div>Position: ${escapeHtml(user.position || '-')}</div>
+          <div>Jersey: #${user.jersey || '-'}</div>
+          <div>OVR: ${user.ovr || 0}</div>
+        </div>
+        <div class="badges-container">
+          ${badges.filter(b => b.earned).map(b => 
+            `<span class="badge" title="${b.name}">${b.name}</span>`
+          ).join('')}
+        </div>
+      </div>
+      ${isOwnProfile ? '<button onclick="editProfile()" class="btn primary">Edit Profile</button>' : ''}
+    </div>
+    
+    <div class="profile-stats">
+      <div class="stat-box">
+        <div class="stat-value">${user.goals || 0}</div>
+        <div class="stat-label">Goals</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">${user.assists || 0}</div>
+        <div class="stat-label">Assists</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">${user.level || 1}</div>
+        <div class="stat-label">Level</div>
+      </div>
+    </div>
+    
+    <div class="recent-activity">
+      <h4>Recent Activity</h4>
+      <div class="activity-list">
+        ${[...userGoals, ...userAssists]
+          .sort((a,b) => new Date(b.date) - new Date(a.date))
+          .slice(0,10)
+          .map(item => `
+            <div class="activity-item">
+              ${item.type === 'Goal' ? '⚽' : '👟'} 
+              ${item.type || 'Goal'} 
+              ${item.assistByName ? `(Assist: ${item.assistByName})` : 
+                item.playerName ? `(To: ${item.playerName})` : ''}
+              <div class="activity-time">${new Date(item.date).toLocaleString()}</div>
+            </div>
+          `).join('')}
+      </div>
+    </div>
+  `;
+  
+  showPage('user-profile');
+}
+
+/* Add PFP change function */
+// upload PFP to server and update avatar across clients
+function changePFP() {
+  const fileInput = document.getElementById('myprofileAvatarInput');
+  if(!fileInput) return;
+  fileInput.click();
+}
+
+// handle input change and upload to server
+document.getElementById('myprofileAvatarInput').addEventListener('change', async (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const cur = getCurrent(); if(!cur) return alert('Login first');
+  if(!confirm('Upload selected image as your profile picture?')) { e.target.value=''; return; }
+
+  const form = new FormData();
+  form.append('avatar', f);
+  form.append('userId', cur.id);
+
+  try{
+    const res = await fetch('/api/upload/profile-picture', { method: 'POST', body: form });
+    const data = await res.json();
+    if(res.ok && data && data.url){
+      // update local users list immediately (server will also broadcast user-updated)
+      const usersArr = getUsers();
+      const u = usersArr.find(x=>x.id===cur.id);
+      if(u){ u.avatar = data.url; setUsers(usersArr); setCurrent(u); }
+      renderAll();
+      showUserProfile(cur.id);
+      alert('Profile picture uploaded');
+    } else {
+      console.warn('Upload failed', data);
+      alert('Upload failed: ' + (data && data.error ? data.error : 'server error'));
+    }
+  }catch(err){ console.error('upload err', err); alert('Upload failed: ' + err.message); }
+  e.target.value = '';
+});
+
+// Wire clicking the profile-photo-container to open file picker (if viewing own profile)
+const _photoCont = document.querySelector('.profile-photo-container');
+if(_photoCont){
+  _photoCont.addEventListener('click', ()=>{
+    const cur = getCurrent(); if(!cur) return showPage('login'); changePFP();
+  });
+}
+
+/* Add edit profile function */
+function editProfile() {
+  const cur = getCurrent();
+  if(!cur) return;
+  
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `
+    <div class="modal-card">
+      <h3>Edit Profile</h3>
+      <form id="editProfileForm">
+        <label>Username<input name="username" value="${cur.username}" required /></label>
+        <label>Position<input name="position" value="${cur.position || ''}" /></label>
+        <label>Jersey #<input name="jersey" type="number" value="${cur.jersey || ''}" /></label>
+        <label>OVR<input name="ovr" type="number" min="0" max="99" value="${cur.ovr || 0}" /></label>
+        <div class="row">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" onclick="this.closest('.modal').remove()" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  `;
+  
+  document.getElementById('modalRoot').appendChild(html);
+  
+  html.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const users = getUsers();
+    const user = users.find(u => u.id === cur.id);
+    if(user) {
+      Object.assign(user, {
+        username: formData.get('username'),
+        position: formData.get('position'),
+        jersey: formData.get('jersey'),
+        ovr: Number(formData.get('ovr'))
+      });
+      setUsers(users);
+      setCurrent(user);
+      renderAll();
+      showUserProfile(user.id);
+      html.remove();
+    }
+  };
+}
+
+/* ========= Admin API Helper ========= */
+const ADMIN_API_KEY = 'Khxzi2010_ADMIN_KEY_SECURE'; // matches config.json
+function adminFetch(url, options = {}) {
+  options.headers = options.headers || {};
+  options.headers['x-admin-key'] = ADMIN_API_KEY;
+  return fetch(url, options);
+}
+
+/* ========= Rendering helpers ========= */
+function renderAll(){
+  renderUserMini();
+  if(!adminLog) return;
+  adminLog.innerHTML = '<div class="muted">Loading admin data...</div>';
+  // Fetch server-side pending registrations and user list
+  Promise.all([
+    adminFetch('/api/admin/users').then(r=>r.ok? r.json(): []).catch(()=>[]),
+    adminFetch('/api/admin/registrations/pending').then(r=>r.ok? r.json(): []).catch(()=>[])
+  ]).then(([users, pending]) => {
+    adminLog.innerHTML = `
+      <div class="admin-panel-card">
+        <label>Select user:
+          <select id="adminUserSelect">${users.map(u => `<option value="${u.id}">${escapeHtml(u.username)}${u.role==='admin'?' (admin)':''}</option>`).join('')}</select>
+        </label>
+        <div class="row" style="margin-top:8px;">
+          <button id="promoteBtn" class="btn primary">Grant Admin</button>
+          <button id="demoteBtn" class="btn danger">Revoke Admin</button>
+        </div>
+        <div style="margin-top:10px;"><small>Promoting gives [Admin] badge everywhere.</small></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <h4>Pending Registrations</h4>
+        <div id="pendingList">${(pending && pending.length) ? pending.map(r => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border:1px solid rgba(255,255,255,0.04);margin-bottom:8px;border-radius:6px;">
+            <div>
+              <strong>${escapeHtml(r.username)}</strong><div style="font-size:0.85rem;color:var(--text-muted)">Submitted: ${new Date(r.createdAt).toLocaleString()}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn primary" data-id="${r.id}" data-action="approve">Approve</button>
+              <button class="btn danger" data-id="${r.id}" data-action="deny">Deny</button>
+            </div>
+          </div>`).join('') : '<div class="muted">No pending applications</div>'}</div>
+      </div>`;
+
+    // Wire promote/demote
+    document.getElementById('promoteBtn').onclick = async ()=>{
+      const sel = document.getElementById('adminUserSelect');
+      const id = sel.value; if(!id) return alert('Select a user');
+      await adminFetch(`/api/admin/users/${id}/make-admin`, { method:'POST' });
+      // refresh
+      renderAdminPanel();
+    };
+    document.getElementById('demoteBtn').onclick = ()=>{
+      const sel = document.getElementById('adminUserSelect');
+      const id = sel.value; if(!id) return alert('Select a user');
+      // demote locally and sync
+      const users = getUsers(); const u = users.find(x=>x.id===id); if(u){ u.role='user'; setUsers(users); }
+      renderAdminPanel();
+    };
+
+    // Wire approve/deny buttons for pending registrations
+    const pendingList = document.getElementById('pendingList');
+    pendingList.querySelectorAll('button[data-action]').forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        const id = e.currentTarget.dataset.id; const action = e.currentTarget.dataset.action;
+        if(action==='approve'){
+          await adminFetch('/api/admin/registrations/approve', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: id }) });
+        } else {
+          const reason = prompt('Reason for denial (optional)');
+          await adminFetch('/api/admin/registrations/deny', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: id, reason }) });
+        }
+        renderAdminPanel();
+      });
+    });
+  }).catch(err=>{ adminLog.innerHTML = '<div class="muted">Failed to load admin data</div>'; console.error(err); });
+}
+
+function applyTheme(theme){
+  // Remove all theme classes
+  document.body.classList.remove('theme-purple','theme-white','theme-blackred','theme-darkblue');
+  
+  // Apply selected theme
+  switch(theme) {
+    case 'purple':
+      document.body.classList.add('theme-purple');
+      document.documentElement.style.setProperty('--primary', '#9c27b0');
+      document.documentElement.style.setProperty('--accent', '#e040fb');
+      break;
+    case 'white':
+      document.body.classList.add('theme-white');
+      document.documentElement.style.setProperty('--primary', '#ffffff');
+      document.documentElement.style.setProperty('--accent', '#e0e0e0');
+      break;
+    case 'blackred':
+      document.body.classList.add('theme-blackred');
+      document.documentElement.style.setProperty('--primary', '#212121');
+      document.documentElement.style.setProperty('--accent', '#f44336');
+      break;
+    case 'darkblue':
+      document.body.classList.add('theme-darkblue');
+      document.documentElement.style.setProperty('--primary', '#1a237e');
+      document.documentElement.style.setProperty('--accent', '#3949ab');
+      break;
+    case 'custom':
+      const a = document.getElementById('colA')?.value || '#6a11cb';
+      const b = document.getElementById('colB')?.value || '#2575fc';
+      document.body.style.setProperty('--accent-grad', `linear-gradient(45deg, ${a}, ${b})`);
+      document.documentElement.style.setProperty('--primary', a);
+      document.documentElement.style.setProperty('--accent', b);
+      break;
+    default:
+      // Default theme
+      document.documentElement.style.setProperty('--primary', '#1e88e5');
+      document.documentElement.style.setProperty('--accent', '#42a5f5');
+      document.body.style.removeProperty('--accent-grad');
+  }
+}
+
+const translations = {
+    en: {
+      common: {
+        loading: "Loading...",
+        error: "Error",
+        success: "Success",
+        save: "Save",
+        cancel: "Cancel",
+        delete: "Delete",
+        edit: "Edit",
+        back: "Back",
+        submit: "Submit",
+        close: "Close",
+        welcome: "Welcome",
+        logout: "Logout",
+        academyDays: "Academy Days: <b>Thursday & Friday</b> — Match day gives 2× XP"
+      },
+      activity: {
+        title: "Live Activity"
+      },
+      actions: {
+        title: "Quick Actions",
+        addGoal: "+ Add Goal",
+        addAssist: "+ Add Assist",
+        exportData: "Export Data"
+      },
+      footer: {
+        copyright: "© 2025 Khxzi's Dev Services. All rights reserved.",
+        tos: "Terms Of Service",
+        privacy: "Privacy Policy",
+        rules: "Rules"
+      },
+      auth: {
+        login: "Login",
+        register: "Register",
+        username: "Username",
+        password: "Password",
+        stayLogged: "Stay logged in",
+        createAccount: "Create Account",
+        loginFirst: "Please login first"
+      },
+      chat: {
+        publicChat: "Public Chat",
+        message: "Message...",
+        send: "Send",
+        attach: "Attach",
+        record: "Record",
+        createPoll: "Create Poll"
+      },
+      appeals: {
+        title: "Ban Appeals",
+        checkingStatus: "Checking your status...",
+        notBanned: "You are not currently banned.",
+        bannedMessage: "Your IP address has been banned. You may submit an appeal below:",
+        appealReason: "Please explain why your ban should be lifted...",
+        submitAppeal: "Submit Appeal",
+        appealCreated: "Your appeal has been submitted and is pending review.",
+        appealPending: "Your appeal is pending review. Please check back later.",
+        appealApproved: "Your appeal was approved. You may now log in.",
+        appealRejected: "Your appeal was rejected: ",
+        noReason: "No reason provided"
+      },
+      admin: {
+        title: "Admin Panel",
+        viewChats: "View Chats",
+        viewDMs: "View DMs",
+        viewVCs: "View VC Sessions",
+        viewAppeals: "View Appeals",
+        banIP: "Ban IP",
+        unbanIP: "Unban IP",
+        confirmDelete: "Delete this message?",
+        noChats: "No chats",
+        noDMs: "No DMs",
+        noVCSessions: "No active VC sessions",
+        noAppeals: "No pending appeals",
+        approveAppeal: "Approve",
+        rejectAppeal: "Reject",
+        addNote: "Add an optional note:",
+        addRejectionReason: "Add a reason for rejection:"
+      },
+      stats: {
+        title: "Stats",
+        totalGoals: "Total Goals",
+        totalAssists: "Total Assists",
+        topScorer: "Top Scorer",
+        addGoal: "Add Goal",
+        addAssist: "Add Assist",
+        noGoals: "No goals recorded yet.",
+        goalDetails: {
+          date: "Date",
+          type: "Type",
+          assistBy: "Assist by",
+          noAssist: "No assist"
+        }
+      }
+    },
+    ar: {
+      common: {
+        loading: "جاري التحميل...",
+        error: "خطأ",
+        success: "نجاح",
+        save: "حفظ",
+        cancel: "إلغاء",
+        delete: "حذف",
+        edit: "تعديل",
+        back: "رجوع",
+        submit: "إرسال",
+        close: "إغلاق",
+        welcome: "مرحباً",
+        logout: "تسجيل الخروج",
+        academyDays: "أيام الأكاديمية: <b>الخميس والجمعة</b> — يوم المباراة يمنح XP مضاعف"
+      },
+      activity: {
+        title: "النشاط المباشر"
+      },
+      actions: {
+        title: "إجراءات سريعة",
+        addGoal: "+ إضافة هدف",
+        addAssist: "+ إضافة تمريرة",
+        exportData: "تصدير البيانات"
+      },
+      footer: {
+        copyright: "© 2025 خدمات خوزي للتطوير. جميع الحقوق محفوظة.",
+        tos: "شروط الخدمة",
+        privacy: "سياسة الخصوصية",
+        rules: "القواعد"
+      },
+      auth: {
+        login: "تسجيل الدخول",
+        register: "تسجيل جديد",
+        username: "اسم المستخدم",
+        password: "كلمة المرور",
+        stayLogged: "البقاء متصلاً",
+        createAccount: "إنشاء حساب",
+        loginFirst: "الرجاء تسجيل الدخول أولاً"
+      },
+      chat: {
+        publicChat: "المحادثة العامة",
+        message: "الرسالة...",
+        send: "إرسال",
+        attach: "إرفاق",
+        record: "تسجيل",
+        createPoll: "إنشاء استطلاع"
+      },
+      appeals: {
+        title: "استئناف الحظر",
+        checkingStatus: "جاري التحقق من حالتك...",
+        notBanned: "أنت غير محظور.",
+        bannedMessage: "تم حظر عنوان IP الخاص بك. يمكنك تقديم استئناف أدناه:",
+        appealReason: "يرجى توضيح سبب رفع الحظر عنك...",
+        submitAppeal: "تقديم استئناف",
+        appealCreated: "تم تقديم استئنافك وهو قيد المراجعة.",
+        appealPending: "استئنافك قيد المراجعة. يرجى التحقق لاحقاً.",
+        appealApproved: "تمت الموافقة على استئنافك. يمكنك الآن تسجيل الدخول.",
+        appealRejected: "تم رفض استئنافك: ",
+        noReason: "لم يتم تقديم سبب"
+      },
+      admin: {
+        title: "لوحة الإدارة",
+        viewChats: "عرض المحادثات",
+        viewDMs: "عرض الرسائل الخاصة",
+        viewVCs: "عرض جلسات الصوت",
+        viewAppeals: "عرض الاستئنافات",
+        banIP: "حظر IP",
+        unbanIP: "إلغاء حظر IP",
+        confirmDelete: "حذف هذه الرسالة؟",
+        noChats: "لا توجد محادثات",
+        noDMs: "لا توجد رسائل خاصة",
+        noVCSessions: "لا توجد جلسات صوت نشطة",
+        noAppeals: "لا توجد استئنافات معلقة",
+        approveAppeal: "موافقة",
+        rejectAppeal: "رفض",
+        addNote: "إضافة ملاحظة (اختياري):",
+        addRejectionReason: "أضف سبب الرفض:"
+      },
+      stats: {
+        title: "الإحصائيات",
+        totalGoals: "مجموع الأهداف",
+        totalAssists: "مجموع التمريرات",
+        topScorer: "الهداف",
+        addGoal: "إضافة هدف",
+        addAssist: "إضافة تمريرة",
+        noGoals: "لا توجد أهداف مسجلة بعد.",
+        goalDetails: {
+          date: "التاريخ",
+          type: "النوع",
+          assistBy: "تمريرة من",
+          noAssist: "بدون تمريرة"
+        }
+      }
+    }
+  };
+// Translation helper function
+function t(key, lang = localStorage.getItem('gulf_lang') || 'en') {
+  const keys = key.split('.');
+  let value = window.translations[lang];
+  for (const k of keys) {
+    if (!value[k]) return key;
+    value = value[k];
+  }
+  return value;
+}
+
+function applyLanguage(lang){
+  localStorage.setItem('gulf_lang', lang);
+  if(lang === 'ar'){
+    document.querySelector('.english').style.display = 'none';
+    document.querySelector('.arabic').style.display = 'block';
+    document.getElementById('languageToggle').innerText = t('common.otherLang', 'ar');
+    document.documentElement.setAttribute('lang', 'ar');
+    document.documentElement.setAttribute('dir', 'rtl');
+  } else {
+    document.querySelector('.english').style.display = 'block';
+    document.querySelector('.arabic').style.display = 'none';
+    document.getElementById('languageToggle').innerText = t('common.otherLang', 'en');
+    document.documentElement.setAttribute('lang', 'en');
+    document.documentElement.setAttribute('dir', 'ltr');
+  }
+  
+  // Update all translatable elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key, lang);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ 
+  applyTheme(localStorage.getItem('gulf_theme') || 'default'); 
+  renderNotifications(); 
+});
+
+// Admin panel actions (client-side)
+const adminPanel = document.getElementById('adminPanelArea');
+const btnViewChats = document.getElementById('btnViewChats');
+const btnViewDMs = document.getElementById('btnViewDMs');
+const btnViewVCs = document.getElementById('btnViewVCs');
+const btnBanIP = document.getElementById('btnBanIP');
+const btnUnbanIP = document.getElementById('btnUnbanIP');
+const btnViewAppeals = document.getElementById('btnViewAppeals');
+
+if(btnViewChats){ btnViewChats.addEventListener('click', ()=>{ socket.emit('get-all-chats'); adminPanel.innerHTML = '<div class="muted">Loading chats...</div>'; }); }
+if(btnViewDMs){ btnViewDMs.addEventListener('click', ()=>{ socket.emit('admin-list-dms'); adminPanel.innerHTML = '<div class="muted">Loading DMs...</div>'; }); }
+if(btnViewVCs){ btnViewVCs.addEventListener('click', ()=>{ socket.emit('admin-list-vc-sessions'); adminPanel.innerHTML = '<div class="muted">Loading VC sessions...</div>'; }); }
+if(btnBanIP){ btnBanIP.addEventListener('click', ()=>{ const ip = prompt('IP to ban:'); if(!ip) return; socket.emit('admin-ban-ip', { ip }); alert('Ban requested for ' + ip); }); }
+if(btnUnbanIP){ btnUnbanIP.addEventListener('click', ()=>{ const ip = prompt('IP to unban:'); if(!ip) return; socket.emit('admin-unban-ip', { ip }); alert('Unban requested for ' + ip); }); }
+if(btnViewAppeals){ btnViewAppeals.addEventListener('click', ()=>{ socket.emit('get-appeals'); adminPanel.innerHTML = '<div class="muted">Loading appeals...</div>'; }); }
+
+socket.on('appeals-list', (appeals)=>{
+  if(!adminPanel) return;
+  if(!appeals || appeals.length===0){ adminPanel.innerHTML = '<div class="muted">No pending appeals</div>'; return; }
+  adminPanel.innerHTML = appeals.slice().reverse().map(a => {
+    const status = a.status === 'pending' ? `
+      <div class="appeal-actions">
+        <button class="btn small approve-appeal" data-id="${a.id}">Approve</button>
+        <button class="btn small reject-appeal" data-id="${a.id}">Reject</button>
+      </div>
+    ` : `<div class="muted">Status: ${a.status} ${a.decidedBy ? `(by ${escapeHtml(users.find(u=>u.id===a.decidedBy)?.username || 'Unknown')})` : ''}</div>`;
+    
+    return `
+      <div class="appeal-card" data-id="${a.id}">
+        <div style="margin:4px 0"><strong>IP:</strong> ${escapeHtml(a.ip)}</div>
+        <div style="margin:4px 0"><strong>Reason:</strong> ${escapeHtml(a.reason || 'No reason provided')}</div>
+        <div style="margin:4px 0"><strong>Created:</strong> ${new Date(a.createdAt).toLocaleString()}</div>
+        ${status}
+        ${a.decision ? `<div style="margin-top:8px"><em>${escapeHtml(a.decision)}</em></div>` : ''}
+      </div>
+    `;
+  }).join('\n');
+
+  // Wire up action buttons
+  adminPanel.querySelectorAll('.approve-appeal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const reason = prompt('Add an optional note:');
+      socket.emit('decide-appeal', { appealId: id, approved: true, reason });
+    });
+  });
+  adminPanel.querySelectorAll('.reject-appeal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const reason = prompt('Add a reason for rejection:');
+      if(!reason) return;
+      socket.emit('decide-appeal', { appealId: id, approved: false, reason });
+    });
+  });
+});
+
+socket.on('new-appeal-notification', (appeal) => {
+  createToast(`New ban appeal received from ${appeal.ip}`, 'Click to view', ()=>{
+    showPage('admin');
+    socket.emit('get-appeals');
+  });
+});
+
+socket.on('all-chats', (data)=>{
+  if(!adminPanel) return;
+  if(!data || data.length===0){ adminPanel.innerHTML = '<div class="muted">No chats</div>'; return; }
+  adminPanel.innerHTML = data.slice().reverse().map(c => {
+    const p = (typeof c.msg === 'string' ? (function(){ try{ return JSON.parse(c.msg); }catch(e){ return null; }})() : c.msg) || {};
+    const preview = p.type==='dm' ? (p.text||'') : (c.msg && typeof c.msg === 'string' ? c.msg.slice(0,200) : '');
+    return `<div style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:700">${escapeHtml(c.fromName||c.from||'Unknown')} ${c.to? '→ '+escapeHtml((getUsers().find(u=>u.id===c.to)||{username:'Unknown'}).username) : ''}</div><div style="font-size:0.9rem;color:var(--muted)">${escapeHtml(preview)}</div><div style="font-size:0.75rem;color:var(--muted)">${new Date(c.time||'').toLocaleString()}</div></div><div><button class="btn small delete-chat-btn" data-id="${c.id}">Delete</button></div></div>`;
+  }).join('');
+  // wire delete buttons
+  adminPanel.querySelectorAll('.delete-chat-btn').forEach(b=> b.addEventListener('click', (e)=>{ const id = e.currentTarget.dataset.id; if(!confirm('Delete this message?')) return; socket.emit('delete-chat', { id }); }));
+});
+
+socket.on('admin-dms', (data)=>{
+  if(!adminPanel) return;
+  if(!data || data.length===0){ adminPanel.innerHTML = '<div class="muted">No DMs</div>'; return; }
+  adminPanel.innerHTML = data.slice().reverse().map(c => {
+    const p = (typeof c.msg === 'string' ? JSON.parse(c.msg) : c.msg) || {};
+    return `<div style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06)"><div style="font-weight:700">${escapeHtml(c.fromName||c.from||'Unknown')} → ${escapeHtml((getUsers().find(u=>u.id===c.to)||{username:'Unknown'}).username)}</div><div style="font-size:0.95rem">${escapeHtml(p.text||'')}</div><div style="font-size:0.75rem;color:var(--muted)">${new Date(c.time||'').toLocaleString()}</div></div>`;
+  }).join('');
+});
+
+socket.on('admin-vc-list', (data)=>{
+  if(!adminPanel) return;
+  if(!data || data.length===0){ adminPanel.innerHTML = '<div class="muted">No active VC sessions</div>'; return; }
+  adminPanel.innerHTML = data.map(s => `<div style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06)"><div style="font-weight:700">Room: ${s.roomId}</div><div>Players: ${s.players}</div><div style="margin-top:6px"><button class="btn small" onclick="joinVC('${s.roomId}')">Join VC</button></div></div>`).join('');
+});
+
+// Add appeals system handlers
+socket.on('appeal-created', (appeal) => {
+  document.getElementById('appealForm').classList.add('hidden');
+  document.getElementById('appealStatus').innerHTML = 'Your appeal has been submitted and is pending review. We will process it as soon as possible.';
+});
+
+socket.on('appeal-error', ({ error }) => {
+  alert(error || 'Failed to submit appeal');
+});
+
+socket.on('appeal-status', (appeal) => {
+  const statusEl = document.getElementById('appealStatus');
+  const formEl = document.getElementById('appealForm');
+
+  if (!appeal) {
+    // No appeal found - show form if user is banned
+    socket.emit('user-login', { id: 'check' }, (res) => {
+      if (res.banned) {
+        statusEl.classList.add('hidden');
+        formEl.classList.remove('hidden');
+      } else {
+        statusEl.innerHTML = 'You are not currently banned.';
+        formEl.classList.add('hidden');
+      }
+    });
+  } else {
+    // Show appeal status
+    formEl.classList.add('hidden');
+    if (appeal.status === 'pending') {
+      statusEl.innerHTML = 'Your appeal is pending review. Please check back later.';
+    } else if (appeal.status === 'approved') {
+      statusEl.innerHTML = `Your appeal was approved${appeal.decision ? ': ' + appeal.decision : ''}. You may now log in.`;
+    } else {
+      statusEl.innerHTML = `Your appeal was rejected${appeal.decision ? ': ' + appeal.decision : ''}.`;
+    }
+  }
+});
+
+socket.on('appeals-list', (appeals)=>{
+  if(!adminPanel) return;
+  if(!appeals || appeals.length===0){ adminPanel.innerHTML = '<div class="muted">No pending appeals</div>'; return; }
+  adminPanel.innerHTML = appeals.slice().reverse().map(a => {
+    const status = a.status === 'pending' ? `
+      <div class="appeal-actions">
+        <button class="btn small approve-appeal" data-id="${a.id}">Approve</button>
+        <button class="btn small reject-appeal" data-id="${a.id}">Reject</button>
+      </div>
+    ` : `<div class="muted">Status: ${a.status} ${a.decidedBy ? `(by ${escapeHtml(users.find(u=>u.id===a.decidedBy)?.username || 'Unknown')})` : ''}</div>`;
+    
+    return `
+      <div class="appeal-card" data-id="${a.id}">
+        <div style="margin:4px 0"><strong>IP:</strong> ${escapeHtml(a.ip)}</div>
+        <div style="margin:4px 0"><strong>Reason:</strong> ${escapeHtml(a.reason || 'No reason provided')}</div>
+        <div style="margin:4px 0"><strong>Created:</strong> ${new Date(a.createdAt).toLocaleString()}</div>
+        ${status}
+        ${a.decision ? `<div style="margin-top:8px"><em>${escapeHtml(a.decision)}</em></div>` : ''}
+      </div>
+    `;
+  }).join('\n');
+
+  // Wire up action buttons
+  adminPanel.querySelectorAll('.approve-appeal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const reason = prompt('Add an optional note:');
+      socket.emit('decide-appeal', { appealId: id, approved: true, reason });
+    });
+  });
+  adminPanel.querySelectorAll('.reject-appeal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const reason = prompt('Add a reason for rejection:');
+      if(!reason) return;
+      socket.emit('decide-appeal', { appealId: id, approved: false, reason });
+    });
+  });
+});
+
+function joinVC(roomId){
+  // admin can join any VC room
+  try{ socket.emit('join-room', { roomId, userId: getCurrent()?.id || 'admin', username: getCurrent()?.username || 'Admin' }); showPage('vc'); document.getElementById('roomIdInput').value = roomId; }catch(e){ alert('Failed to join VC: '+e.message); }
+}
+
+/* ========= Events / Activity feed ========= */
+function pushEvent(ev){
+  const events = getEvents();
+  events.unshift(ev);
+  setEvents(events.slice(0,200));
+  renderFeed();
+}
+function pushFeed(text){
+  // Safe wrapper around pushEvent that handles missing data
+  try {
+    pushEvent({ text: text || 'Unknown event', date: new Date().toISOString() });
+  } catch(e) {
+    console.warn('pushFeed error:', e);
+  }
+}
+function addEvent(ev){
+  pushEvent(ev);
+}
+function renderFeed(){
+  const feed = getEvents();
+  const el = document.getElementById('feedList');
+  if(!el) return;
+  el.innerHTML = '';
+  (feed.slice(0,30)).forEach(f=>{
+    const node = document.createElement('div');
+    node.className = 'feedItem';
+    const d = new Date(f.date);
+    const time = d.toLocaleString();
+    node.innerHTML = `<div class="feedText">${f.text}</div><div class="feedTime">${time}</div>`;
+    el.appendChild(node);
+  });
+}
+
+/* ========= Stats / Goals UI ========= */
+function renderStats(){
+  const goals = getGoals();
+  const users = getUsers();
+  const el = document.getElementById('statsList');
+  if(!el) return;
+  el.innerHTML = '';
+
+  // Summary stats (prominent boxes)
+  const totalGoals = users.reduce((s,u) => s + (u.goals||0), 0) || goals.length;
+  const totalAssists = users.reduce((s,u) => s + (u.assists||0), 0);
+  const top = users.slice().sort((a,b)=> (b.goals||0) - (a.goals||0))[0];
+
+  const summary = document.createElement('div');
+  summary.className = 'stat-summary';
+  summary.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-value">${totalGoals}</div>
+      <div class="stat-label">Total Goals</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">${totalAssists}</div>
+      <div class="stat-label">Total Assists</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">${top ? escapeHtml(top.username) : '-'}</div>
+      <div class="stat-label">Top Scorer</div>
+    </div>
+  `;
+  el.appendChild(summary);
+
+  if(goals.length===0){ 
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerText = 'No goals recorded yet.';
+    el.appendChild(empty);
+    return; 
+  }
+
+  // Recent goals list, show as cards
+  const container = document.createElement('div');
+  container.className = 'recent-goals';
+
+  // Track seen goals to prevent duplicates
+  const seenGoals = new Set();
+  
+  goals.slice().reverse().forEach(g => {
+    const goalKey = `${g.playerName}-${g.date}-${g.type}`;
+    if(seenGoals.has(goalKey)) return;
+    seenGoals.add(goalKey);
+
+    const user = users.find(u=>u.id===g.playerId) || {username:g.playerName, avatar:'/assets/default-avatar.png'};
+    const assistName = g.assistByName || '-';
+
+    const card = document.createElement('div');
+    card.className = 'goal-card';
+    card.innerHTML = `
+      <img class="g-avatar" src="${user.avatar||'/assets/default-avatar.png'}" onerror="this.src='/assets/default-avatar.png'" />
+      <div class="g-meta">
+        <div class="g-player">${escapeHtml(user.username)} <span style="font-weight:600;color:var(--muted);">#${user.jersey||'-'}</span></div>
+        <div class="g-type">${escapeHtml(g.type || 'Goal')} • Assist: ${escapeHtml(assistName)}</div>
+      </div>
+      <div class="g-time">${new Date(g.date).toLocaleString()}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  el.appendChild(container);
+}
+
+/* Add Goal modal */
+function showAddGoalModal(prefill){
+  const users = getUsers();
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `
+    <div class="modal-card">
+      <h3>Add Goal</h3>
+      <label>Date<input id="m_goal_date" type="datetime-local" value="${(new Date()).toISOString().slice(0,16)}" /></label>
+      <label>Type<input id="m_goal_type" placeholder="e.g. header, penalty" /></label>
+      <label>Assist by (username)<input id="m_goal_assist" placeholder="leave empty if none"/></label>
+      <div class="row">
+        <button id="m_goal_save" class="btn primary">Save</button>
+        <button id="m_goal_cancel" class="btn">Cancel</button>
+      </div>
+    </div>
+  `;
+  const root = document.getElementById('modalRoot');
+  root.appendChild(html);
+  document.getElementById('m_goal_cancel').onclick = ()=> html.remove();
+  document.getElementById('m_goal_save').onclick = ()=>{
+    const date = document.getElementById('m_goal_date').value || new Date().toISOString();
+    const type = document.getElementById('m_goal_type').value;
+    const assistUser = document.getElementById('m_goal_assist').value.trim();
+    const cur = getCurrent();
+    if(!cur) return alert('Login first.');
+    // create goal (emit to server; server is authoritative to avoid duplicates)
+    const users = getUsers();
+    const assistObj = users.find(u=>u.username===assistUser);
+    const g = {
+      id: uid(),
+      playerId: cur.id,
+      playerName: cur.username,
+      date,
+      type,
+      assistBy: assistObj ? assistObj.id : null,
+      assistByName: assistObj ? assistObj.username : (assistUser || null),
+      createdAt: nowISO()
+    };
+    // Add local event/log but do NOT push to local goals array — wait for server broadcast to avoid duplicates
+    addEvent({ type:'goal', text: `${cur.username} scored a GOAL!`, date: nowISO(), meta:g });
+    // broadcast to server; server will update goals and users and broadcast back
+    socket.emit('goal-added', { ...g });
+    html.remove();
+    // show optimistic notification (counts will update when server broadcasts)
+    showGoalNotif(cur.username, '—');
+  };
+}
+
+/* show animated goal notification */
+function showGoalNotif(name, total){
+  const n = document.createElement('div');
+  n.className = 'goal-notif';
+  n.innerHTML = `<div class="goal-title">⚽ ${escapeHtml(name)} scored a GOALLL!</div><div class="goal-sub">Total goals: ${total}</div>`;
+  document.body.appendChild(n);
+  n.classList.add('animate');
+  setTimeout(()=> n.classList.add('hide'), 3800);
+  setTimeout(()=> n.remove(), 4500);
+}
+
+/* ========= Leaderboard ========= */
+function renderLeaderboard(){
+  const users = getUsers().slice();
+  const el = document.getElementById('leaderboardList');
+  if(!el) return;
+  if(users.length===0){ el.innerHTML = '<div class="empty">No players yet.</div>'; return; }
+  users.sort((a,b)=> (b.goals||0) - (a.goals||0));
+
+  // Build a card grid for leaderboard
+  const grid = document.createElement('div');
+  grid.className = 'leaderboard-grid';
+
+  users.forEach((u,i)=>{
+    const card = document.createElement('div');
+    card.className = 'leader-card';
+    card.innerHTML = `
+      <img class="lc-avatar" src="${u.avatar||'/assets/default-avatar.png'}" onerror="this.src='/assets/default-avatar.png'" />
+      <div class="lc-meta">
+        <div class="lc-name">${escapeHtml(u.username)} ${u.role==='admin'?'<span class="admin-badge">[Admin]</span>':''}</div>
+        <div class="lc-sub">Jersey #${u.jersey||'-'}</div>
+      </div>
+      <div class="lc-stats">
+        <div class="stat-pill">G: ${u.goals||0}</div>
+        <div class="stat-pill">A: ${u.assists||0}</div>
+        <div class="stat-pill">OVR: ${u.ovr||'-'}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  el.innerHTML = '';
+  el.appendChild(grid);
+}
+
+/* ========= Users list ========= */
+function renderUsers(){
+  const users = getUsers();
+  const el = document.getElementById('usersList');
+  if(!el) return;
+  if(users.length===0){ el.innerHTML = '<div class="empty">No players registered yet.</div>'; return; }
+  el.innerHTML = users.map(u => {
+    const adminTag = u.role === 'admin' ? ' <span class="admin-badge">[Admin]</span>' : '';
+    const unread = window.dmNotifications && window.dmNotifications[u.id] ? `<span class="dm-badge">${window.dmNotifications[u.id]}</span>` : '';
+    return `
+    <div class="user-card" data-userid="${u.id}" draggable="true" ondragstart="onDragStart(event)">
+      <img class="avatar" src="${u.avatar||'/assets/default-avatar.png'}" onerror="this.src='/assets/default-avatar.png'" />
+      <div class="meta">
+        <div class="name">${escapeHtml(u.username)}${adminTag} <small>#${u.jersey||'-'}</small> ${unread}</div>
+        <div class="pos">${escapeHtml(u.position||'')}</div>
+      </div>
+      <div class="stats"><div>G:${u.goals||0}</div><div>A:${u.assists||0}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-left:8px">
+        <button class="btn small dm-btn" data-uid="${u.id}" title="Direct Message">💬 DM</button>
+        <button class="btn small call-btn" data-uid="${u.id}" title="Start Voice Call">📞 Call</button>
+      </div>
+    </div>`}).join('');
+
+  // also refresh available players / bench area
+  setTimeout(()=> renderAvailableAndBench(), 0);
+}
+
+/* Add click handler for user cards */
+document.addEventListener('click', e => {
+  const card = e.target.closest('.user-card');
+  if(card) {
+    const userId = card.getAttribute('data-userid');
+    showUserProfile(userId);
+  }
+});
+
+// Delegated handlers for DM and Call buttons
+document.getElementById('usersList').addEventListener('click', (e)=>{
+  const dm = e.target.closest('.dm-btn');
+  if(dm){
+    const uid = dm.dataset.uid;
+    openDM(uid);
+    return;
+  }
+  const call = e.target.closest('.call-btn');
+  if(call){
+    const uid = call.dataset.uid;
+    const users = getUsers();
+    const user = users.find(u => u.id === uid);
+    if(user) {
+      initiateDirectCall(uid, user.username);
+    }
+    return;
+  }
+
+  // If a DM target is selected, send a private message instead
+  if(selectedDMUser){
+    const payload = { toUserId: selectedDMUser, from: cur.id, fromName: cur.username, msg: txt, time: nowISO() };
+    // optimistically add to chat list for immediate feedback
+    const dmMsg = { from: cur.id, fromName: cur.username, to: selectedDMUser, msg: JSON.stringify({ type: 'dm', text: txt }), time: nowISO() };
+    const chats = getChats(); chats.push(dmMsg); setChats(chats);
+    renderChat();
+    try{ socket.emit('dm-send', payload); }catch(e){ console.warn('dm send failed', e); }
+    document.getElementById('chatInput').value = '';
+    // clear unread for that contact
+    if(window.dmNotifications) window.dmNotifications[selectedDMUser] = 0; renderUsers();
+    return;
+  }
+
+  const msg = { 
+    from: cur.id, 
+    fromName: cur.username, 
+    msg: txt, 
+    time: nowISO() 
+  };
+  
+  const chats = getChats(); chats.push(msg); 
+  setChats(chats);
+  renderChat();
+  socket.emit('chat-message', msg);
+  document.getElementById('chatInput').value = '';
+  const u = getUsers().find(x=>x.id===userId);
+  if(!u) return alert('User not found');
+  const cur = getCurrent(); if(!cur) return showPage('login');
+  selectedDMUser = userId;
+  // clear unread counter for that user
+  if(window.dmNotifications) window.dmNotifications[userId] = 0;
+  renderAll();
+  showPage('chat');
+  // focus input
+  setTimeout(()=> document.getElementById('chatInput').focus(), 120);
+});
+
+// helper to exit DM mode
+function closeDM(){ selectedDMUser = null; renderAll(); }
+
+/* ========= Compare ========= */
+function renderCompareOptions(){
+  const users = getUsers();
+  const a = document.getElementById('compareA');
+  const b = document.getElementById('compareB');
+  if(!a || !b) return;
+  a.innerHTML = '<option value="">Select Player A</option>' + users.map(u=>`<option value="${u.id}">${u.username}</option>`).join('');
+  b.innerHTML = '<option value="">Select Player B</option>' + users.map(u=>`<option value="${u.id}">${u.username}</option>`).join('');
+}
+document.getElementById('doCompare').addEventListener('click', ()=>{
+  const a = document.getElementById('compareA').value;
+  const b = document.getElementById('compareB').value;
+  if(!a || !b) return alert('Select two players');
+  renderCompareResult(a,b);
+});
+
+function renderCompareResult(aId, bId){
+  const users = getUsers();
+  const A = users.find(u=>u.id===aId);
+  const B = users.find(u=>u.id===bId);
+  const out = document.getElementById('compareResult');
+  if(!A || !B) return;
+
+  // Enhanced stats to compare with icons and colors
+  const stats = [
+    {key:'goals', label:'Goals', icon:'⚽'},
+    {key:'assists', label:'Assists', icon:'👟'},
+    {key:'ovr', label:'Overall Rating', icon:'⭐'},
+    {key:'xp', label:'Experience', icon:'📈'},
+    {key:'level', label:'Level', icon:'🏆'}
+  ];
+
+  // Calculate total score for player cards glow effect
+  const getPlayerScore = (player) => {
+    return (player.goals || 0) * 2 + 
+           (player.assists || 0) * 1.5 + 
+           (player.ovr || 0) + 
+           (player.level || 1) * 3;
+  };
+
+  const scoreA = getPlayerScore(A);
+  const scoreB = getPlayerScore(B);
+  const winner = scoreA > scoreB ? 'A' : (scoreB > scoreA ? 'B' : 'tie');
+
+  out.innerHTML = `
+    <div class="vs-comparison">
+      <div class="player-card ${winner === 'A' ? 'winner' : ''}" data-player="A">
+        <div class="pc-avatar-wrap ${winner === 'A' ? 'glow' : ''}">
+          <img src="${A.avatar||'/assets/default-avatar.png'}" class="pc-avatar" onerror="this.src='/assets/default-avatar.png'"/>
+          ${winner === 'A' ? '<div class="crown">👑</div>' : ''}
+        </div>
+        <div class="pc-info">
+          <div class="pc-name">${escapeHtml(A.username)}</div>
+          <div class="pc-jersey">#${A.jersey||'-'}</div>
+          <div class="pc-position">${escapeHtml(A.position||'No Position')}</div>
+        </div>
+      </div>
+      
+      <div class="vs-badge">VS</div>
+
+      <div class="player-card ${winner === 'B' ? 'winner' : ''}" data-player="B">
+        <div class="pc-avatar-wrap ${winner === 'B' ? 'glow' : ''}">
+          <img src="${B.avatar||'/assets/default-avatar.png'}" class="pc-avatar" onerror="this.src='/assets/default-avatar.png'"/>
+          ${winner === 'B' ? '<div class="crown">👑</div>' : ''}
+        </div>
+        <div class="pc-info">
+          <div class="pc-name">${escapeHtml(B.username)}</div>
+          <div class="pc-jersey">#${B.jersey||'-'}</div>
+          <div class="pc-position">${escapeHtml(B.position||'No Position')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-comparison">
+      ${stats.map(s => {
+        const aVal = Number(A[s.key]||0);
+        const bVal = Number(B[s.key]||0);
+        const diff = aVal - bVal;
+        const max = Math.max(aVal, bVal);
+        const aPercent = max ? (aVal/max*100) : 0;
+        const bPercent = max ? (bVal/max*100) : 0;
+        
+        return `
+          <div class="stat-row" data-stat="${s.key}">
+            <div class="stat-bars">
+              <div class="bar-wrap left">
+                <div class="stat-bar" style="width:${aPercent}%" data-value="${aVal}"></div>
+              </div>
+              <div class="stat-icon">${s.icon}</div>
+              <div class="bar-wrap right">
+                <div class="stat-bar" style="width:${bPercent}%" data-value="${bVal}"></div>
+              </div>
+            </div>
+            <div class="stat-labels">
+              <div class="stat-value ${diff > 0 ? 'better' : ''}">${aVal}</div>
+              <div class="stat-name">${s.label}</div>
+              <div class="stat-value ${diff < 0 ? 'better' : ''}">${bVal}</div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  // Animate stats in sequence
+  const rows = out.querySelectorAll('.stat-row');
+  rows.forEach((row, i) => {
+    setTimeout(() => {
+      row.classList.add('animate');
+    }, i * 200);
+  });
+
+  // Wire up appeals form
+document.getElementById('submitAppeal')?.addEventListener('click', () => {
+  const reason = document.getElementById('appealReason').value.trim();
+  if (!reason) {
+    alert('Please provide a reason for your appeal');
+    return;
+  }
+  socket.emit('create-appeal', { reason });
+});
+
+// Check appeal status on appeals page load
+if (window.location.pathname.includes('/appeals')) {
+  socket.emit('check-appeal-status');
+}
+
+// Add these styles if not present
+  if(!document.getElementById('compareStyles')) {
+    const style = document.createElement('style');
+    style.id = 'compareStyles';
+    style.textContent = `
+      .vs-comparison {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(255,255,255,0.05);
+        border-radius: 16px;
+        position: relative;
+      }
+      
+      .vs-badge {
+        background: linear-gradient(45deg, #ff6b6b, #f53b57);
+        color: white;
+        padding: 1rem;
+        border-radius: 50%;
+        font-weight: bold;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        animation: pulse 2s infinite;
+      }
+
+      .player-card {
+        flex: 0 0 45%;
+        padding: 1.5rem;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .player-card.winner {
+        background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,215,0,0.2));
+        transform: scale(1.05);
+      }
+
+      .pc-avatar-wrap {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1rem;
+        position: relative;
+        border-radius: 60px;
+        overflow: hidden;
+      }
+
+      .pc-avatar-wrap.glow {
+        animation: avatarGlow 2s infinite;
+      }
+
+      .pc-avatar {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 60px;
+        transition: transform 0.3s ease;
+      }
+
+      .crown {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2rem;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        animation: bounce 1s infinite;
+      }
+
+      .pc-info {
+        text-align: center;
+      }
+
+      .pc-name {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .pc-jersey {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .pc-position {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .stats-comparison {
+        margin-top: 2rem;
+      }
+
+      .stat-row {
+        margin-bottom: 1.5rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+      }
+
+      .stat-row.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stat-bars {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .bar-wrap {
+        flex: 1;
+        height: 12px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .bar-wrap.left { transform: scaleX(-1); }
+
+      .stat-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+        transform-origin: left;
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .stat-icon {
+        flex: 0 0 auto;
+        width: 2rem;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .stat-labels {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .stat-name {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      .stat-value.better {
+        color: #00d2ff;
+        text-shadow: 0 0 10px rgba(0,210,255,0.5);
+      }
+
+      @keyframes pulse {
+        0% { transform: translateX(-50%) scale(1); }
+        50% { transform: translateX(-50%) scale(1.1); }
+        100% { transform: translateX(-50%) scale(1); }
+      }
+
+      @keyframes avatarGlow {
+        0% { box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+        50% { box-shadow: 0 0 40px rgba(255,215,0,0.5); }
+        100% { box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-10px); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
+
+/* ========= Profile form ========= */
+function renderProfileForm(){
+  const cur = getCurrent();
+  if(!cur) return;
+  document.getElementById('p_username').value = cur.username || '';
+  document.getElementById('p_position').value = cur.position || '';
+  document.getElementById('p_jersey').value = cur.jersey || '';
+  document.getElementById('p_ovr').value = cur.ovr || '';
+  document.getElementById('p_avatar').value = cur.avatar || '/assets/logo.png';
+}
+document.getElementById('myProfileForm').addEventListener('submit', (ev)=>{
+  ev.preventDefault();
+  const cur = getCurrent();
+  if(!cur) return alert('Not logged in');
+  const users = getUsers();
+  const u = users.find(x=>x.id===cur.id);
+  if(!u) return alert('User not found');
+  u.username = document.getElementById('p_username').value.trim() || u.username;
+  const pw = document.getElementById('p_password').value;
+  if(pw) u.password = pw;
+  u.position = document.getElementById('p_position').value.trim();
+  u.jersey = document.getElementById('p_jersey').value || u.jersey;
+  u.ovr = Number(document.getElementById('p_ovr').value) || u.ovr;
+  u.avatar = document.getElementById('p_avatar').value || u.avatar;
+  setUsers(users);
+  setCurrent(u);
+  renderAll();
+  alert('Profile updated.');
+});
+
+/* Delete account */
+document.getElementById('deleteAccount').addEventListener('click', ()=>{
+  if(!confirm('Delete your account? This cannot be undone.')) return;
+  const cur = getCurrent();
+  if(!cur) return;
+  let users = getUsers();
+  users = users.filter(u=>u.id!==cur.id);
+  setUsers(users);
+  setCurrent(null);
+  renderAll();
+  showPage('login');
+});
+
+/* ========= Formation ========= */
+const pitch = document.getElementById('pitch');
+// default formation slots (11)
+const formationPositions = ['GK','LB','CB','CB','RB','LM','CM','RM','LW','ST','RW'];
+
+// numeric percentage coordinates for each slot (left %, top %)
+const FORMATION_COORDS = [
+  {left:50, top:8},    // GK
+  {left:20, top:25},   // LB
+  {left:40, top:25},   // CB
+  {left:60, top:25},   // CB
+  {left:80, top:25},   // RB
+  {left:15, top:45},   // LM
+  {left:50, top:45},   // CM
+  {left:85, top:45},   // RM
+  {left:25, top:65},   // LW
+  {left:50, top:70},   // ST
+  {left:75, top:65}    // RW
+];
+
+// state: slotIndex -> userId
+let slotAssignments = {};
+
+// position limits map: { POS: max }
+let positionLimits = {};
+
+function renderFormation(){
+  const usersArr = getUsers();
+  pitch.innerHTML = '';
+  // Set new field background
+  pitch.style.backgroundImage = 'url("/assets/Football Field.png")';
+  pitch.style.backgroundSize = 'cover';
+  pitch.style.backgroundPosition = 'center';
+  pitch.style.backgroundRepeat = 'no-repeat';
+  // ensure pitch has an appropriate aspect ratio for the field image
+  pitch.style.minHeight = '520px';
+  pitch.style.height = pitch.style.height || '520px';
+
+
+/* Save / Load formations UI */
+document.getElementById('saveFormationBtn').addEventListener('click', ()=>{
+  const html = document.createElement('div'); html.className='modal';
+  html.innerHTML = `<div class="modal-card"><h3>Save Formation</h3>
+    <label>Name<input id="formationName" placeholder="e.g. Good Defence"/></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;"><button id="saveFormationConfirm" class="btn primary">Save</button><button id="saveFormationCancel" class="btn">Cancel</button></div>
+  </div>`;
+  document.getElementById('modalRoot').appendChild(html);
+  document.getElementById('saveFormationCancel').onclick = ()=> html.remove();
+  document.getElementById('saveFormationConfirm').onclick = ()=>{
+    const name = document.getElementById('formationName').value.trim() || ('Formation ' + new Date().toLocaleString());
+    const cur = getCurrent();
+    const payload = { name, slotAssignments, formationPositions, createdBy: cur ? cur.id : null };
+    socket.emit('save-formation', payload, (res)=>{
+      if(res && res.ok){ alert('Formation saved'); html.remove(); socket.emit('get-formations'); }
+      else alert('Save failed');
+    });
+  };
+});
+
+function renderSavedFormations(){
+  const container = document.getElementById('adminLog') || document.getElementById('bench');
+  // try to find a dedicated container; add one near the bench if not present
+  let holder = document.getElementById('savedFormationsList');
+  if(!holder){
+    const side = document.querySelector('.formation-sidebar');
+    if(side){
+      const sec = document.createElement('div'); sec.className='sidebar-section';
+      sec.innerHTML = '<h4>Saved Formations</h4><div id="savedFormationsList"></div>';
+      side.appendChild(sec);
+      holder = document.getElementById('savedFormationsList');
+    }
+  }
+  if(!holder) return;
+  holder.innerHTML = savedFormations.length === 0 ? '<div class="muted">No saved formations</div>' : savedFormations.map(f=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><div><strong>${escapeHtml(f.name)}</strong><div style="font-size:0.8rem;color:var(--muted)">By: ${escapeHtml((getUsers().find(u=>u.id===f.createdBy)||{username:'Unknown'}).username)} • ${new Date(f.createdAt).toLocaleString()}</div></div><div style="display:flex;gap:6px"><button class="btn small load-formation" data-id="${f.id}">Load</button><button class="btn small delete-formation" data-id="${f.id}">Delete</button></div></div>`).join('');
+  holder.querySelectorAll('.load-formation').forEach(b=> b.addEventListener('click', (e)=>{
+    const id = e.currentTarget.dataset.id; const f = savedFormations.find(x=>x.id===id); if(!f) return alert('Not found');
+    slotAssignments = Object.assign({}, f.slotAssignments || {}); renderFormation();
+  }));
+  holder.querySelectorAll('.delete-formation').forEach(b=> b.addEventListener('click', (e)=>{
+    const id = e.currentTarget.dataset.id; if(!confirm('Delete formation?')) return; socket.emit('delete-formation', { id }, (res)=>{ if(res && res.ok){ socket.emit('get-formations'); }else alert('Delete failed'); });
+  }));
+}
+
+// send current formation to chat
+document.getElementById('sendFormationChat').addEventListener('click', ()=>{
+  // render a snapshot of the pitch with players into a canvas and send as image in chat
+  const pw = pitch.clientWidth || pitch.offsetWidth;
+  const ph = pitch.clientHeight || pitch.offsetHeight || 520;
+  const canvas = document.createElement('canvas'); canvas.width = pw; canvas.height = ph;
+  const ctx = canvas.getContext('2d');
+  // draw background field - use computed background-image from pitch element
+  const computedStyle = window.getComputedStyle(pitch);
+  const bgUrl = computedStyle.backgroundImage.slice(4, -1).replace(/["']/g, "");
+  const bg = new Image(); 
+  bg.crossOrigin = 'anonymous'; 
+  bg.src = bgUrl;
+  bg.onload = async () => {
+    // draw background to cover canvas
+    ctx.drawImage(bg, 0, 0, pw, ph);
+    // draw each slot avatar and name
+    const users = getUsers();
+    for(let i=0;i<formationPositions.length;i++){
+      const uid = slotAssignments[i];
+      if(!uid) continue;
+      const user = users.find(u=>u.id===uid);
+      if(!user) continue;
+        // compute pixel pos based on shared FORMATION_COORDS
+        const c = FORMATION_COORDS[i] || { left: 50, top: 50 };
+        const left = Math.round((c.left / 100) * pw);
+        const top = Math.round((c.top / 100) * ph);
+      // draw avatar circle
+      try{
+        const img = new Image(); img.crossOrigin='anonymous'; img.src = user.avatar || '/assets/default-avatar.png';
+        await new Promise((res,rej)=>{ img.onload = res; img.onerror = res; });
+        const r = Math.round(pw * 0.06); // radius proportional to width
+        // circular clip
+        ctx.save(); ctx.beginPath(); ctx.arc(left, top, r, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+        ctx.drawImage(img, left - r, top - r, r*2, r*2);
+        ctx.restore();
+        // draw name below
+        ctx.fillStyle = 'white'; ctx.font = `${Math.max(12, Math.round(pw*0.02))}px Arial`; ctx.textAlign = 'center';
+        ctx.fillText(user.username || 'Player', left, top + r + 18);
+      }catch(e){ console.warn('avatar draw err', e); }
+    }
+    const dataUrl = canvas.toDataURL('image/png');
+    const name = prompt('Optional caption for this formation (leave empty for none):') || '';
+    const cur = getCurrent();
+    const payload = { type: 'formation-image', dataUrl, name };
+    const msg = { from: cur ? cur.id : 'system', fromName: cur ? cur.username : 'System', msg: JSON.stringify(payload), time: new Date().toISOString() };
+    const chats = getChats(); chats.push(msg); setChats(chats); try{ socket.emit('chat-message', msg); }catch(e){}
+    alert('Formation image sent to chat');
+  };
+  bg.onerror = ()=> alert('Failed to load field image for snapshot');
+});
+  const coords = FORMATION_COORDS;
+
+  formationPositions.forEach((slotPos, i)=>{
+    const el = document.createElement('div');
+    el.className = 'field-player slot';
+    el.dataset.slotIndex = String(i);
+    el.dataset.slotPos = slotPos;
+  const c = coords[i] || {left: (10 + i*8), top: (20 + i*5)};
+  // compute pixel position based on current pitch size so players line up correctly regardless of aspect
+  const pw = pitch.clientWidth || pitch.offsetWidth;
+  const ph = pitch.clientHeight || pitch.offsetHeight || 520;
+  const leftPx = Math.round((Number(c.left) / 100) * pw);
+  const topPx = Math.round((Number(c.top) / 100) * ph);
+  el.style.left = leftPx + 'px'; el.style.top = topPx + 'px';
+
+    // droppable handlers
+    el.addEventListener('dragover', e=> e.preventDefault());
+    el.addEventListener('drop', onDropToSlot);
+
+    const assignedId = slotAssignments[i];
+    if(assignedId){
+      const user = usersArr.find(u=>u.id===assignedId);
+      if(user){
+        el.innerHTML = `
+          <img class="fp-avatar" src="${user.avatar||'/assets/default-avatar.png'}" onerror="this.src='/assets/default-avatar.png'" draggable="true" ondragstart="onDragStart(event)" data-userid="${user.id}" />
+          <div class="fp-name">${escapeHtml(user.username)}<div class="pos-tag">${escapeHtml(user.position||slotPos)}</div></div>
+        `;
+      } else {
+        el.innerHTML = `<div class="fp-name">Empty</div>`;
+      }
+    } else {
+      el.innerHTML = `<div class="fp-name">${escapeHtml(slotPos)}<div class="pos-slot-hint">Drop player here</div></div>`;
+    }
+
+    // allow dragging the slot content (to bench)
+    el.addEventListener('dragstart', onDragStart);
+    // clicking an empty slot opens a quick assign menu
+    el.addEventListener('click', (ev)=>{
+      ev.stopPropagation();
+      handleSlotClick(i);
+    });
+
+    pitch.appendChild(el);
+  });
+
+  // render available players and bench
+  renderAvailableAndBench();
+}
+
+/* Quick assign UI when clicking a slot */
+function handleSlotClick(slotIdx){
+  const users = getUsers();
+  const assigned = new Set(Object.values(slotAssignments));
+  // build modal with list of users (available + bench + option to clear)
+  const html = document.createElement('div'); html.className='modal';
+  html.innerHTML = `<div class="modal-card"><h3>Assign to ${formationPositions[slotIdx] || 'Slot'}</h3><div id="slotAssignList" style="max-height:320px;overflow:auto;margin-top:8px"></div><div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;"><button id="clearSlot" class="btn">Clear Slot</button><button id="cancelAssign" class="btn">Cancel</button></div></div>`;
+  document.getElementById('modalRoot').appendChild(html);
+  const list = document.getElementById('slotAssignList');
+  // option: show only unassigned + currently assigned
+  users.forEach(u=>{
+    const isAssigned = assigned.has(u.id);
+    const row = document.createElement('div');
+    row.style.display='flex'; row.style.alignItems='center'; row.style.justifyContent='space-between'; row.style.padding='6px 4px';
+    row.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><img src="${u.avatar||'/assets/default-avatar.png'}" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.src='/assets/default-avatar.png'"/><div><div style="font-weight:700">${escapeHtml(u.username)}</div><div style="font-size:0.85rem;color:var(--muted)">#${u.jersey||'-'} • ${escapeHtml(u.position||'-')}</div></div></div><div><button class="btn small assign-btn" data-uid="${u.id}">${isAssigned? 'Move' : 'Assign'}</button></div>`;
+    list.appendChild(row);
+  });
+  document.getElementById('cancelAssign').onclick = ()=> html.remove();
+  document.getElementById('clearSlot').onclick = ()=>{ delete slotAssignments[slotIdx]; renderFormation(); socket.emit('formation-changed', { slotAssignments }); html.remove(); };
+  list.querySelectorAll('.assign-btn').forEach(b=> b.addEventListener('click', (e)=>{
+    const uid = e.currentTarget.dataset.uid;
+    // remove previous assignment for this uid
+    for(const k in slotAssignments){ if(slotAssignments[k]===uid) delete slotAssignments[k]; }
+    slotAssignments[slotIdx] = uid;
+    renderFormation();
+    try{ socket.emit('formation-changed', { slotAssignments }); }catch(e){}
+    html.remove();
+  }));
+}
+
+function renderAvailableAndBench(){
+  const usersArr = getUsers().slice();
+  const assigned = new Set(Object.values(slotAssignments));
+  const availableEl = document.getElementById('availablePlayers');
+  const benchEl = document.getElementById('bench');
+  if(!availableEl || !benchEl) return;
+  availableEl.innerHTML = '';
+  benchEl.innerHTML = '';
+
+  // Add style for new circular subs design if not exists
+  if(!document.getElementById('subsStyles')) {
+    const style = document.createElement('style');
+    style.id = 'subsStyles';
+    style.textContent = `
+      .formation-sidebar {
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+        border-left: 1px solid rgba(255,255,255,0.1);
+        padding: 1rem;
+      }
+      .sub-player {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin: 0.5rem auto;
+        cursor: grab;
+        transition: all 0.3s ease;
+      }
+      .sub-player:hover {
+        transform: scale(1.05);
+      }
+      .sub-player:active {
+        cursor: grabbing;
+      }
+      .sub-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.2);
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+      .sub-player:hover .sub-avatar {
+        border-color: rgba(255,255,255,0.5);
+        box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      }
+      .sub-info {
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+      .sub-player:hover .sub-info {
+        opacity: 1;
+        bottom: -20px;
+      }
+      .sub-position {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #444;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #222;
+      }
+      .on-pitch-badge {
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        background: linear-gradient(45deg, #4CAF50, #45a049);
+        color: white;
+        padding: 3px;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #222;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  usersArr.forEach(u=>{
+    const card = document.createElement('div');
+    card.className = 'sub-player';
+    card.draggable = true;
+    card.dataset.userid = u.id;
+    
+    const onPitch = assigned.has(u.id);
+    const slotIndex = onPitch ? Object.keys(slotAssignments).find(k=>slotAssignments[k]===u.id) : null;
+    
+    card.innerHTML = `
+      <img src="${u.avatar||'/assets/default-avatar.png'}" class="sub-avatar" 
+           onerror="this.src='/assets/default-avatar.png'" />
+      ${u.position ? `<div class="sub-position">${u.position.slice(0,2)}</div>` : ''}
+      ${onPitch ? `<div class="on-pitch-badge">${Number(slotIndex) + 1}</div>` : ''}
+      <div class="sub-info">
+        ${escapeHtml(u.username)}
+        ${u.jersey ? `#${u.jersey}` : ''}
+      </div>
+    `;
+    
+    card.addEventListener('dragstart', onDragStart);
+    
+    if(onPitch){
+      benchEl.appendChild(card);
+    } else {
+      availableEl.appendChild(card);
+    }
+  });
+
+  // make bench and available droppable
+  benchEl.addEventListener('dragover', e=> e.preventDefault());
+  benchEl.addEventListener('drop', e=>{
+    e.preventDefault();
+    const uid = e.dataTransfer.getData('text/plain');
+    // remove assignment if exists
+    for(const k in slotAssignments){ if(slotAssignments[k]===uid) delete slotAssignments[k]; }
+    renderFormation();
+  });
+  // request current saved formations list (for sidebar UI)
+  try{ socket.emit('get-formations'); }catch(e){}
+}
+
+// Reposition slots on window resize so they follow pitch aspect
+let _resizeTimer = null;
+window.addEventListener('resize', ()=>{
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(()=>{ try{ renderFormation(); }catch(e){} }, 150);
+});
+
+function onDragStart(e){
+  // element with dataset.userid
+  const el = e.target.closest('[data-userid]') || e.target.closest('.slot');
+  if(!el) return;
+  const uid = el.dataset.userid;
+  if(uid) e.dataTransfer.setData('text/plain', uid);
+  else {
+    // if dragging from a slot, find assigned userId
+    const slot = el.closest('.slot');
+    if(slot){
+      const idx = slot.dataset.slotIndex;
+      const assigned = slotAssignments[idx];
+      if(assigned) e.dataTransfer.setData('text/plain', assigned);
+    }
+  }
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function onDropToSlot(e){
+  e.preventDefault();
+  const slot = e.currentTarget;
+  const slotIdx = slot.dataset.slotIndex;
+  const slotPos = slot.dataset.slotPos;
+  const uid = e.dataTransfer.getData('text/plain');
+  if(!uid) return;
+
+  const usersArr = getUsers();
+  const user = usersArr.find(u=>u.id===uid);
+  if(!user) return;
+
+  // If position limits enabled, check
+  const enabled = document.getElementById('enablePositionLimits')?.checked;
+  if(enabled){
+    // compute counts of user.position on pitch after this assignment
+    const pos = user.position || slotPos;
+    const currentCount = Object.values(slotAssignments).filter(id=>{
+      const uu = usersArr.find(x=>x.id===id);
+      return uu && (uu.position||'') === pos;
+    }).length;
+    const max = positionLimits[pos] || null;
+    // if id is already assigned somewhere, decrement count as we'll move it
+    const alreadySlot = Object.keys(slotAssignments).find(k=>slotAssignments[k]===uid);
+    let effectiveCount = currentCount;
+    if(alreadySlot) effectiveCount = Math.max(0, effectiveCount - 1);
+
+    if(max !== null && max !== undefined && max !== '' && max >= 0){
+      if(effectiveCount + 1 > Number(max)){
+        // problem
+        slot.classList.add('invalid');
+        setTimeout(()=> slot.classList.remove('invalid'), 1600);
+        alert(`Position limit exceeded: ${pos} max ${max}`);
+        return;
+      }
+    }
+  }
+
+  // remove from previous slot
+  for(const k in slotAssignments){ if(slotAssignments[k]===uid) delete slotAssignments[k]; }
+  // assign to this slot
+  slotAssignments[slotIdx] = uid;
+  renderFormation();
+}
+
+/* Auto best11 */
+document.getElementById('best11').addEventListener('click', ()=>{
+  const users = getUsers().slice().sort((a,b)=> (b.ovr||0) - (a.ovr||0));
+  // assign top 11 to slots
+  slotAssignments = {};
+  for(let i=0;i<formationPositions.length;i++){
+    if(users[i]) slotAssignments[i] = users[i].id;
+  }
+  renderFormation();
+});
+
+// Position limits config UI
+document.getElementById('posLimitAdd')?.addEventListener('click', ()=>{
+  const pos = document.getElementById('posLimitSelect').value;
+  const val = document.getElementById('posLimitValue').value;
+  if(!pos) return;
+  if(val === '') {
+    delete positionLimits[pos];
+  } else {
+    positionLimits[pos] = Number(val);
+  }
+  refreshPosLimitsUI();
+});
+
+function refreshPosLimitsUI(){
+  const container = document.getElementById('posLimitsList');
+  if(!container) return;
+  container.innerHTML = Object.keys(positionLimits).length === 0 ? '<div class="muted">No limits set</div>' : Object.entries(positionLimits).map(([p,v])=>`<div>${p}: ${v} <button data-pos="${p}" class="btn small remove-pos">Remove</button></div>`).join('');
+  document.querySelectorAll('.remove-pos').forEach(b=> b.addEventListener('click', e=>{ const p = e.target.dataset.pos; delete positionLimits[p]; refreshPosLimitsUI(); }));
+}
+
+document.getElementById('enablePositionLimits')?.addEventListener('change', (e)=>{
+  const enabled = e.target.checked;
+  const el = document.getElementById('positionLimitsConfig');
+  if(el) el.style.opacity = enabled ? '1' : '0.6';
+});
+
+// Export formation assignment (slot -> user)
+document.getElementById('exportFormation')?.addEventListener('click', ()=>{
+  const exportData = { slotAssignments, formationPositions };
+  const blob = new Blob([JSON.stringify(exportData, null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'formation_export.json'; a.click();
+});
+
+// initialize UI state
+refreshPosLimitsUI();
+
+/* ========= Chat ========= */
+// Open a direct message with a user id and update history so deep-links work
+function openDM(userId){
+  try{
+    if(!userId) return;
+    selectedDMUser = userId;
+    if(window.dmNotifications) window.dmNotifications[userId] = 0;
+    // show chat page and render
+    showPage('chat');
+    renderChat();
+    // focus input after short delay
+    setTimeout(()=> document.getElementById('chatInput')?.focus(), 120);
+    // update browser URL for deep-linking
+    try{ history.replaceState(null, '', '/chat/' + encodeURIComponent(String(userId))); }catch(e){}
+  }catch(e){ console.warn('openDM error', e); }
+}
+
+function renderChat(){
+  const box = document.getElementById('chatBox');
+  if(!box) return;
+  const chats = getChats();
+  if(chats.length===0){ 
+    box.innerHTML='<div class="empty">No messages yet.</div>'; 
+    return; 
+  }
+  
+  // Create or render contacts / DM bar (above chat area)
+  const panel = box.parentElement;
+  if(panel){
+    let contacts = document.getElementById('chatContacts');
+    if(!contacts){
+      contacts = document.createElement('div');
+      contacts.id = 'chatContacts';
+      contacts.style.display = 'flex';
+      contacts.style.gap = '8px';
+      contacts.style.alignItems = 'center';
+      contacts.style.marginBottom = '8px';
+      contacts.style.overflowX = 'auto';
+      panel.insertBefore(contacts, box);
+    }
+    // build contacts list
+    const usersList = getUsers().filter(u=> u.id !== getCurrent()?.id ).slice(0,60);
+    contacts.innerHTML = '';
+    const publicBtn = document.createElement('button');
+    publicBtn.className = 'btn small';
+    publicBtn.innerText = selectedDMUser ? 'Public Chat' : 'Public (active)';
+    publicBtn.onclick = ()=>{ selectedDMUser = null; renderChat(); };
+    contacts.appendChild(publicBtn);
+    usersList.forEach(u=>{
+      const btn = document.createElement('button');
+      btn.className = 'btn small';
+      btn.style.display = 'flex'; btn.style.alignItems='center'; btn.style.gap='6px';
+      btn.innerHTML = `<img src="${u.avatar||'/assets/default-avatar.png'}" style="width:28px;height:28px;border-radius:50%;object-fit:cover" onerror="this.src='/assets/default-avatar.png'" /> <span style="font-weight:700">${escapeHtml(u.username)}</span> ${window.dmNotifications && window.dmNotifications[u.id] ? `<span class="dm-badge">${window.dmNotifications[u.id]}</span>` : ''}`;
+      btn.onclick = ()=>{ openDM(u.id); };
+      contacts.appendChild(btn);
+    });
+    // add a close DM button when in DM
+    if(selectedDMUser){
+      const close = document.createElement('button'); close.className='btn small'; close.innerText='Close DM'; close.onclick = ()=>{ closeDM(); };
+      contacts.appendChild(close);
+    }
+  }
+
+  // Clear existing content
+  box.innerHTML = '';
+
+  // choose messages to display based on DM selection and role
+  const cur = getCurrent();
+  const isAdmin = cur && cur.role === 'admin';
+
+  // Build display list
+  let display = [];
+  if(selectedDMUser){
+    display = chats.filter(c => {
+      // DM messages include a 'to' property on the chat object
+      return (c.to && ((c.to === selectedDMUser && c.from === cur.id) || (c.to === cur.id && c.from === selectedDMUser)));
+    });
+  } else {
+    // Public mode: show only public messages (no c.to) unless admin, then include DMs as marked
+    display = chats.filter(c => { if(!c.to) return true; return isAdmin; });
+  }
+
+  // Render messages
+  let lastMsg = '';
+  display.forEach(c => {
+    if(c.msg === lastMsg) return; lastMsg = c.msg;
+    const isSent = c.from === cur.id;
+    const div = document.createElement('div');
+    div.className = `chat-msg ${isSent ? 'sent' : 'received'}`;
+
+    // Try to parse structured messages (images, audio, polls, formation snapshots, dm)
+    let rendered = '';
+    try{
+      const payload = JSON.parse(c.msg);
+      if(payload && payload.type === 'image'){
+        rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}<div class="chat-image-wrap"><img src="${payload.dataUrl}" alt="image" class="chat-image"/></div>`;
+      } else if(payload && (payload.type === 'audio' || payload.type === 'voice')){
+        rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}<div class="chat-audio-wrap"><audio controls src="${payload.dataUrl}"></audio></div>`;
+      } else if(payload && payload.type === 'formation-image'){
+        rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}<div class="chat-image-wrap"><img src="${payload.dataUrl}" alt="formation" class="chat-image"/></div>${payload.name?`<div class="chat-caption">${escapeHtml(payload.name)}</div>`:''}`;
+      } else if(payload && payload.type === 'poll'){
+        const poll = payload.poll;
+        const optionsHtml = (poll.options||[]).map((opt, idx)=>{ const votes = (poll.votes && poll.votes[idx]) || 0; return `<div class="poll-option" data-poll="${poll.id}" data-idx="${idx}"><button class="btn small vote-btn" data-poll="${poll.id}" data-idx="${idx}" data-multi="${poll.multi? 'true':'false'}">${escapeHtml(opt)}</button> <span class="vote-count">${votes}</span></div>`; }).join('');
+        rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}<div class="chat-poll"><div class="poll-question">${escapeHtml(poll.question||'Poll')}</div>${optionsHtml}</div>`;
+      } else if(payload && payload.type === 'dm'){
+        // private message payload
+        // If admin viewing public, mark DM origin/recipients
+        if(!selectedDMUser && isAdmin){
+          rendered = `<div style="opacity:0.9;font-size:0.85rem;color:var(--muted)">[Private] ${escapeHtml(c.fromName)} → ${escapeHtml((getUsers().find(u=>u.id===c.to)||{username:c.to}).username||c.to)}</div><div style="margin-top:6px">${escapeHtml(payload.text)}</div>`;
+        } else {
+          rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}${escapeHtml(payload.text)}`;
+        }
+      } else {
+        rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}${escapeHtml(String(c.msg))}`;
+      }
+    }catch(e){
+      rendered = `${!isSent ? `<b>${escapeHtml(c.fromName)}</b><br>` : ''}${escapeHtml(c.msg)}`;
+    }
+
+    div.innerHTML = `
+      <div class="chat-bubble">
+        ${rendered}
+      </div>
+      <div class="chat-time">${new Date(c.time).toLocaleTimeString()}</div>
+    `;
+    box.appendChild(div);
+  });
+
+  // Scroll to bottom
+  box.scrollTop = box.scrollHeight;
+}
+document.getElementById('sendChat').addEventListener('click', ()=>{
+  const txt = document.getElementById('chatInput').value.trim();
+  if(!txt) return;
+  const cur = getCurrent(); 
+  if(!cur) return alert('Login first.');
+  
+  // Prevent duplicate messages
+  const lastMsg = getChats().slice(-1)[0]?.msg;
+  if(txt === lastMsg) return;
+  
+  // If a DM target is selected, send a private message instead
+  if(selectedDMUser){
+    const payload = { toUserId: selectedDMUser, from: cur.id, fromName: cur.username, msg: txt, time: nowISO() };
+    // optimistically add to chat list for immediate feedback
+    const dmMsg = { from: cur.id, fromName: cur.username, to: selectedDMUser, msg: JSON.stringify({ type: 'dm', text: txt }), time: nowISO() };
+    const chats = getChats(); chats.push(dmMsg); setChats(chats);
+    renderChat();
+    try{ socket.emit('dm-send', payload); }catch(e){ console.warn('dm send failed', e); }
+    document.getElementById('chatInput').value = '';
+    // clear unread for that contact
+    if(window.dmNotifications) window.dmNotifications[selectedDMUser] = 0; renderUsers();
+    return;
+  }
+
+  const msg = { 
+    from: cur.id, 
+    fromName: cur.username, 
+    msg: txt, 
+    time: nowISO() 
+  };
+  
+  const chats = getChats(); 
+  chats.push(msg); 
+  setChats(chats);
+  renderChat();
+  socket.emit('chat-message', msg);
+  document.getElementById('chatInput').value = '';
+});
+
+// Send chat on Enter (Shift+Enter for newline)
+document.getElementById('chatInput').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' && !e.shiftKey){
+    e.preventDefault();
+    document.getElementById('sendChat').click();
+  }
+});
+
+/* Chat attachments & voice recording handlers */
+const chatFile = document.getElementById('chatFile');
+document.getElementById('attachBtn').addEventListener('click', ()=> chatFile.click());
+chatFile.addEventListener('change', async (ev)=>{
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const cur = getCurrent(); if(!cur) return alert('Login first.');
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const dataUrl = reader.result;
+    const type = f.type.startsWith('image/') ? 'image' : 'audio';
+    const payload = { type, dataUrl, name: f.name };
+    const msg = { from: cur.id, fromName: cur.username, msg: JSON.stringify(payload), time: nowISO() };
+    const chats = getChats(); chats.push(msg); setChats(chats); try{ socket.emit('chat-message', msg); }catch(e){}
+    chatFile.value = '';
+  };
+  reader.readAsDataURL(f);
+});
+
+let mediaRecorder = null; let audioChunks = [];
+document.getElementById('recordBtn').addEventListener('click', async ()=>{
+  if(!mediaRecorder || mediaRecorder.state === 'inactive'){
+    // start recording
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.ondataavailable = e=> audioChunks.push(e.data);
+      mediaRecorder.onstop = async ()=>{
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onload = ()=>{
+          const dataUrl = reader.result;
+          const cur = getCurrent(); if(!cur) return alert('Login first.');
+          const payload = { type: 'voice', dataUrl, name: 'voice.webm' };
+          const msg = { from: cur.id, fromName: cur.username, msg: JSON.stringify(payload), time: nowISO() };
+          const chats = getChats(); chats.push(msg); setChats(chats); try{ socket.emit('chat-message', msg); }catch(e){}
+        };
+        reader.readAsDataURL(blob);
+      };
+      mediaRecorder.start();
+      document.getElementById('recordBtn').innerText = '⏺️ Recording';
+    }catch(e){ alert('Microphone access denied or not available'); }
+  } else if(mediaRecorder && mediaRecorder.state === 'recording'){
+    mediaRecorder.stop();
+    document.getElementById('recordBtn').innerText = '🎤';
+  }
+});
+
+/* Poll vote flow: emit poll-vote to server instead of re-posting chat messages */
+function votePoll(pollId, optionIndex, multi){
+  const cur = getCurrent(); if(!cur) return alert('Login first.');
+  const payload = { pollId, voterId: cur.id, selections: Array.isArray(optionIndex)? optionIndex : [Number(optionIndex)], multi: !!multi };
+  try{ socket.emit('poll-vote', payload); }catch(e){ console.warn('vote emit failed', e); }
+}
+
+// handle poll-updated from server and refresh local chats
+socket.on('poll-updated', ({ pollId, chatTime, poll }) => {
+  const chats = getChats();
+  for(let i=0;i<chats.length;i++){
+    try{
+      const d = JSON.parse(chats[i].msg);
+      if(d && d.type === 'poll' && d.poll && d.poll.id === pollId){
+        d.poll = poll; chats[i].msg = JSON.stringify(d); setChats(chats); renderChat(); break;
+      }
+    }catch(e){}
+  }
+});
+
+/* ========= Admin actions ========= */
+document.getElementById('btnAdmin').addEventListener('click', ()=>{
+  const cur = getCurrent();
+  if(!cur || cur.role!=='admin'){
+    const pw = prompt('Enter admin password:');
+    if(pw==='Khxzi2010'){
+      // make current user admin if password correct
+      let users = getUsers();
+      const me = getCurrent();
+      if(me){
+        let u = users.find(x=>x.id===me.id);
+        if(u) { u.role = 'admin'; setUsers(users); setCurrent(u); renderAll(); }
+      }
+      showPage('admin');
+      renderAdminPanel();
+    } else {
+      alert('Wrong password.');
+    }
+  } else {
+    showPage('admin');
+    renderAdminPanel();
+  }
+});
+document.getElementById('resetAll').addEventListener('click', ()=>{
+  if(!confirm('Reset ALL data on server? This will delete users, stats and chats.')) return;
+  socket.emit('reset-all');
+  // local UI refresh will happen when server broadcasts sync-data
+});
+document.getElementById('approvePending').addEventListener('click', ()=> alert('No pending system in this build — goals are added live. You can extend this to require approval.'));
+
+/* New: renderAdminPanel - populate admin page with user selector to grant/revoke admin */
+function renderAdminPanel(){
+  const adminLog = document.getElementById('adminLog');
+  const users = getUsers();
+  if(!adminLog) return;
+  const pending = users.filter(u=>u.role==='pending');
+  adminLog.innerHTML = `
+    <div class="admin-panel-card">
+      <label>Select user:
+        <select id="adminUserSelect">${users.map(u => `<option value="${u.id}">${escapeHtml(u.username)}${u.role==='admin'?' (admin)':''}</option>`).join('')}</select>
+      </label>
+      <div class="row" style="margin-top:8px;">
+        <button id="promoteBtn" class="btn primary">Grant Admin</button>
+        <button id="demoteBtn" class="btn danger">Revoke Admin</button>
+      </div>
+      <div style="margin-top:10px;"><small>Promoting gives [Admin] badge everywhere.</small></div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <h4>Pending Registrations</h4>
+      <div id="pendingList">${pending.length===0? '<div class="muted">No pending applications</div>' : pending.map(u=>`
+        <div class="pending-row" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="flex:1">${escapeHtml(u.username)} — ${escapeHtml(u.position||'-')} — #${escapeHtml(u.jersey||'-')}</div>
+          <div>
+            <button class="btn small approve-reg" data-uid="${u.id}">Approve</button>
+            <button class="btn small deny-reg" data-uid="${u.id}">Deny</button>
+          </div>
+        </div>
+      `).join('')}</div>
+    </div>
+  `;
+  document.getElementById('promoteBtn').onclick = ()=>{
+    const uid = document.getElementById('adminUserSelect').value;
+    let users = getUsers();
+    const u = users.find(x=>x.id===uid);
+    if(!u) return alert('User not found');
+    u.role = 'admin';
+    setUsers(users);
+    pushEvent({ type:'admin', text:`${u.username} promoted to Admin`, date: nowISO() });
+    renderAll();
+    renderAdminPanel();
+  };
+  document.getElementById('demoteBtn').onclick = ()=>{
+    const uid = document.getElementById('adminUserSelect').value;
+    let users = getUsers();
+    const u = users.find(x=>x.id===uid);
+    if(!u) return alert('User not found');
+    u.role = 'user';
+    setUsers(users);
+    pushEvent({ type:'admin', text:`${u.username} demoted from Admin`, date: nowISO() });
+    renderAll();
+    renderAdminPanel();
+  };
+
+  // wire pending approve/deny buttons
+  document.querySelectorAll('.approve-reg').forEach(b=> b.addEventListener('click', (e)=>{
+    const uid = e.currentTarget.dataset.uid;
+    if(!confirm('Approve this registration?')) return;
+    socket.emit('approve-registration', { userId: uid });
+    // refresh admin panel after a short delay to allow server broadcast
+    setTimeout(()=> renderAdminPanel(), 400);
+  }));
+  document.querySelectorAll('.deny-reg').forEach(b=> b.addEventListener('click', (e)=>{
+    const uid = e.currentTarget.dataset.uid;
+    if(!confirm('Deny this registration?')) return;
+    const reason = prompt('Optional reason for denial:');
+    socket.emit('deny-registration', { userId: uid, reason });
+    setTimeout(()=> renderAdminPanel(), 400);
+  }));
+}
+
+/* Ensure "My Profile" opens full player profile (editable) instead of plain form */
+document.getElementById('btnMyProfile').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const cur = getCurrent();
+  if(!cur) { showPage('login'); return; }
+  showUserProfile(cur.id);
+});
+
+/* Ensure "My Profile" opens full player profile (editable) instead of plain form */
+document.getElementById('btnMyProfile').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const cur = getCurrent();
+  if(!cur) { showPage('login'); return; }
+  showUserProfile(cur.id);
+});
+
+/* Replace init - use session check if available */
+window.addEventListener('DOMContentLoaded', () => {
+  // Handle deep linking on initial load
+  const path = window.location.pathname;
+  // Default route = first segment or home
+  let route = path.substring(1) || 'home'; // Remove leading slash
+  let roomFromPath = null;
+  let dmTarget = null;
+
+  // Support /vc/:id deep links
+  if(path.startsWith('/vc/')){
+    route = 'vc';
+    roomFromPath = path.split('/').slice(2).join('/');
+    if(!roomFromPath) roomFromPath = null;
+  }
+
+  // Support /users/:id/dm or /user/:id/dm deep links -> open DM view
+  const dmMatch = path.match(/^\/users?\/([^\/]+)\/dm(?:\/)?$/i);
+  if(dmMatch){
+    route = 'chat';
+    dmTarget = decodeURIComponent(dmMatch[1]);
+  }
+
+  // Support /users/:id/vc deep links -> route to vc and use id as room
+  const vcUserMatch = path.match(/^\/users?\/([^\/]+)\/vc(?:\/)?$/i);
+  if(vcUserMatch){
+    route = 'vc';
+    roomFromPath = decodeURIComponent(vcUserMatch[1]);
+  }
+
+  // First check session
+  if(checkSession()){
+    renderAll();
+    showPage(route);
+    // if deep-linked to a VC room, prefill and auto-join
+    if(route === 'vc' && roomFromPath){
+      const rid = decodeURIComponent(roomFromPath);
+      document.getElementById('roomIdInput').value = rid;
+      // auto-click create/join after short delay
+      setTimeout(()=> document.getElementById('createRoom').click(), 350);
+    }
+    // if deep-linked to a DM target, open DM after render
+    if(route === 'chat' && dmTarget){
+      // openDM expects a user id; make sure it's available after renderAll
+      setTimeout(()=>{
+        try{ if(typeof openDM === 'function') openDM(dmTarget); else { selectedDMUser = dmTarget; showPage('chat'); renderChat(); document.getElementById('chatInput')?.focus(); } }catch(e){ console.warn('openDM error', e); }
+      }, 250);
+    }
+  } else {
+    renderAll();
+    showPage('login');
+  }
+});
+
+/* ========= Export / Import ========= */
+document.getElementById('exportData').addEventListener('click', ()=>{
+  const data = {
+    users: getUsers(), goals: getGoals(), chats: getChats(), events: getEvents()
+  };
+  const blob = new Blob([JSON.stringify(data, null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'gulf_academy_export.json'; a.click();
+});
+
+/* ========= Helpers ========= */
+function showRegisterModal(){
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `<div class="modal-card"><h3>Register</h3>
+    <label>Username<input id="r_user" /></label>
+    <label>Password<input id="r_pass" type="password" /></label>
+    <label>Position<input id="r_pos" /></label>
+    <label>Jersey#<input id="r_jersey" type="number" /></label>
+    <div class="row"><button id="r_save" class="btn primary">Create</button><button id="r_cancel" class="btn">Cancel</button></div>
+    <div class="info-text" style="margin-top: 10px; color: #666; font-size: 0.9em;">Please wait until our admins approve your registration request.</div>
+    </div>`;
+  document.getElementById('modalRoot').appendChild(html);
+  document.getElementById('r_cancel').onclick = ()=> html.remove();
+  document.getElementById('r_save').onclick = ()=>{
+    const u = document.getElementById('r_user').value.trim();
+    const p = document.getElementById('r_pass').value;
+    if(!u||!p) return alert('Enter username & password');
+    const users = getUsers();
+    if(users.find(x=>x.username===u)) return alert('Username taken');
+    // Create as pending registration; admin will approve/deny
+    const newU = { id: uid(), username:u, password:p, role:'pending', ovr:0, jersey:document.getElementById('r_jersey').value || null, position: document.getElementById('r_pos').value||'', goals:0, assists:0, xp:0, level:1, avatar:'/assets/logo.png', createdAt: nowISO() };
+    users.push(newU);
+    setUsers(users);
+    // notify server/admins about new registration
+    try{ socket.emit('new-registration', newU); }catch(e){}
+    alert('Application submitted. An admin will review your registration.');
+    html.remove();
+  };
+}
+
+/* escape html */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+/* ========= Init ========= */
+renderAll();
+showPage('login');
+
+/* wire quick action buttons */
+document.getElementById('quickGoal').addEventListener('click', ()=> showAddGoalModal());
+document.getElementById('addGoalBtn').addEventListener('click', ()=> showAddGoalModal());
+document.getElementById('quickAssist').addEventListener('click', ()=> showAddAssistModal());
+document.getElementById('addAssistBtn').addEventListener('click', ()=> showAddAssistModal());
+
+/* Modify assist modal function */
+function showAddAssistModal(){
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `<div class="modal-card"><h3>Add Assist</h3>
+    <label>Date<input id="m_assist_date" type="datetime-local" value="${(new Date()).toISOString().slice(0,16)}" /></label>
+    <label>To whom<input id="m_assist_to" placeholder="Can be any name, registered or not"/></label>
+    <label>Was it a goal?<select id="m_assist_wasgoal"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    <div class="row"><button id="m_assist_save" class="btn primary">Save</button><button id="m_assist_cancel" class="btn">Cancel</button></div></div>`;
+  document.getElementById('modalRoot').appendChild(html);
+  document.getElementById('m_assist_cancel').onclick = ()=> html.remove();
+  document.getElementById('m_assist_save').onclick = ()=>{
+    const date = document.getElementById('m_assist_date').value || nowISO();
+    const toUser = document.getElementById('m_assist_to').value.trim();
+    const wasGoal = document.getElementById('m_assist_wasgoal').value === 'yes';
+    const cur = getCurrent(); if(!cur) return alert('Login first.');
+    const users = getUsers();
+    const me = users.find(u=>u.id===cur.id);
+    me.xp = (me.xp||0) + (isMatchday(date)? 12 : 6);
+    me.assists = (me.assists||0) + 1;
+    setUsers(users);
+    
+    // Handle registered or external player
+    const target = users.find(u=>u.username===toUser);
+    if(target && wasGoal){
+      target.goals = (target.goals||0) + 1;
+      target.xp = (target.xp||0) + (isMatchday(date)? 20 : 10);
+      setUsers(users);
+    }
+    
+    const assists = getGoals();
+    assists.push({
+      id: uid(),
+      playerId: target ? target.id : null,
+      playerName: toUser,
+      assistById: me.id,
+      assistByName: me.username,
+      date,
+      wasGoal,
+      createdAt: nowISO(),
+      isExternal: !target // flag for external player
+    });
+    setGoals(assists);
+    addEvent({ type:'assist', text: `${me.username} assisted ${toUser}`, date: nowISO() });
+    renderAll();
+    socket.emit('goal-added', { 
+      playerName: toUser,
+      date, 
+      type: wasGoal? 'Goal (from assist)':'Assist',
+      assistByName: me.username,
+      totalGoals: target ? target.goals : null
+    });
+    html.remove();
+  };
+}
+
+/* ========= WebRTC 1:1 Call Feature ========= */
+let activeCall = null; // { targetSocketId, targetUserId, targetUsername }
+let callOfferPending = null;
+
+// Initiate a 1:1 direct call to a specific user
+async function initiateDirectCall(userId, username) {
+  const cur = getCurrent();
+  if (!cur) return alert('Login first');
+  
+  if (activeCall) {
+    return alert('You already have an active call. End it first.');
+  }
+
+  // Show calling UI
+  const callingDiv = document.createElement('div');
+  callingDiv.id = 'calling-modal';
+  callingDiv.style.cssText = `
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
+    background: rgba(0,0,0,0.8); z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+  `;
+  callingDiv.innerHTML = `
+    <div style="background: var(--panel); padding: 32px; border-radius: 16px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+      <div style="font-size: 1.4rem; margin-bottom: 12px;">📞 Calling...</div>
+      <div style="color: var(--accent); font-weight: 700; margin-bottom: 20px;">${escapeHtml(username)}</div>
+      <button onclick="cancelDirectCall()" class="btn danger" style="padding: 10px 20px;">Cancel</button>
+    </div>
+  `;
+  document.body.appendChild(callingDiv);
+
+  // Find socket ID for this user (from peerInfo or room-users state)
+  // This is a limitation: we need the target's socket ID, which we only know if they're in the same room
+  // For now, we'll emit a call-request event and let the server route it
+  try {
+    if (localStream) {
+      localStream.getTracks().forEach(t => t.stop());
+    }
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    
+    // Get media first, then request call
+    socket.emit('initiate-call', {
+      targetUserId: userId,
+      targetUsername: username,
+      fromUserId: cur.id,
+      fromUsername: cur.username,
+      callType: 'voice' // 'voice' or 'video'
+    });
+
+    activeCall = { targetUserId: userId, targetUsername: username, status: 'calling' };
+    callOfferPending = { targetUserId: userId };
+  } catch (e) {
+    console.error('Failed to get media for call', e);
+    callingDiv.remove();
+    alert('Failed to access microphone: ' + e.message);
+  }
+}
+
+function cancelDirectCall() {
+  const modal = document.getElementById('calling-modal');
+  if (modal) modal.remove();
+
+  if (activeCall) {
+    socket.emit('cancel-call', { targetUserId: activeCall.targetUserId });
+    activeCall = null;
+  }
+
+  if (localStream) {
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+  }
+}
+
+// Server sends this when call is initiated on the other end
+socket.on('incoming-call', (data) => {
+  const { fromUserId, fromUsername } = data;
+  
+  if (activeCall) {
+    socket.emit('reject-call', { targetUserId: fromUserId, reason: 'busy' });
+    return;
+  }
+
+  const modal = document.createElement('div');
+  modal.id = 'incoming-call-modal';
+  modal.style.cssText = `
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
+    background: rgba(0,0,0,0.8); z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+  `;
+  modal.innerHTML = `
+    <div style="background: var(--panel); padding: 32px; border-radius: 16px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+      <div style="font-size: 1.4rem; margin-bottom: 12px;">📞 Incoming call...</div>
+      <div style="color: var(--accent); font-weight: 700; margin-bottom: 20px;">${escapeHtml(fromUsername)}</div>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button onclick="acceptDirectCall('${fromUserId}', '${escapeHtml(fromUsername)}')" class="btn primary" style="padding: 10px 20px;">Accept</button>
+        <button onclick="rejectDirectCall('${fromUserId}')" class="btn danger" style="padding: 10px 20px;">Decline</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+});
+
+async function acceptDirectCall(fromUserId, fromUsername) {
+  const modal = document.getElementById('incoming-call-modal');
+  if (modal) modal.remove();
+
+  try {
+    if (localStream) {
+      localStream.getTracks().forEach(t => t.stop());
+    }
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    
+    activeCall = { targetUserId: fromUserId, targetUsername: fromUsername, status: 'connected' };
+    socket.emit('accept-call', { targetUserId: fromUserId });
+    showDirectCallUI(fromUserId, fromUsername);
+  } catch (e) {
+    console.error('Failed to get media for call', e);
+    alert('Failed to access microphone: ' + e.message);
+  }
+}
+
+function rejectDirectCall(fromUserId) {
+  const modal = document.getElementById('incoming-call-modal');
+  if (modal) modal.remove();
+  
+  socket.emit('reject-call', { targetUserId: fromUserId, reason: 'declined' });
+}
+
+// Show the active call UI with peer audio/video
+function showDirectCallUI(peerId, peerName) {
+  const modal = document.createElement('div');
+  modal.id = 'active-call-modal';
+  modal.style.cssText = `
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
+    background: rgba(0,0,0,0.95); z-index: 10000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  `;
+  modal.innerHTML = `
+    <div style="text-align: center; color: white; margin-bottom: 24px;">
+      <div style="font-size: 2rem; margin-bottom: 12px;">🎙️ Call Active</div>
+      <div style="font-size: 1.4rem; color: var(--accent);">${escapeHtml(peerName)}</div>
+    </div>
+    <div style="display: flex; gap: 12px; justify-content: center;">
+      <button id="mute-call-btn" onclick="toggleCallMute()" class="btn" style="padding: 12px 20px; background: rgba(255,255,255,0.1);">🎤 Mute</button>
+      <button onclick="endDirectCall()" class="btn danger" style="padding: 12px 20px;">📞 End Call</button>
+    </div>
+    <div id="call-timer" style="color: var(--text-muted); margin-top: 20px; font-size: 1rem;">00:00</div>
+  `;
+  document.body.appendChild(modal);
+
+  // Start call timer
+  let callSeconds = 0;
+  const timerInterval = setInterval(() => {
+    callSeconds++;
+    const mins = Math.floor(callSeconds / 60);
+    const secs = callSeconds % 60;
+    const timerEl = document.getElementById('call-timer');
+    if (timerEl) {
+      timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+  }, 1000);
+
+  activeCall.timerInterval = timerInterval;
+}
+
+function toggleCallMute() {
+  if (!localStream) return;
+  const audioTracks = localStream.getAudioTracks();
+  audioTracks.forEach(track => {
+    track.enabled = !track.enabled;
+  });
+  const btn = document.getElementById('mute-call-btn');
+  if (btn) {
+    btn.textContent = audioTracks[0].enabled ? '🎤 Mute' : '🔇 Unmute';
+  }
+}
+
+function endDirectCall() {
+  const modal = document.getElementById('active-call-modal');
+  if (modal) modal.remove();
+
+  if (activeCall && activeCall.timerInterval) {
+    clearInterval(activeCall.timerInterval);
+  }
+
+  socket.emit('end-call', { targetUserId: activeCall?.targetUserId });
+
+  if (localStream) {
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+  }
+
+  activeCall = null;
+}
+
+// Server-side socket events for call flow
+socket.on('call-accepted', (data) => {
+  const modal = document.getElementById('calling-modal');
+  if (modal) modal.remove();
+  showDirectCallUI(data.fromUserId, data.fromUsername);
+});
+
+socket.on('call-rejected', (data) => {
+  const modal = document.getElementById('calling-modal');
+  if (modal) modal.remove();
+  activeCall = null;
+  alert(`Call declined by ${data.fromUsername || 'user'}`);
+});
+
+socket.on('call-ended', (data) => {
+  const modal = document.getElementById('active-call-modal');
+  if (modal) modal.remove();
+
+  if (activeCall && activeCall.timerInterval) {
+    clearInterval(activeCall.timerInterval);
+  }
+
+  if (localStream) {
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+  }
+
+  activeCall = null;
+  alert('Call ended by peer');
+});
+
+/* ========= WebRTC (basic) ========= */
+
+let localStream = null;
+let pcMap = {}; // peerId -> RTCPeerConnection
+let peerInfo = {}; // socketId -> { username, userId }
+let currentRoom = null;
+let vcMode = 'voice';
+const servers = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+document.getElementById('createRoom').addEventListener('click', async ()=>{
+  const input = document.getElementById('roomIdInput').value.trim();
+  const room = input || ('room-' + Math.random().toString(36).slice(2,8));
+  const mode = document.querySelector('input[name="vcMode"]:checked')?.value || 'voice';
+  joinRoom(room, mode);
+  document.getElementById('roomIdInput').value = room;
+});
+
+document.getElementById('leaveRoom').addEventListener('click', ()=> leaveRoom());
+
+async function joinRoom(roomId, mode){
+  if(currentRoom) { alert('Already in a room'); return; }
+  const cur = getCurrent(); if(!cur) return alert('Login first');
+  currentRoom = roomId;
+  vcMode = mode || 'voice';
+  // show/hide UI areas
+  if(vcMode === 'voice'){
+    document.getElementById('videoGrid').style.display = 'none';
+    document.getElementById('audioList').style.display = 'block';
+  } else {
+    document.getElementById('videoGrid').style.display = 'flex';
+    document.getElementById('audioList').style.display = 'none';
+  }
+  document.getElementById('leaveRoom').classList.remove('hidden');
+  // show copy link button
+  const copyBtn = document.getElementById('copyRoomLink'); if(copyBtn){ copyBtn.classList.remove('hidden'); copyBtn.onclick = ()=>{ try{ navigator.clipboard.writeText(window.location.origin + '/vc/' + encodeURIComponent(roomId)); alert('Link copied to clipboard'); }catch(e){ prompt('Copy this link:', window.location.origin + '/vc/' + encodeURIComponent(roomId)); } } }
+  // get media
+  try {
+    if(vcMode === 'voice') localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    else localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+  } catch(e){
+    console.warn('getUserMedia failed', e);
+    // fallback to audio only
+    localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+    vcMode = 'voice';
+    document.getElementById('videoGrid').style.display = 'none';
+    document.getElementById('audioList').style.display = 'block';
+  }
+  // show local stream
+  addVideoElement('local', localStream, true);
+  socket.emit('join-room', { roomId, userId: cur.id, username: cur.username });
+  // server will send 'room-users' event with list; handle below
+}
+
+socket.on('room-users', async data => {
+  // data: { roomId, clients: [{userId, socketId, username}] }
+  const me = getCurrent();
+  for(const c of data.clients){
+    if(c.userId === me.id) continue;
+    peerInfo[c.socketId] = { username: c.username, userId: c.userId };
+    // create peer connection to each
+    await createPeerConnectionAndOffer(c.socketId, c.username, c.userId);
+  }
+});
+
+socket.on('user-joined-room', ({ socketId, username }) => {
+  // notify and optionally create a peer offer
+  const t = document.createElement('div'); t.className = 'goal-notif animate'; t.innerHTML = `<div style="font-weight:700">${escapeHtml(username)} joined the room</div>`; document.body.appendChild(t); setTimeout(()=> t.classList.add('hide'), 2000); setTimeout(()=> t.remove(), 2600);
+});
+
+socket.on('user-left-room', ({ socketId }) => {
+  // remove their video tile if present
+  const el = document.getElementById('vc-' + socketId); if(el) el.remove();
+});
+
+socket.on('webrtc-offer', async d=>{
+  // {fromSocket, toSocket, sdp}
+  if(d.toSocket !== socket.id) return;
+  const pc = createPeer(d.fromSocket);
+  await pc.setRemoteDescription(new RTCSessionDescription(d.sdp));
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  socket.emit('webrtc-answer', { toSocket: d.fromSocket, fromSocket: socket.id, sdp: pc.localDescription });
+});
+
+socket.on('webrtc-answer', async d=>{
+  if(d.toSocket !== socket.id) return;
+  const pc = pcMap[d.fromSocket];
+  if(!pc) return;
+  await pc.setRemoteDescription(new RTCSessionDescription(d.sdp));
+});
+
+socket.on('webrtc-ice', async d=>{
+  // { fromSocket, candidate, toSocket }
+  if(d.toSocket !== socket.id) return;
+  const pc = pcMap[d.fromSocket];
+  if(pc && d.candidate) {
+    try { await pc.addIceCandidate(new RTCIceCandidate(d.candidate)); } catch(e){ console.warn(e); }
+  }
+});
+
+function createPeer(fromSocket){
+  if(pcMap[fromSocket]) return pcMap[fromSocket];
+  const pc = new RTCPeerConnection(servers);
+  pcMap[fromSocket] = pc;
+  // add local tracks
+  if(localStream){
+    localStream.getTracks().forEach(t=>pc.addTrack(t, localStream));
+  }
+  pc.ontrack = ev => {
+    const stream = ev.streams[0];
+    addVideoElement(fromSocket, stream, false);
+  };
+  pc.onicecandidate = ev => {
+    if(ev.candidate){
+      socket.emit('webrtc-ice', { toSocket: fromSocket, fromSocket: socket.id, candidate: ev.candidate });
+    }
+  };
+  return pc;
+}
+
+async function createPeerConnectionAndOffer(targetSocket, username, userId){
+  // store peer info for labeling
+  peerInfo[targetSocket] = { username, userId };
+  const pc = createPeer(targetSocket);
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  socket.emit('webrtc-offer', { toSocket: targetSocket, fromSocket: socket.id, sdp: pc.localDescription });
+}
+
+function addVideoElement(id, stream, muted){
+  // If stream contains video track and we're in video mode, create a video element.
+  const grid = document.getElementById('videoGrid');
+  const audioList = document.getElementById('audioList');
+  const hasVideo = stream.getVideoTracks && stream.getVideoTracks().length > 0;
+
+  // remove existing element for this id
+  const existing = document.getElementById('vc-' + id);
+  if(existing) existing.remove();
+
+  if(hasVideo && vcMode === 'video'){
+    let v = document.createElement('video');
+    v.id = 'vc-' + id;
+    v.autoplay = true; v.playsInline = true; v.muted = !!muted;
+    v.srcObject = stream;
+    v.className = 'vc-video';
+    v.style = 'width:48%; max-height:480px; object-fit:cover; margin:4px;';
+    grid.appendChild(v);
+  } else {
+    // audio-only participant: create a participant card and hidden audio element to play
+    const wrap = document.createElement('div');
+    wrap.id = 'vc-' + id;
+    wrap.className = 'vc-audio-participant';
+    const name = (id === 'local') ? (getCurrent()?.username || 'You') : (peerInfo[id]?.username || 'Participant');
+    const avatar = '/assets/default-avatar.png';
+    wrap.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><img src="${avatar}" style="width:48px;height:48px;border-radius:6px;object-fit:cover" /><div><div style="font-weight:700">${escapeHtml(name)}</div><div style="font-size:0.85rem;color:var(--muted);">Audio</div></div></div>`;
+    // audio element
+    const a = document.createElement('audio');
+    a.autoplay = true; a.srcObject = stream;
+    a.style.display = 'none';
+    wrap.appendChild(a);
+    audioList.appendChild(wrap);
+  }
+}
+
+function leaveRoom(){
+  // stop streams, pcs
+  for(const k in pcMap){ try { pcMap[k].close(); } catch(e){} }
+  pcMap = {};
+  if(localStream) { localStream.getTracks().forEach(t=>t.stop()); localStream = null; }
+  document.getElementById('videoGrid').innerHTML = '';
+  document.getElementById('audioList').innerHTML = '';
+  if(currentRoom) socket.emit('leave-room', { roomId: currentRoom });
+  currentRoom = null;
+  document.getElementById('leaveRoom').classList.add('hidden');
+  const copyBtn2 = document.getElementById('copyRoomLink'); if(copyBtn2) copyBtn2.classList.add('hidden');
+}
+
+/* Language Toggle */let currentLang = 'en';
+
+function translatePage(lang) {
+  currentLang = lang;
+  const elements = document.querySelectorAll('[data-translate]');
+  elements.forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang][key]) {
+      if (el.tagName === 'INPUT' && el.type === 'submit') {
+        el.value = translations[lang][key];
+      } else {
+        el.textContent = translations[lang][key];
+      }
+    }
+  });
+  
+  // Update placeholders
+  document.querySelectorAll('input[data-placeholder]').forEach(input => {
+    const key = input.getAttribute('data-placeholder');
+    if (translations[lang][key]) {
+      input.placeholder = translations[lang][key];
+    }
+  });
+  
+  // Update button texts
+  if (lang === 'ar') {
+    document.getElementById('languageToggle').textContent = 'English';
+    document.body.style.direction = 'rtl';
+  } else {
+    document.getElementById('languageToggle').textContent = 'العربية';
+    document.body.style.direction = 'ltr';
+  }
+  
+  // Update all dynamic content
+  renderAll();
+}
+
+document.getElementById('languageToggle')?.addEventListener('click', () => {
+  const newLang = currentLang === 'en' ? 'ar' : 'en';
+  translatePage(newLang);
+});
+
+// Initialize page with English
+translatePage('en');
+
+/* Poll functionality */
+document.getElementById('createPoll')?.addEventListener('click', () => {
+  showCreatePollModal();
+});
+
+function showCreatePollModal() {
+  const html = document.createElement('div');
+  html.className = 'modal';
+  html.innerHTML = `
+    <div class="modal-card">
+      <h3>Create Poll</h3>
+      <input id="poll_question" placeholder="Your question" style="width:100%; margin-bottom:10px;" />
+      <div id="poll_options">
+        <input placeholder="Option 1" class="poll-option" style="width:100%; margin-bottom:5px;" />
+        <input placeholder="Option 2" class="poll-option" style="width:100%; margin-bottom:5px;" />
+      </div>
+      <label style="display:block;margin-top:8px;"><input type="checkbox" id="poll_multi" /> Allow multiple selections</label>
+      <button id="add_option" class="btn" style="margin-top:5px;">+ Add Option</button>
+      <div class="row" style="margin-top:10px;">
+        <button id="create_poll" class="btn primary">Create Poll</button>
+        <button id="cancel_poll" class="btn">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalRoot').appendChild(html);
+
+  document.getElementById('add_option').onclick = () => {
+    const options = document.getElementById('poll_options');
+    const newOption = document.createElement('input');
+    newOption.className = 'poll-option';
+    newOption.placeholder = 'Option ' + (options.children.length + 1);
+    newOption.style = 'width:100%; margin-bottom:5px;';
+    options.appendChild(newOption);
+  };
+
+  document.getElementById('cancel_poll').onclick = () => html.remove();
+
+  document.getElementById('create_poll').onclick = () => {
+    const question = document.getElementById('poll_question').value.trim();
+    const options = [...document.querySelectorAll('.poll-option')]
+      .map(o => o.value.trim())
+      .filter(o => o);
+
+    if (!question || options.length < 2) {
+      alert('Please add a question and at least 2 options');
+      return;
+    }
+
+    const pollId = 'poll-' + Math.random().toString(36).substr(2, 9);
+    const poll = {
+      id: pollId,
+      question,
+      options,
+      multi: document.getElementById('poll_multi') ? !!document.getElementById('poll_multi').checked : false,
+      votes: options.map(() => 0),
+      voters: {},
+      createdBy: getCurrent().id,
+      createdAt: nowISO()
+    };
+
+    // Send poll as a special message type
+    const msg = {
+      from: getCurrent().id,
+      fromName: getCurrent().username,
+      msg: JSON.stringify({
+        type: 'poll',
+        poll
+      }),
+      time: nowISO()
+    };
+
+    const chats = getChats();
+    chats.push(msg);
+    setChats(chats);
+    socket.emit('chat-message', msg);
+    renderChat();
+    html.remove();
+  };
+}
+
+// Delegated click handler for poll votes (buttons rendered by renderChat)
+document.getElementById('chatBox').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.vote-btn');
+  if(!btn) return;
+  const pollId = btn.dataset.poll;
+  const idx = Number(btn.dataset.idx);
+  const multi = btn.dataset.multi === 'true';
+  if(!pollId || isNaN(idx)) return;
+  votePoll(pollId, idx, multi);
+});
+
+/* escape for safety final */
+</script>
+</body>
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Football Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.157.0/build/three.module.js",
+            "three/examples/jsm/controls/OrbitControls": "https://unpkg.com/three@0.157.0/examples/jsm/controls/OrbitControls.js"
+        }
+    }
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+        .game-ui {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            pointer-events: none;
+            padding: 20px;
+        }
+        .scoreboard {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin: 0 auto;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 1.2rem;
+            pointer-events: auto;
+        }
+        .score {
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+        .match-time {
+            color: #ffeb3b;
+            font-weight: 700;
+        }
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            pointer-events: auto;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            background: #f0f0f0;
+            font-size: 1rem;
+        }
+        .btn.primary {
+            background: #1976d2;
+            color: white;
+        }
+        .match-feed {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            max-height: 120px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        .match-feed.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .match-feed div {
+            margin-bottom: 4px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+        }
+        #teamSelect {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            padding: 24px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            pointer-events: auto;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .team-card {
+            background: rgba(255,255,255,0.1);
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .team-card:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .team-card.selected {
+            background: #1976d2;
+        }
+        /* Formation slot picker */
+        #slotPicker {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            padding: 24px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            pointer-events: auto;
+            display: none;
+            max-width: 800px;
+            width: 90vw;
+        }
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .slot-card {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            position: relative;
+        }
+        .slot-card:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .slot-card.taken {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .slot-card.selected {
+            background: #1976d2;
+        }
+        .slot-card .role {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+        .slot-card .pos {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .slot-card .owner {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        /* Player labels */
+        .player-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        /* Goal animation */
+        .goal-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ffeb3b;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .goal-flash.visible {
+            opacity: 1;
+            animation: goalPulse 1s ease-out;
+        }
+        @keyframes goalPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        /* Possession indicator */
+        .ball-indicator {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        /* Mobile controls */
+        .mobile-controls { position: fixed; bottom: 12px; left: 12px; right: 12px; pointer-events: none; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+        .joystick { width: 140px; height: 140px; border-radius: 50%; background: rgba(0,0,0,0.25); pointer-events: auto; touch-action: none; position: relative; display:flex; align-items:center; justify-content:center; }
+        .joystick .stick { width: 56px; height: 56px; border-radius:50%; background: rgba(255,255,255,0.9); transform: translate(0,0); transition: transform 0.02s linear; }
+        .mobile-actions { display:flex; flex-direction:column; gap:10px; pointer-events: auto; }
+        .action-btn { width:72px; height:72px; border-radius:12px; background: rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+        .action-btn.small { width:56px; height:56px; border-radius:10px; }
+        .mobile-controls.hidden { display:none; }
+    </style>
+</head>
+<body>
+    <div id="gameCanvas"></div>
+    
+    <div class="game-ui">
+        <div class="scoreboard">
+            <div class="team home">Home <span class="score">0</span></div>
+            <div class="match-time">00:00</div>
+            <div class="team away">Away <span class="score">0</span></div>
+        </div>
+    </div>
+
+    <!-- Mobile controls overlay -->
+    <div id="mobileControls" class="mobile-controls hidden" aria-hidden="true">
+        <div id="joystick" class="joystick" role="application" aria-label="Movement joystick">
+            <div id="stick" class="stick"></div>
+        </div>
+        <div class="mobile-actions">
+            <div id="btnShoot" class="action-btn">Shoot</div>
+            <div style="display:flex;gap:8px;">
+                <div id="btnPass" class="action-btn small">Pass</div>
+                <div id="btnDribble" class="action-btn small">Drbl</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="match-feed" id="matchFeed"></div>
+    
+    <div class="goal-flash">GOAL!</div>
+
+    <div id="playerLabels"></div>
+
+    <div class="controls">
+        <button id="startMatch" class="btn primary">Start Match</button>
+        <button id="resetCam" class="btn">Reset Camera</button>
+        <button id="toggleMode" class="btn">Training Mode</button>
+        <button id="startPenalty" class="btn">Start Penalty</button>
+        <button id="hostMatch" class="btn">Host Match</button>
+        <input id="joinRoomId" placeholder="Room ID" style="padding:6px;border-radius:6px;border:1px solid #ccc; width:110px;" />
+        <button id="joinMatch" class="btn">Join Match</button>
+    </div>
+
+    <div id="teamSelect">
+        <h2>Select Your Team</h2>
+        <div class="team-grid">
+            <div class="team-card" data-team="home">
+                <h3>Home Team</h3>
+                <div>Red Kit</div>
+            </div>
+            <div class="team-card" data-team="away">
+                <h3>Away Team</h3>
+                <div>Blue Kit</div>
+            </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-direction:column;">
+            <div style="display:flex;gap:8px;">
+                <button id="mode1v1ai" class="btn">1v1 vs AI</button>
+                <button id="mode1v1user" class="btn">1v1 vs User</button>
+                <button id="confirmTeam" class="btn primary" disabled>Confirm Selection</button>
+            </div>
+            <small style="color:#ddd;margin-top:6px;">Tip: Use WASD / Arrow keys to move, Space to shoot, P to pass, D to toggle dribble</small>
+        </div>
+    </div>
+
+    <div id="slotPicker">
+        <h2>Select Your Position</h2>
+        <div class="slot-grid">
+            <!-- Slots filled by JS -->
+        </div>
+        <div style="margin-top:12px;">
+            <button id="confirmSlot" class="btn primary" disabled>Confirm Position</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+        import { Game } from './src/game.js';
+
+        // Game state
+        let sim = {
+            scene: null,
+            camera: null,
+            renderer: null,
+            controls: null,
+            pitch: null,
+            ball: null,
+            players: {},
+            clock: new THREE.Clock(),
+            matchState: {
+                inProgress: false,
+                timeElapsed: 0,
+                score: { home: 0, away: 0 },
+                possession: null,
+                lastUpdate: 0
+            }
+        };
+
+        // Ball physics
+        const ballPhysics = {
+            velocity: new THREE.Vector3(),
+            acceleration: new THREE.Vector3(),
+            drag: 0.98,
+            groundFriction: 0.92,
+            gravity: new THREE.Vector3(0, -9.81, 0)
+        };
+
+        // Player formations (4-4-2)
+        const formations = {
+            home: [
+                { pos: [-45, 1, 0], role: 'GK' },
+                { pos: [-35, 1, -15], role: 'LB' },
+                { pos: [-35, 1, -5], role: 'CB' },
+                { pos: [-35, 1, 5], role: 'CB' },
+                { pos: [-35, 1, 15], role: 'RB' },
+                { pos: [-20, 1, -20], role: 'LM' },
+                { pos: [-20, 1, -7], role: 'CM' },
+                { pos: [-20, 1, 7], role: 'CM' },
+                { pos: [-20, 1, 20], role: 'RM' },
+                { pos: [-10, 1, -7], role: 'ST' },
+                { pos: [-10, 1, 7], role: 'ST' }
+            ],
+            away: [
+                { pos: [45, 1, 0], role: 'GK' },
+                { pos: [35, 1, 15], role: 'LB' },
+                { pos: [35, 1, 5], role: 'CB' },
+                { pos: [35, 1, -5], role: 'CB' },
+                { pos: [35, 1, -15], role: 'RB' },
+                { pos: [20, 1, 20], role: 'LM' },
+                { pos: [20, 1, 7], role: 'CM' },
+                { pos: [20, 1, -7], role: 'CM' },
+                { pos: [20, 1, -20], role: 'RM' },
+                { pos: [10, 1, 7], role: 'ST' },
+                { pos: [10, 1, -7], role: 'ST' }
+            ]
+        };
+
+        // Initialize 3D scene
+        function initScene() {
+            // Create scene
+            sim.scene = new THREE.Scene();
+            sim.scene.fog = new THREE.Fog(0x1f6a1f, 50, 150);
+
+            // Add camera
+            sim.camera = new THREE.PerspectiveCamera(
+                75,
+                window.innerWidth / window.innerHeight,
+                0.1,
+                1000
+            );
+            sim.camera.position.set(0, 30, 20);
+
+            // Create renderer
+            sim.renderer = new THREE.WebGLRenderer({ antialias: true });
+            sim.renderer.setSize(window.innerWidth, window.innerHeight);
+            sim.renderer.shadowMap.enabled = true;
+            sim.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('gameCanvas').appendChild(sim.renderer.domElement);
+
+            // Add controls
+            sim.controls = new THREE.OrbitControls(sim.camera, sim.renderer.domElement);
+            sim.controls.enableDamping = true;
+            sim.controls.dampingFactor = 0.05;
+            sim.controls.minDistance = 10;
+            sim.controls.maxDistance = 100;
+
+            // Create pitch
+            createPitch();
+
+            // Add lighting
+            addLighting();
+
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize, false);
+
+            // Start animation loop
+            animate();
+        }
+
+        // Create football pitch
+        function createPitch() {
+            // Ground plane
+            const groundGeometry = new THREE.PlaneGeometry(120, 90);
+            const groundMaterial = new THREE.MeshPhongMaterial({
+                color: 0x2b7a2b,
+                side: THREE.DoubleSide
+            });
+            sim.pitch = new THREE.Mesh(groundGeometry, groundMaterial);
+            sim.pitch.rotation.x = -Math.PI / 2;
+            sim.pitch.receiveShadow = true;
+            sim.scene.add(sim.pitch);
+
+            // Add pitch markings
+            addPitchMarkings();
+        }
+
+        // Add pitch markings
+        function addPitchMarkings() {
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffffff });
+
+            // Outer boundary
+            const boundaryGeometry = new THREE.BufferGeometry();
+            const boundaryVertices = new Float32Array([
+                -50, 0, -32,
+                50, 0, -32,
+                50, 0, 32,
+                -50, 0, 32,
+                -50, 0, -32
+            ]);
+            boundaryGeometry.setAttribute('position', new THREE.BufferAttribute(boundaryVertices, 3));
+            const boundary = new THREE.Line(boundaryGeometry, lineMaterial);
+            sim.scene.add(boundary);
+
+            // Center line
+            const centerLineGeometry = new THREE.BufferGeometry();
+            const centerVertices = new Float32Array([
+                0, 0, -32,
+                0, 0, 32
+            ]);
+            centerLineGeometry.setAttribute('position', new THREE.BufferAttribute(centerVertices, 3));
+            const centerLine = new THREE.Line(centerLineGeometry, lineMaterial);
+            sim.scene.add(centerLine);
+
+            // Center circle
+            const circleGeometry = new THREE.CircleGeometry(9.15, 32);
+            const circleEdges = new THREE.EdgesGeometry(circleGeometry);
+            const circle = new THREE.LineSegments(circleEdges, lineMaterial);
+            circle.rotation.x = -Math.PI / 2;
+            sim.scene.add(circle);
+
+            // Penalty areas
+            addPenaltyArea(-40); // Home
+            addPenaltyArea(40);  // Away
+        }
+
+        // Create penalty area markings
+        function addPenaltyArea(x) {
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffffff });
+
+            // Box
+            const boxGeometry = new THREE.BufferGeometry();
+            const width = 40.32; // 16.5m * 2
+            const depth = 16.5;
+            const boxVertices = new Float32Array([
+                x-depth, 0, -width/2,
+                x-depth, 0, width/2,
+                x, 0, width/2,
+                x, 0, -width/2,
+                x-depth, 0, -width/2
+            ]);
+            boxGeometry.setAttribute('position', new THREE.BufferAttribute(boxVertices, 3));
+            const box = new THREE.Line(boxGeometry, lineMaterial);
+            sim.scene.add(box);
+
+            // Goal
+            const goalWidth = 7.32;
+            const goalDepth = 2.44;
+            const goalGeometry = new THREE.BufferGeometry();
+            const goalVertices = new Float32Array([
+                x, 0, -goalWidth/2,
+                x, goalDepth, -goalWidth/2,
+                x, goalDepth, goalWidth/2,
+                x, 0, goalWidth/2
+            ]);
+            goalGeometry.setAttribute('position', new THREE.BufferAttribute(goalVertices, 3));
+            const goal = new THREE.Line(goalGeometry, lineMaterial);
+            sim.scene.add(goal);
+        }
+
+        // Add scene lighting
+        function addLighting() {
+            // Ambient light
+            const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+            sim.scene.add(ambient);
+
+            // Main directional light
+            const mainLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            mainLight.position.set(0, 50, 20);
+            mainLight.castShadow = true;
+            mainLight.shadow.mapSize.width = 2048;
+            mainLight.shadow.mapSize.height = 2048;
+            mainLight.shadow.camera.near = 1;
+            mainLight.shadow.camera.far = 100;
+            mainLight.shadow.camera.left = -50;
+            mainLight.shadow.camera.right = 50;
+            mainLight.shadow.camera.top = 50;
+            mainLight.shadow.camera.bottom = -50;
+            sim.scene.add(mainLight);
+
+            // Additional lights for better visibility
+            const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+            fillLight.position.set(-30, 30, -20);
+            sim.scene.add(fillLight);
+
+            const backLight = new THREE.DirectionalLight(0xffffff, 0.2);
+            backLight.position.set(0, 20, -30);
+            sim.scene.add(backLight);
+        }
+
+        // Create player model
+        function createPlayerModel(team) {
+            // Create player body
+            const bodyGeo = new THREE.CylinderGeometry(0.4, 0.3, 1.8, 8);
+            const bodyMat = new THREE.MeshPhongMaterial({ 
+                color: team === 'home' ? 0xff0000 : 0x0000ff,
+                shininess: 30 
+            });
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            
+            // Add head
+            const headGeo = new THREE.SphereGeometry(0.25, 16, 16);
+            const headMat = new THREE.MeshPhongMaterial({ 
+                color: 0xffdbac,
+                shininess: 30 
+            });
+            const head = new THREE.Mesh(headGeo, headMat);
+            head.position.y = 1.1;
+            body.add(head);
+
+            // Add jersey number
+            const textGeo = new THREE.PlaneGeometry(0.5, 0.5);
+            const textMat = new THREE.MeshPhongMaterial({ 
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.9
+            });
+            const number = new THREE.Mesh(textGeo, textMat);
+            number.position.z = -0.31;
+            number.rotation.x = Math.PI;
+            body.add(number);
+
+            return body;
+        }
+
+        // Create players for both teams
+        function createPlayers() {
+            const teams = ['home', 'away'];
+            teams.forEach(team => {
+                formations[team].forEach((player, index) => {
+                    const mesh = createPlayerModel(team);
+                    mesh.position.set(...player.pos);
+                    mesh.castShadow = true;
+                    mesh.receiveShadow = true;
+                    
+                    // Add player data
+                    mesh.userData = {
+                        team,
+                        role: player.role,
+                        index,
+                        speed: 8, // Base movement speed
+                        acceleration: new THREE.Vector3(),
+                        velocity: new THREE.Vector3(),
+                        stamina: 100,
+                        // AI attributes
+                        aggression: 0.5 + Math.random() * 0.5,
+                        intelligence: 0.5 + Math.random() * 0.5,
+                        // Original/home position for formations
+                        homePos: new THREE.Vector3(...player.pos)
+                    };
+
+                    sim.players[`${team}_${index}`] = mesh;
+                    sim.scene.add(mesh);
+                });
+            });
+        }
+
+        // Create the ball
+        function createBall() {
+            const geometry = new THREE.SphereGeometry(0.22, 32, 32);
+            const material = new THREE.MeshPhongMaterial({
+                color: 0xffffff,
+                metalness: 0.2,
+                roughness: 0.5
+            });
+            sim.ball = new THREE.Mesh(geometry, material);
+            sim.ball.position.set(0, 0.22, 0);
+            sim.ball.castShadow = true;
+            sim.ball.receiveShadow = true;
+            sim.scene.add(sim.ball);
+        }
+
+        // Advanced ball physics (stable)
+        function updateBall(delta) {
+            if (!sim.ball) return;
+
+            // Integrate gravity (simple)
+            ballPhysics.velocity.y += ballPhysics.gravity.y * delta;
+
+            // Air drag (linear approximation)
+            const speed = ballPhysics.velocity.length();
+            if (speed > 0.001) {
+                const dragCoef = 1 - Math.min(0.99, 0.5 * delta * (speed / 10));
+                ballPhysics.velocity.multiplyScalar(dragCoef);
+            }
+
+            // Integrate position
+            const posDelta = ballPhysics.velocity.clone().multiplyScalar(delta);
+            sim.ball.position.add(posDelta);
+
+            // Ground collision and resting
+            const groundY = 0.22;
+            if (sim.ball.position.y <= groundY) {
+                sim.ball.position.y = groundY;
+
+                // If downward velocity, invert with damping
+                if (ballPhysics.velocity.y < 0) ballPhysics.velocity.y *= -0.35;
+
+                // Strong friction on XZ when on ground
+                ballPhysics.velocity.x *= ballPhysics.groundFriction;
+                ballPhysics.velocity.z *= ballPhysics.groundFriction;
+
+                // Remove tiny velocities to let ball rest
+                if (Math.abs(ballPhysics.velocity.x) < 0.05) ballPhysics.velocity.x = 0;
+                if (Math.abs(ballPhysics.velocity.z) < 0.05) ballPhysics.velocity.z = 0;
+                if (Math.abs(ballPhysics.velocity.y) < 0.05) ballPhysics.velocity.y = 0;
+            }
+
+            // Keep ball within pitch bounds and apply soft bounce
+            const bounds = { x: 50, z: 32 };
+            if (sim.ball.position.x > bounds.x) {
+                sim.ball.position.x = bounds.x;
+                ballPhysics.velocity.x *= -0.6;
+                ballPhysics.velocity.z += (Math.random() - 0.5) * 1.0;
+            } else if (sim.ball.position.x < -bounds.x) {
+                sim.ball.position.x = -bounds.x;
+                ballPhysics.velocity.x *= -0.6;
+                ballPhysics.velocity.z += (Math.random() - 0.5) * 1.0;
+            }
+            if (sim.ball.position.z > bounds.z) {
+                sim.ball.position.z = bounds.z;
+                ballPhysics.velocity.z *= -0.6;
+                ballPhysics.velocity.x += (Math.random() - 0.5) * 1.0;
+            } else if (sim.ball.position.z < -bounds.z) {
+                sim.ball.position.z = -bounds.z;
+                ballPhysics.velocity.z *= -0.6;
+                ballPhysics.velocity.x += (Math.random() - 0.5) * 1.0;
+            }
+
+            // Cap ball speed to prevent unrealistic flight
+            const MAX_BALL_SPEED = 35; // m/s
+            if (ballPhysics.velocity.length() > MAX_BALL_SPEED) {
+                ballPhysics.velocity.setLength(MAX_BALL_SPEED);
+            }
+        }
+
+        // Improved AI player movement with steering behaviors
+        function updatePlayers(delta) {
+            if (!sim.ball) return;
+
+            // Determine the closest player to the ball per team
+            let closest = { player: null, dist: Infinity };
+            for (const id in sim.players) {
+                const p = sim.players[id];
+                const d = p.position.distanceTo(sim.ball.position);
+                if (d < closest.dist) { closest = { player: p, dist: d }; }
+            }
+
+            // Loop players and apply steering
+            for (const id in sim.players) {
+                const player = sim.players[id];
+                const ud = player.userData;
+                const role = ud.role;
+
+                // Steering targets
+                const toHome = ud.homePos.clone().sub(player.position);
+                const toBall = sim.ball.position.clone().sub(player.position);
+                toHome.y = 0; toBall.y = 0;
+                const distToBall = toBall.length();
+
+                // Desired velocity (steering)
+                const desired = new THREE.Vector3();
+
+                const MAX_SPEED = role === 'GK' ? 5 : (role === 'ST' ? 10 : 8);
+                const MAX_ACCEL = 40; // max acceleration magnitude
+
+                // Possession / close control
+                const hasBall = closest.player === player && distToBall < 1.2;
+                // If this player is controlled by the user, override with direct input
+                if (ud.controlled) {
+                    // Movement from input
+                    const mv = new THREE.Vector3();
+                    if (inputState.up) mv.z -= 1;
+                    if (inputState.down) mv.z += 1;
+                    if (inputState.left) mv.x -= 1;
+                    if (inputState.right) mv.x += 1;
+
+                    if (mv.lengthSq() > 0.001) {
+                        mv.normalize();
+                        const targetSpeed = role === 'GK' ? 5 : 10;
+                        // Smooth velocity towards input direction
+                        ud.velocity.lerp(mv.multiplyScalar(targetSpeed), 0.3);
+                        // Update position
+                        player.position.add(ud.velocity.clone().multiplyScalar(delta));
+                    } else {
+                        // slight damping
+                        ud.velocity.multiplyScalar(0.85);
+                        player.position.add(ud.velocity.clone().multiplyScalar(delta));
+                    }
+
+                    // Face movement
+                    const mdir = ud.velocity.clone(); mdir.y = 0;
+                    if (mdir.lengthSq() > 0.0001) {
+                        const targ = Math.atan2(mdir.x, mdir.z);
+                        player.rotation.y += (targ - player.rotation.y) * Math.min(1, delta * 10);
+                    }
+
+                    // If player has the ball, dribble behavior: keep ball near feet
+                    if (hasBall || (sim.ball.position.distanceTo(player.position) < 1.2)) {
+                        if (inputState.dribble || hasBall) {
+                            // attach ball slightly ahead of player
+                            const forward = new THREE.Vector3(Math.sin(player.rotation.y), 0, Math.cos(player.rotation.y));
+                            sim.ball.position.copy(player.position.clone().add(forward.multiplyScalar(0.9)).setY(0.22));
+                            ballPhysics.velocity.x = ud.velocity.x * 0.9;
+                            ballPhysics.velocity.z = ud.velocity.z * 0.9;
+                            ballPhysics.velocity.y = 0;
+                        }
+
+                        // Shoot
+                        if (inputState.shoot) {
+                            if (hasBall) shootBall(player, role === 'ST' ? 20 : 14);
+                            inputState.shoot = false;
+                        }
+
+                        // Pass
+                        if (inputState.pass) {
+                            if (hasBall) {
+                                const mate = findNearestTeammate(player);
+                                if (mate) passTo(player, mate);
+                            }
+                            inputState.pass = false;
+                        }
+                    }
+
+                    // keep inside bounds
+                    const b = { x:48, z:30 };
+                    player.position.x = THREE.MathUtils.clamp(player.position.x, -b.x, b.x);
+                    player.position.z = THREE.MathUtils.clamp(player.position.z, -b.z, b.z);
+                    continue; // skip AI steering for controlled player
+                }
+                if (hasBall) {
+                    // Dribble towards goal but keep ball close
+                    const goalX = ud.team === 'home' ? 48 : -48;
+                    const goal = new THREE.Vector3(goalX, 0, 0);
+                    desired.copy(goal.sub(player.position)).setY(0).normalize().multiplyScalar(MAX_SPEED * 0.6);
+
+                    // Keep ball attached (dribble)
+                    const forward = desired.clone().normalize();
+                    sim.ball.position.copy(player.position.clone().add(new THREE.Vector3(forward.x, 0.22, forward.z).multiplyScalar(1.0)));
+                    // Ball follows player's velocity
+                    ballPhysics.velocity.x = ud.velocity.x * 0.9;
+                    ballPhysics.velocity.z = ud.velocity.z * 0.9;
+                    ballPhysics.velocity.y = Math.max(ballPhysics.velocity.y * 0.5, 0);
+
+                    // Occasionally attempt a controlled pass/shot
+                    if (Math.random() < 0.02) {
+                        // Determine target (simple: towards goal)
+                        const kickDir = new THREE.Vector3(goalX - sim.ball.position.x, 0, 0).normalize();
+                        const kickPower = role === 'ST' ? 18 : 12;
+                        ballPhysics.velocity.add(kickDir.multiplyScalar(kickPower));
+                        // small loft
+                        ballPhysics.velocity.y = 2.0;
+                    }
+                } else if (role === 'GK') {
+                    // Goalkeeper: stay near home position, step out if ball is very close
+                    if (distToBall < 10 && Math.abs(sim.ball.position.x - ud.homePos.x) < 12) {
+                        desired.copy(toBall).setY(0).normalize().multiplyScalar(MAX_SPEED * 0.9);
+                    } else {
+                        if (toHome.length() > 1.0) desired.copy(toHome).setY(0).normalize().multiplyScalar(MAX_SPEED * 0.8);
+                    }
+                } else if (distToBall < 12 && ud.stamina > 15) {
+                    // Chase the ball with steering
+                    desired.copy(toBall).normalize().multiplyScalar(MAX_SPEED);
+                    ud.stamina -= delta * 8;
+                } else {
+                    // Return to formation (arrive behavior)
+                    const arriveDist = 2.5;
+                    const d = toHome.length();
+                    if (d > 0.1) {
+                        const speed = MAX_SPEED * Math.min(1, d / arriveDist);
+                        desired.copy(toHome).normalize().multiplyScalar(speed);
+                    }
+                    ud.stamina = Math.min(100, ud.stamina + delta * 6);
+                }
+
+                // Separation: avoid crowding teammates
+                const separation = new THREE.Vector3();
+                for (const id2 in sim.players) {
+                    if (id2 === id) continue;
+                    const other = sim.players[id2];
+                    if (other.userData.team !== ud.team) continue;
+                    const diff = player.position.clone().sub(other.position);
+                    const d = diff.length();
+                    if (d > 0 && d < 2.0) {
+                        separation.add(diff.normalize().multiplyScalar((2.0 - d) * 0.6));
+                    }
+                }
+                desired.add(separation);
+
+                // Steering = desiredVelocity - currentVelocity
+                const desiredVel = desired.clone();
+                const steer = desiredVel.sub(ud.velocity).clampLength(0, MAX_ACCEL);
+
+                // Integrate velocity and position
+                ud.velocity.add(steer.multiplyScalar(delta));
+                // Clamp speed
+                if (ud.velocity.length() > MAX_SPEED) ud.velocity.setLength(MAX_SPEED);
+                // Update position
+                player.position.add(ud.velocity.clone().multiplyScalar(delta));
+
+                // Smooth rotation to face movement
+                const moveDir = ud.velocity.clone(); moveDir.y = 0;
+                if (moveDir.lengthSq() > 0.001) {
+                    const targetAngle = Math.atan2(moveDir.x, moveDir.z);
+                    player.rotation.y += (targetAngle - player.rotation.y) * Math.min(1, delta * 8);
+                }
+
+                // Keep players within bounds
+                const bounds = { x: 48, z: 30 };
+                player.position.x = THREE.MathUtils.clamp(player.position.x, -bounds.x, bounds.x);
+                player.position.z = THREE.MathUtils.clamp(player.position.z, -bounds.z, bounds.z);
+            }
+        }
+
+        // Check for goals
+        function checkGoals() {
+            if (!sim.ball) return;
+
+            const goalWidth = 7.32 / 2;
+            const ballPos = sim.ball.position;
+
+            // Check if ball crossed goal line
+            if (Math.abs(ballPos.x) > 48 && Math.abs(ballPos.z) < goalWidth) {
+                const team = ballPos.x > 0 ? 'home' : 'away';
+                scoreGoal(team);
+            }
+        }
+
+        // Helper: find nearest teammate (excluding self)
+        function findNearestTeammate(player) {
+            let best = null;
+            let bestD = Infinity;
+            for (const id in sim.players) {
+                const p = sim.players[id];
+                if (p === player) continue;
+                if (p.userData.team !== player.userData.team) continue;
+                const d = p.position.distanceTo(player.position);
+                if (d < bestD) { bestD = d; best = p; }
+            }
+            return best;
+        }
+
+        // Shoot ball from a player towards goal with power
+        function shootBall(player, power) {
+            if (!sim.ball) return;
+            const team = player.userData.team;
+            const goalX = team === 'home' ? 48 : -48;
+            const target = new THREE.Vector3(goalX, 0.22, 0);
+            const dir = target.sub(player.position).setY(0).normalize();
+            // Apply inaccuracy
+            dir.x += (Math.random() - 0.5) * 0.08;
+            dir.z += (Math.random() - 0.5) * 0.08;
+            dir.normalize();
+            ballPhysics.velocity.copy(dir.multiplyScalar(power));
+            ballPhysics.velocity.y = 3.5; // loft
+            addMatchEvent(`${player.userData.team.toUpperCase()} SHOOTS!`);
+        }
+
+        // Pass to teammate
+        function passTo(player, mate) {
+            if (!sim.ball || !mate) return;
+            const dir = mate.position.clone().sub(player.position).setY(0).normalize();
+            const power = 10 + Math.random() * 4;
+            ballPhysics.velocity.copy(dir.multiplyScalar(power));
+            ballPhysics.velocity.y = 1.2; // small loft
+            addMatchEvent(`${player.userData.team.toUpperCase()} PASS`);
+        }
+
+        // Attempt simple steals/tackles between nearby players
+        function attemptSteals() {
+            const players = Object.values(sim.players);
+            for (let i = 0; i < players.length; i++) {
+                for (let j = i+1; j < players.length; j++) {
+                    const a = players[i], b = players[j];
+                    if (a.userData.team === b.userData.team) continue;
+                    const dab = a.position.distanceTo(b.position);
+                    if (dab < 1.2) {
+                        // If one of them is close to the ball, other has chance to steal
+                        const dballA = a.position.distanceTo(sim.ball.position);
+                        const dballB = b.position.distanceTo(sim.ball.position);
+                        if (dballA < 1.2 && dballB < 1.2) continue; // both touching ball
+                        if (dballA < 1.2 && dballB - dballA < 1.0) {
+                            // b can attempt steal
+                            if (Math.random() < 0.25) {
+                                // transfer ball to b
+                                sim.ball.position.copy(b.position).setY(0.22);
+                                ballPhysics.velocity.x = b.userData.velocity.x * 0.6;
+                                ballPhysics.velocity.z = b.userData.velocity.z * 0.6;
+                                ballPhysics.velocity.y = 0;
+                                addMatchEvent(`${b.userData.team.toUpperCase()} steals the ball!`);
+                            }
+                        } else if (dballB < 1.2 && dballA - dballB < 1.0) {
+                            if (Math.random() < 0.25) {
+                                sim.ball.position.copy(a.position).setY(0.22);
+                                ballPhysics.velocity.x = a.userData.velocity.x * 0.6;
+                                ballPhysics.velocity.z = a.userData.velocity.z * 0.6;
+                                ballPhysics.velocity.y = 0;
+                                addMatchEvent(`${a.userData.team.toUpperCase()} steals the ball!`);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Penalty routine (simple)
+        function runPenaltyFor(team) {
+            if (!sim.ball) return;
+            sim.matchState.penalty = true;
+            addMatchEvent(`PENALTY awarded to ${team.toUpperCase()}!`);
+
+            // Determine spot: for home it's -29, for away it's 29
+            const penaltyX = team === 'home' ? -29 : 29;
+            const kickerId = Object.keys(sim.players).find(k => k.startsWith(team + '_'));
+            const keeperId = Object.keys(sim.players).find(k => sim.players[k].userData.role === 'GK' && sim.players[k].userData.team !== team);
+
+            // Position ball and players
+            sim.ball.position.set(penaltyX, 0.22, 0);
+            ballPhysics.velocity.set(0,0,0);
+            if (kickerId) {
+                const k = sim.players[kickerId];
+                k.position.set(penaltyX - (team === 'home' ? 1.2 : -1.2), 0.22, 0);
+                k.userData.velocity.set(0,0,0);
+            }
+            if (keeperId) {
+                const gk = sim.players[keeperId];
+                const goalX = team === 'home' ? 48 : -48;
+                gk.position.set(goalX, 0.22, 0);
+                gk.userData.velocity.set(0,0,0);
+            }
+
+            // Kick after a short delay
+            setTimeout(()=>{
+                const kicker = kickerId ? sim.players[kickerId] : null;
+                if (kicker) {
+                    // strong shot
+                    shootBall(kicker, 20 + Math.random()*6);
+                }
+
+                // evaluate after 1.2s
+                setTimeout(()=>{
+                    // if ball crossed goal line
+                    if (Math.abs(sim.ball.position.x) > 48 && Math.abs(sim.ball.position.z) < (7.32/2)) {
+                        addMatchEvent('PENALTY: GOAL!');
+                        sim.matchState.score[team]++;
+                        updateScoreboard();
+                    } else {
+                        addMatchEvent('PENALTY: Missed');
+                    }
+                    sim.matchState.penalty = false;
+                }, 1200);
+            }, 800);
+        }
+
+        // Handle scoring
+        // Convert 3D position to screen coordinates
+        function worldToScreen(position) {
+            const vector = position.clone();
+            vector.project(sim.camera);
+            
+            const widthHalf = window.innerWidth / 2;
+            const heightHalf = window.innerHeight / 2;
+            
+            return {
+                x: (vector.x * widthHalf) + widthHalf,
+                y: -(vector.y * heightHalf) + heightHalf
+            };
+        }
+
+        // Show goal animation
+        function showGoalAnimation() {
+            const flash = document.querySelector('.goal-flash');
+            flash.classList.add('visible');
+            setTimeout(() => flash.classList.remove('visible'), 1500);
+        }
+
+        function scoreGoal(team) {
+            sim.matchState.score[team]++;
+            updateScoreboard();
+            addMatchEvent(`GOAL! ${team.toUpperCase()} SCORES!`);
+            showGoalAnimation();
+
+            // Reset positions
+            resetPositions();
+
+            // Emit goal event
+            socket.emit('sim-goal', {
+                matchId: sim.matchState.id,
+                team,
+                time: Math.floor(sim.matchState.timeElapsed),
+                score: sim.matchState.score
+            });
+        }
+
+        // Reset player and ball positions
+        function resetPositions() {
+            if (sim.ball) {
+                sim.ball.position.set(0, 0.22, 0);
+                ballPhysics.velocity.set(0, 0, 0);
+            }
+
+            // Reset players to formation positions
+            for (let id in sim.players) {
+                const player = sim.players[id];
+                const team = player.userData.team;
+                const index = player.userData.index;
+                const pos = formations[team][index].pos;
+                player.position.set(...pos);
+            }
+        }
+
+        // Add event to match feed
+        function addMatchEvent(text) {
+            const feed = document.getElementById('matchFeed');
+            if (!feed) return;
+
+            const div = document.createElement('div');
+            div.textContent = text;
+            feed.appendChild(div);
+            feed.scrollTop = feed.scrollHeight;
+
+            // Show feed
+            feed.classList.add('visible');
+            clearTimeout(feed.timeout);
+            feed.timeout = setTimeout(() => feed.classList.remove('visible'), 3000);
+        }
+
+        // Update scoreboard
+        function updateScoreboard() {
+            document.querySelector('.team.home .score').textContent = 
+                sim.matchState.score.home;
+            document.querySelector('.team.away .score').textContent = 
+                sim.matchState.score.away;
+            
+            const timeStr = Math.floor(sim.matchState.timeElapsed)
+                .toString()
+                .padStart(2, '0');
+            document.querySelector('.match-time').textContent = `${timeStr}:00`;
+        }
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const delta = sim.clock.getDelta();
+
+            // Update match state (only run local sim when not connected to authoritative server)
+            if (sim.matchState.inProgress) {
+                sim.matchState.timeElapsed += delta;
+
+                const isAuthoritative = !!multiplayerRoomId;
+                if (!isAuthoritative) {
+                    // Local simulation
+                    updateBall(delta);
+                    updatePlayers(delta);
+                    attemptSteals();
+                    checkGoals();
+                } else {
+                    // In authoritative mode, interpolate positions
+                    interpolatePositions(delta);
+                }
+
+                // Update UI every second
+                if (Date.now() - sim.matchState.lastUpdate > 1000) {
+                    updateScoreboard();
+                    sim.matchState.lastUpdate = Date.now();
+                }
+
+                // End match after 60 seconds
+                if (sim.matchState.timeElapsed >= 60) {
+                    endMatch();
+                }
+            }
+
+            // Update controls
+            sim.controls.update();
+
+            // Render scene
+            sim.renderer.render(sim.scene, sim.camera);
+        }
+
+        // Handle window resize
+        function onWindowResize() {
+            sim.camera.aspect = window.innerWidth / window.innerHeight;
+            sim.camera.updateProjectionMatrix();
+            sim.renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // Start match
+        function startMatch() {
+            sim.matchState = {
+                inProgress: true,
+                timeElapsed: 0,
+                score: { home: 0, away: 0 },
+                penalty: false,
+                possession: Math.random() > 0.5 ? 'home' : 'away',
+                lastUpdate: Date.now()
+            };
+
+            // Create players and ball
+            createPlayers();
+            createBall();
+
+            // Reset UI
+            updateScoreboard();
+            document.getElementById('matchFeed').innerHTML = '';
+
+            // Hide team select
+            document.getElementById('teamSelect').style.display = 'none';
+
+            // Show match started message
+            addMatchEvent('Match Started!');
+        }
+
+        
+
+    // Mode state
+    let simMode = null; // '1v1-ai' | '1v1-user' | null
+    let controlledPlayerId = null;
+
+        // Wire team/mode buttons
+        document.getElementById('mode1v1ai').addEventListener('click', ()=>{
+            simMode = '1v1-ai';
+            document.getElementById('confirmTeam').disabled = false;
+        });
+        document.getElementById('mode1v1user').addEventListener('click', ()=>{
+            simMode = '1v1-user';
+            document.getElementById('confirmTeam').disabled = false;
+        });
+
+        // Keyboard input state (declare before handlers)
+        const inputState = { up:false, down:false, left:false, right:false, shoot:false, pass:false, dribble:false };
+
+        // Input handlers for player control
+        window.addEventListener('keydown', (e)=>{
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') inputState.up = true;
+            if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') inputState.down = true;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputState.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputState.right = true;
+            if (e.code === 'Space') inputState.shoot = true;
+            if (e.key === 'p' || e.key === 'P') inputState.pass = true;
+            if (e.key === 'k' || e.key === 'K') inputState.dribble = !inputState.dribble;
+        });
+        window.addEventListener('keyup', (e)=>{
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') inputState.up = false;
+            if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') inputState.down = false;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputState.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputState.right = false;
+            if (e.code === 'Space') inputState.shoot = false;
+            if (e.key === 'p' || e.key === 'P') inputState.pass = false;
+        });
+
+        // End match
+        function endMatch() {
+            sim.matchState.inProgress = false;
+
+            // Show match summary
+            const winner = sim.matchState.score.home > sim.matchState.score.away 
+                ? 'Home' 
+                : sim.matchState.score.home < sim.matchState.score.away 
+                    ? 'Away' 
+                    : null;
+
+            addMatchEvent(`Match Complete! ${
+                winner 
+                    ? winner + ' team wins!' 
+                    : 'It\'s a draw!'
+            }`);
+
+            // Save results to localStorage
+            saveMatchResults();
+
+            // Cleanup
+            cleanup();
+        }
+
+        // Save match results
+        function saveMatchResults() {
+            const match = {
+                id: 'match_' + Date.now(),
+                date: new Date().toISOString(),
+                score: sim.matchState.score,
+                type: 'simulation'
+            };
+
+            // Save to localStorage
+            const matches = JSON.parse(localStorage.getItem('matches') || '[]');
+            matches.push(match);
+            localStorage.setItem('matches', JSON.stringify(matches));
+
+            // Emit to server
+            socket.emit('sim-match-complete', match);
+        }
+
+        // Cleanup after match
+        function cleanup() {
+            // Remove players
+            for (let id in sim.players) {
+                sim.scene.remove(sim.players[id]);
+            }
+            sim.players = {};
+
+            // Remove ball
+            if (sim.ball) {
+                sim.scene.remove(sim.ball);
+                sim.ball = null;
+            }
+
+            // If we were in a multiplayer room, leave it
+            if (multiplayerRoomId) {
+                try{ socket.emit('leave-sim', { roomId: multiplayerRoomId }); }catch(e){}
+                multiplayerRoomId = null;
+            }
+            if (inputSendInterval) { clearInterval(inputSendInterval); inputSendInterval = null; }
+
+            // Show team select
+            document.getElementById('teamSelect').style.display = 'block';
+        }
+
+        // Team selection
+        const teamCards = document.querySelectorAll('.team-card');
+        teamCards.forEach(card => {
+            card.addEventListener('click', () => {
+                teamCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                document.getElementById('confirmTeam').disabled = false;
+            });
+        });
+
+        // Wire up UI controls
+        document.getElementById('startMatch').addEventListener('click', startMatch);
+        document.getElementById('resetCam').addEventListener('click', () => {
+            sim.camera.position.set(0, 30, 20);
+            sim.camera.lookAt(0, 0, 0);
+        });
+        document.getElementById('toggleMode').addEventListener('click', () => {
+            const btn = document.getElementById('toggleMode');
+            const isTraining = btn.textContent === 'Match Mode';
+            btn.textContent = isTraining ? 'Training Mode' : 'Match Mode';
+            // TODO: Implement training mode specifics
+        });
+        document.getElementById('startPenalty').addEventListener('click', ()=>{
+            // trigger penalty for random team
+            const team = Math.random() > 0.5 ? 'home' : 'away';
+            runPenaltyFor(team);
+        });
+
+        // Host / Join match buttons (multiplayer)
+        document.getElementById('hostMatch').addEventListener('click', ()=>{
+            try{ socket.emit('sim-challenge', { from: socket.id }); addMatchEvent('Hosting match...'); }catch(e){ console.warn(e); }
+        });
+        document.getElementById('joinMatch').addEventListener('click', ()=>{
+            const rid = document.getElementById('joinRoomId').value.trim();
+            if(!rid) { addMatchEvent('Enter room id to join'); return; }
+            socket.emit('join-sim', { roomId: rid });
+        });
+
+        /* Mobile controls wiring */
+        function isTouchDevice(){ return ('ontouchstart' in window) || navigator.maxTouchPoints > 0; }
+        function initMobileControls(){
+            const mc = document.getElementById('mobileControls');
+            const joystick = document.getElementById('joystick');
+            const stick = document.getElementById('stick');
+            const btnShoot = document.getElementById('btnShoot');
+            const btnPass = document.getElementById('btnPass');
+            const btnDribble = document.getElementById('btnDribble');
+
+            if (!mc) return;
+            // show controls on touch devices or narrow screens
+            if (isTouchDevice() || window.innerWidth <= 900) mc.classList.remove('hidden');
+
+            let active = false;
+            let center = { x: 0, y: 0 };
+
+            function startTouch(e){
+                e.preventDefault();
+                active = true;
+                const t = (e.touches && e.touches[0]) || e;
+                const rect = joystick.getBoundingClientRect();
+                center.x = rect.left + rect.width/2;
+                center.y = rect.top + rect.height/2;
+                moveStick(t.clientX, t.clientY);
+            }
+            function moveTouch(e){
+                if (!active) return;
+                e.preventDefault();
+                const t = (e.touches && e.touches[0]) || e;
+                moveStick(t.clientX, t.clientY);
+            }
+            function endTouch(e){
+                active = false;
+                stick.style.transform = `translate(0px,0px)`;
+                inputState.up = inputState.down = inputState.left = inputState.right = false;
+            }
+            function moveStick(cx, cy){
+                const dx = cx - center.x; const dy = cy - center.y;
+                const max = 40; // max stick radius
+                const clampedX = Math.max(-max, Math.min(max, dx));
+                const clampedY = Math.max(-max, Math.min(max, dy));
+                stick.style.transform = `translate(${clampedX}px, ${clampedY}px)`;
+
+                // Map to inputState (dy negative -> up)
+                inputState.up = clampedY < -12;
+                inputState.down = clampedY > 12;
+                inputState.left = clampedX < -12;
+                inputState.right = clampedX > 12;
+            }
+
+            // Touch events
+            joystick.addEventListener('touchstart', startTouch);
+            joystick.addEventListener('touchmove', moveTouch);
+            joystick.addEventListener('touchend', endTouch);
+            // Mouse fallback for desktop testing
+            joystick.addEventListener('mousedown', (e)=>{ startTouch(e); window.addEventListener('mousemove', moveTouch); window.addEventListener('mouseup', ()=>{ endTouch(); window.removeEventListener('mousemove', moveTouch); }, { once:true }); });
+
+            // Buttons
+            btnShoot.addEventListener('touchstart', (e)=>{ e.preventDefault(); inputState.shoot = true; setTimeout(()=> inputState.shoot = false, 150); });
+            btnPass.addEventListener('touchstart', (e)=>{ e.preventDefault(); inputState.pass = true; setTimeout(()=> inputState.pass = false, 150); });
+            btnDribble.addEventListener('touchstart', (e)=>{ e.preventDefault(); inputState.dribble = !inputState.dribble; btnDribble.style.background = inputState.dribble ? 'rgba(0,200,0,0.95)' : 'rgba(255,255,255,0.95)'; });
+
+            // mouse fallback for buttons
+            btnShoot.addEventListener('mousedown', ()=>{ inputState.shoot = true; setTimeout(()=> inputState.shoot = false, 150); });
+            btnPass.addEventListener('mousedown', ()=>{ inputState.pass = true; setTimeout(()=> inputState.pass = false, 150); });
+            btnDribble.addEventListener('mousedown', ()=>{ inputState.dribble = !inputState.dribble; btnDribble.style.background = inputState.dribble ? 'rgba(0,200,0,0.95)' : 'rgba(255,255,255,0.95)'; });
+        }
+
+        // Initialize mobile controls when scene init completes
+        window.addEventListener('load', ()=>{ try{ initMobileControls(); }catch(e){} });
+        document.getElementById('confirmTeam').addEventListener('click', () => {
+            const selected = document.querySelector('.team-card.selected');
+            if (selected) {
+                const team = selected.dataset.team;
+                // TODO: Set player team and implement team-specific controls
+                // Configure 1v1 modes: simplify formation to one player per team
+                if (simMode === '1v1-ai' || simMode === '1v1-user') {
+                    // override formations for 1v1
+                    formations.home = [ { pos: [-10,1,0], role: 'ST' } ];
+                    formations.away = [ { pos: [10,1,0], role: 'ST' } ];
+                    // mark controlled player id after creating players
+                    // start match will create players/ball
+                    startMatch();
+                    // after creation, set controlled player
+                    setTimeout(()=>{
+                        controlledPlayerId = Object.keys(sim.players).find(k => k.startsWith('home_'));
+                        if (controlledPlayerId) sim.players[controlledPlayerId].userData.controlled = true;
+                        // If multiplayer user mode, emit a challenge request (server must handle)
+                        if (simMode === '1v1-user') {
+                            try { socket.emit('sim-challenge', { from: socket.id, matchId: 'match_'+Date.now() }); } catch(e) { console.warn('socket emit failed', e); }
+                        }
+                    }, 60);
+                } else {
+                    startMatch();
+                }
+            }
+        });
+
+        // Socket event handlers
+        // Multiplayer state
+        let multiplayerRoomId = null;
+        let inputSendInterval = null;
+        let selectedSlot = null;
+        let slotAssignments = {}; // { slotId -> socketId }
+        let interpolationTargets = new Map(); // player mesh key -> {pos, lastUpdate}
+
+        function showSlotPicker(slots) {
+            const picker = document.getElementById('slotPicker');
+            const grid = picker.querySelector('.slot-grid');
+            grid.innerHTML = '';
+            
+            // Create slot cards for both teams
+            ['home', 'away'].forEach(team => {
+                formations[team].forEach((pos, idx) => {
+                    const slotId = `${team}_${idx}`;
+                    const div = document.createElement('div');
+                    div.className = 'slot-card' + (slotAssignments[slotId] ? ' taken' : '');
+                    div.dataset.slot = slotId;
+                    
+                    const role = document.createElement('div');
+                    role.className = 'role';
+                    role.textContent = pos.role;
+                    
+                    const posText = document.createElement('div');
+                    posText.className = 'pos';
+                    posText.textContent = `${team.toUpperCase()} ${idx + 1}`;
+                    
+                    if (slotAssignments[slotId]) {
+                        const owner = document.createElement('div');
+                        owner.className = 'owner';
+                        owner.textContent = 'Taken';
+                        div.appendChild(owner);
+                    }
+                    
+                    div.appendChild(role);
+                    div.appendChild(posText);
+                    grid.appendChild(div);
+                    
+                    if (!slotAssignments[slotId]) {
+                        div.addEventListener('click', () => {
+                            document.querySelectorAll('.slot-card').forEach(c => c.classList.remove('selected'));
+                            div.classList.add('selected');
+                            selectedSlot = slotId;
+                            document.getElementById('confirmSlot').disabled = false;
+                        });
+                    }
+                });
+            });
+            
+            picker.style.display = 'block';
+        }
+
+        document.getElementById('confirmSlot').addEventListener('click', () => {
+            if (!selectedSlot || !multiplayerRoomId) return;
+            socket.emit('sim-select-slot', { roomId: multiplayerRoomId, slot: selectedSlot });
+            document.getElementById('slotPicker').style.display = 'none';
+        });
+
+        // Interpolate player positions and update visual effects
+        function interpolatePositions(delta) {
+            // Update player meshes
+            interpolationTargets.forEach((target, key) => {
+                if (!sim.players[key]) return;
+                const mesh = sim.players[key];
+                const t = Math.min(1, (Date.now() - target.lastUpdate) / 50);
+                mesh.position.lerp(target.pos, t * 0.3);
+            });
+
+            // Update player labels
+            const container = document.getElementById('playerLabels');
+            container.innerHTML = '';
+            for (const key in sim.players) {
+                const player = sim.players[key];
+                const screenPos = worldToScreen(player.position);
+                if (screenPos) {
+                    const label = document.createElement('div');
+                    label.className = 'player-label';
+                    label.textContent = `${player.userData.role} ${key.includes('remote_') ? '(Player)' : ''}`;
+                    label.style.top = (screenPos.y - 50) + 'px';
+                    label.style.left = screenPos.x + 'px';
+                    container.appendChild(label);
+                }
+            }
+
+            // Update ball possession indicator
+            if (sim.ball) {
+                let closestPlayer = null;
+                let closestDist = Infinity;
+                for (const key in sim.players) {
+                    const p = sim.players[key];
+                    const d = p.position.distanceToSquared(sim.ball.position);
+                    if (d < closestDist) {
+                        closestDist = d;
+                        closestPlayer = p;
+                    }
+                }
+                
+                // Show possession indicator if player is close enough
+                if (closestDist < 1.8*1.8) {
+                    const screenPos = worldToScreen(closestPlayer.position);
+                    if (screenPos) {
+                        let indicator = document.querySelector('.ball-indicator');
+                        if (!indicator) {
+                            indicator = document.createElement('div');
+                            indicator.className = 'ball-indicator';
+                            document.body.appendChild(indicator);
+                        }
+                        indicator.style.left = screenPos.x + 'px';
+                        indicator.style.top = (screenPos.y - 30) + 'px';
+                        indicator.style.opacity = '1';
+                    }
+                } else {
+                    const indicator = document.querySelector('.ball-indicator');
+                    if (indicator) indicator.style.opacity = '0';
+                }
+            }
+        }
+
+        socket.on('sim-challenge-created', ({ roomId }) => {
+            addMatchEvent('Match hosted: Room ' + roomId);
+            // auto-join host (already joined on server) - set local room id
+            multiplayerRoomId = roomId;
+            showSlotPicker();
+        });
+
+        socket.on('sim-joined', ({ roomId, state }) => {
+            addMatchEvent('Joined match: ' + roomId);
+            multiplayerRoomId = roomId;
+            slotAssignments = state.slots || {};
+            showSlotPicker();
+            // create meshes for players if not present
+            for (const sid in state.players) {
+                const p = state.players[sid];
+                const key = 'remote_' + sid;
+                if (!sim.players[key]) {
+                    const mesh = createPlayerModel(p.team === 'home' ? 'home' : 'away');
+                    mesh.position.set(p.pos.x, p.pos.y || 0.22, p.pos.z);
+                    mesh.userData = { team: p.team, role: p.role || 'ST', remoteId: sid };
+                    sim.players[key] = mesh;
+                    sim.scene.add(mesh);
+                }
+            }
+            // create ball if absent
+            if (!sim.ball) createBall();
+            if (state.ball) {
+                sim.ball.position.set(state.ball.pos.x, state.ball.pos.y, state.ball.pos.z);
+            }
+            startInputSender();
+        });
+
+        socket.on('sim-join-failed', (d) => { addMatchEvent('Join failed: ' + (d.reason||'unknown')); });
+
+        socket.on('sim-player-joined', ({ player }) => {
+            const sid = player.id;
+            const key = 'remote_' + sid;
+            if (!sim.players[key]) {
+                const mesh = createPlayerModel(player.team === 'home' ? 'home' : 'away');
+                mesh.position.set(player.pos.x, player.pos.y || 0.22, player.pos.z);
+                mesh.userData = { team: player.team, role: player.role || 'ST', remoteId: sid };
+                sim.players[key] = mesh;
+                sim.scene.add(mesh);
+            }
+            addMatchEvent('Player joined: ' + sid);
+        });
+
+        socket.on('sim-player-left', ({ id }) => {
+            const key = 'remote_' + id;
+            if (sim.players[key]) { sim.scene.remove(sim.players[key]); delete sim.players[key]; }
+            addMatchEvent('Player left: ' + id);
+        });
+
+        // authoritative sim state updates
+        socket.on('sim-state', (state) => {
+            try{
+                // update ball
+                if (state.ball && sim.ball) sim.ball.position.set(state.ball.pos.x, state.ball.pos.y, state.ball.pos.z);
+                
+                // update slot assignments if changed
+                if (state.slots) slotAssignments = state.slots;
+                
+                // update players with interpolation targets
+                for (const sid in state.players) {
+                    const p = state.players[sid];
+                    const key = 'remote_' + sid;
+                    if (!sim.players[key]) {
+                        const mesh = createPlayerModel(p.team === 'home' ? 'home' : 'away');
+                        mesh.position.set(p.pos.x, p.pos.y || 0.22, p.pos.z);
+                        mesh.userData = { team: p.team, role: p.role || 'ST', remoteId: sid };
+                        sim.players[key] = mesh;
+                        sim.scene.add(mesh);
+                    }
+                    // Set interpolation target
+                    interpolationTargets.set(key, {
+                        pos: new THREE.Vector3(p.pos.x, p.pos.y || 0.22, p.pos.z),
+                        lastUpdate: Date.now()
+                    });
+                }
+            }catch(e){ console.warn('sim-state handler error', e); }
+        });
+
+        socket.on('sim-goal', data => {
+            if (data.matchId === sim.matchState.id) {
+                sim.matchState.score = data.score;
+                updateScoreboard();
+                addMatchEvent(`GOAL! ${data.team.toUpperCase()} SCORES!`);
+            }
+        });
+
+        function startInputSender(){
+            if (inputSendInterval) clearInterval(inputSendInterval);
+            inputSendInterval = setInterval(()=>{
+                if(!multiplayerRoomId) return;
+                // compute desired velocity from inputState
+                const vx = (inputState.left ? -1 : 0) + (inputState.right ? 1 : 0);
+                const vz = (inputState.up ? -1 : 0) + (inputState.down ? 1 : 0);
+                const mag = Math.hypot(vx, vz);
+                const speed = 9; // server-side will clamp
+                const nx = mag > 0 ? (vx/mag)*speed : 0;
+                const nz = mag > 0 ? (vz/mag)*speed : 0;
+                const payload = { roomId: multiplayerRoomId, input: { vx: nx, vz: nz, shoot: inputState.shoot, pass: inputState.pass, power: 18 } };
+                socket.emit('sim-input', payload);
+            }, 50);
+        }
+
+
+        // Initialize scene
+        initScene();
+    </script>
+</body>
+</html>

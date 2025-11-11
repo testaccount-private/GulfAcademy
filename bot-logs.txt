@@ -1,0 +1,1749 @@
+[11:39:41 PM] ✅ Loaded 767 contacts from ./Contacts.json
+[11:39:41 PM] 🐛 Launching browser...
+[11:39:43 PM] ✅ Browser launched successfully
+[11:39:43 PM] 🐛 Opening WhatsApp Web...
+[11:39:51 PM] ℹ️ Waiting for QR code scan (timeout: 60000ms)...
+[11:39:51 PM] ⚠️ Please scan the QR code displayed in the browser window
+[11:40:51 PM] ❌ Login failed or timeout. QR code not scanned.
+[11:40:51 PM] ❌ Fatal error: Waiting for selector `div[data-testid="chat"]` failed: Waiting failed: 60000ms exceeded
+[11:40:52 PM] 🐛 Browser closed
+[11:41:18 PM] ✅ Loaded 767 contacts from ./Contacts.json
+[11:41:19 PM] 🐛 Launching browser...
+[11:41:20 PM] ✅ Browser launched successfully
+[11:41:20 PM] 🐛 Opening WhatsApp Web...
+[11:41:27 PM] ℹ️ Waiting for QR code scan (timeout: 60000ms)...
+[11:41:27 PM] ⚠️ Please scan the QR code displayed in the browser window
+[11:42:27 PM] ❌ Login failed or timeout. QR code not scanned.
+[11:42:27 PM] ❌ Fatal error: Waiting for selector `div[data-testid="chat"]` failed: Waiting failed: 60000ms exceeded
+[11:42:28 PM] 🐛 Browser closed
+[11:45:09 PM] ✅ Loaded 767 contacts from ./Contacts.json
+[11:45:09 PM] 🐛 🐛 Launching browser...
+[11:45:09 PM] 🐛 Created session directory: C:\Users\khuza\Academy-Goal\.whatsapp-session
+[11:45:09 PM] ⚠️ 📱 No existing session - will need to scan QR code
+[11:45:11 PM] ✅ ✅ Browser launched successfully
+[11:45:11 PM] 🐛 🐛 Opening WhatsApp Web...
+[11:45:13 PM] ℹ️ ⏳ Waiting for QR code scan (timeout: 120s)...
+[11:45:13 PM] ⚠️ 📱 Please scan the QR code displayed in the browser window
+[11:45:19 PM] ⚠️ ⏳ Waiting... (7s) - Please scan the QR code
+[11:45:21 PM] ⚠️ ⏳ Waiting... (9s) - Please scan the QR code
+[11:45:23 PM] ⚠️ ⏳ Waiting... (11s) - Please scan the QR code
+[11:45:25 PM] ⚠️ ⏳ Waiting... (13s) - Please scan the QR code
+[11:45:27 PM] ⚠️ ⏳ Waiting... (15s) - Please scan the QR code
+[11:45:29 PM] ⚠️ ⏳ Waiting... (17s) - Please scan the QR code
+[11:45:32 PM] ⚠️ ⏳ Waiting... (19s) - Please scan the QR code
+[11:45:34 PM] ⚠️ ⏳ Waiting... (21s) - Please scan the QR code
+[11:45:36 PM] ⚠️ ⏳ Waiting... (23s) - Please scan the QR code
+[11:45:38 PM] ⚠️ ⏳ Waiting... (25s) - Please scan the QR code
+[11:45:40 PM] ⚠️ ⏳ Waiting... (27s) - Please scan the QR code
+[11:45:42 PM] ⚠️ ⏳ Waiting... (29s) - Please scan the QR code
+[11:45:44 PM] ⚠️ ⏳ Waiting... (31s) - Please scan the QR code
+[11:45:46 PM] ⚠️ ⏳ Waiting... (33s) - Please scan the QR code
+[11:45:48 PM] ⚠️ ⏳ Waiting... (35s) - Please scan the QR code
+[11:45:50 PM] ⚠️ ⏳ Waiting... (37s) - Please scan the QR code
+[11:45:52 PM] ⚠️ ⏳ Waiting... (39s) - Please scan the QR code
+[11:45:54 PM] ⚠️ ⏳ Waiting... (41s) - Please scan the QR code
+[11:45:56 PM] ⚠️ ⏳ Waiting... (43s) - Please scan the QR code
+[11:45:58 PM] ⚠️ ⏳ Waiting... (45s) - Please scan the QR code
+[11:46:00 PM] ⚠️ ⏳ Waiting... (47s) - Please scan the QR code
+[11:46:02 PM] ⚠️ ⏳ Waiting... (49s) - Please scan the QR code
+[11:46:04 PM] ⚠️ ⏳ Waiting... (51s) - Please scan the QR code
+[11:46:06 PM] ⚠️ ⏳ Waiting... (54s) - Please scan the QR code
+[11:46:08 PM] ⚠️ ⏳ Waiting... (56s) - Please scan the QR code
+[11:46:10 PM] ⚠️ ⏳ Waiting... (58s) - Please scan the QR code
+[11:46:12 PM] ⚠️ ⏳ Waiting... (60s) - Please scan the QR code
+[11:46:14 PM] ⚠️ ⏳ Waiting... (62s) - Please scan the QR code
+[11:46:16 PM] ⚠️ ⏳ Waiting... (64s) - Please scan the QR code
+[11:46:18 PM] ⚠️ ⏳ Waiting... (66s) - Please scan the QR code
+[11:46:21 PM] ⚠️ ⏳ Waiting... (68s) - Please scan the QR code
+[11:46:23 PM] ⚠️ ⏳ Waiting... (70s) - Please scan the QR code
+[11:46:25 PM] ⚠️ ⏳ Waiting... (72s) - Please scan the QR code
+[11:46:27 PM] ⚠️ ⏳ Waiting... (74s) - Please scan the QR code
+[11:46:29 PM] ⚠️ ⏳ Waiting... (76s) - Please scan the QR code
+[11:46:31 PM] ⚠️ ⏳ Waiting... (78s) - Please scan the QR code
+[11:46:33 PM] ⚠️ ⏳ Waiting... (80s) - Please scan the QR code
+[11:46:35 PM] ⚠️ ⏳ Waiting... (82s) - Please scan the QR code
+[11:46:37 PM] ⚠️ ⏳ Waiting... (84s) - Please scan the QR code
+[11:46:39 PM] ⚠️ ⏳ Waiting... (86s) - Please scan the QR code
+[11:46:41 PM] ⚠️ ⏳ Waiting... (88s) - Please scan the QR code
+[11:46:43 PM] ⚠️ ⏳ Waiting... (90s) - Please scan the QR code
+[11:46:45 PM] ⚠️ ⏳ Waiting... (92s) - Please scan the QR code
+[11:46:47 PM] ⚠️ ⏳ Waiting... (94s) - Please scan the QR code
+[11:46:49 PM] ⚠️ ⏳ Waiting... (96s) - Please scan the QR code
+[11:46:51 PM] ⚠️ ⏳ Waiting... (98s) - Please scan the QR code
+[11:47:03 PM] ✅ ✅ Login successful! Chat interface loaded.
+[11:47:05 PM] 🐛 🐛 Joining group...
+[11:47:09 PM] ℹ️ ℹ️ Already in group or group not accessible
+[11:47:09 PM] ℹ️ 🚀 Starting to add 767 contacts...
+[11:47:09 PM] ℹ️ [1/767] Adding: +96891277847
+[11:47:09 PM] ℹ️ [2/767] Adding: +96892596326
+[11:47:10 PM] ℹ️ [3/767] Adding: +96899491419
+[11:47:10 PM] ℹ️ [4/767] Adding: +96898849571
+[11:47:11 PM] ℹ️ [5/767] Adding: +96894218075
+[11:47:11 PM] ℹ️ 📊 Progress: 1% (5/767) | Rate: 100/min
+[11:47:11 PM] ℹ️ [6/767] Adding: +96891917318
+[11:47:12 PM] ℹ️ [7/767] Adding: +96898816735
+[11:47:12 PM] ℹ️ [8/767] Adding: +96895125834
+[11:47:13 PM] ℹ️ [9/767] Adding: +96899088742
+[11:47:13 PM] ℹ️ [10/767] Adding: +96879163272
+[11:47:14 PM] ℹ️ 📊 Progress: 1% (10/767) | Rate: 120/min
+[11:47:14 PM] ℹ️ [11/767] Adding: +96892192328
+[11:47:15 PM] ℹ️ [12/767] Adding: +96899096092
+[11:47:15 PM] ℹ️ [13/767] Adding: +96899497683
+[11:47:16 PM] ℹ️ [14/767] Adding: +96899482458
+[11:47:16 PM] ℹ️ [15/767] Adding: +96899091048
+[11:47:17 PM] ℹ️ 📊 Progress: 2% (15/767) | Rate: 113/min
+[11:47:17 PM] ℹ️ [16/767] Adding: +96899296657
+[11:47:17 PM] ℹ️ [17/767] Adding: +96891348691
+[11:47:18 PM] ℹ️ [18/767] Adding: +96892966444
+[11:47:18 PM] ℹ️ [19/767] Adding: +96899292642
+[11:47:19 PM] ℹ️ [20/767] Adding: +96899086881
+[11:47:19 PM] ℹ️ 📊 Progress: 3% (20/767) | Rate: 120/min
+[11:47:19 PM] ℹ️ [21/767] Adding: +96892135950
+[11:47:20 PM] ℹ️ [22/767] Adding: +96896537069
+[11:47:20 PM] ℹ️ [23/767] Adding: +96892395740
+[11:47:21 PM] ℹ️ [24/767] Adding: +96892393730
+[11:47:21 PM] ℹ️ [25/767] Adding: +96878252386
+[11:47:22 PM] ℹ️ 📊 Progress: 3% (25/767) | Rate: 115/min
+[11:47:22 PM] ℹ️ [26/767] Adding: +96892298236
+[11:47:22 PM] ℹ️ [27/767] Adding: +96899883175
+[11:47:23 PM] ℹ️ [28/767] Adding: +96899081764
+[11:47:23 PM] ℹ️ [29/767] Adding: +96899654351
+[11:47:24 PM] ℹ️ [30/767] Adding: +96899187595
+[11:47:24 PM] ℹ️ 📊 Progress: 4% (30/767) | Rate: 120/min
+[11:47:24 PM] ℹ️ [31/767] Adding: +96899497307
+[11:47:25 PM] ℹ️ [32/767] Adding: +96899690865
+[11:47:25 PM] ℹ️ [33/767] Adding: +96891731473
+[11:47:26 PM] ℹ️ [34/767] Adding: +96892101510
+[11:47:26 PM] ℹ️ [35/767] Adding: +96899096714
+[11:47:27 PM] ℹ️ 📊 Progress: 5% (35/767) | Rate: 117/min
+[11:47:27 PM] ℹ️ [36/767] Adding: +96899490786
+[11:47:27 PM] ℹ️ [37/767] Adding: +96899494215
+[11:47:28 PM] ℹ️ [38/767] Adding: +96899536751
+[11:47:28 PM] ℹ️ [39/767] Adding: +96898116985
+[11:47:29 PM] ℹ️ [40/767] Adding: +96896568957
+[11:47:29 PM] ℹ️ 📊 Progress: 5% (40/767) | Rate: 120/min
+[11:47:29 PM] ℹ️ [41/767] Adding: +96899083366
+[11:47:30 PM] ℹ️ [42/767] Adding: +96899086011
+[11:47:30 PM] ℹ️ [43/767] Adding: +96892431730
+[11:47:31 PM] ℹ️ [44/767] Adding: +96899770087
+[11:47:31 PM] ℹ️ [45/767] Adding: +96899083830
+[11:47:32 PM] ℹ️ 📊 Progress: 6% (45/767) | Rate: 117/min
+[11:47:32 PM] ℹ️ [46/767] Adding: +96899298353
+[11:47:32 PM] ℹ️ [47/767] Adding: +96899099712
+[11:47:33 PM] ℹ️ [48/767] Adding: +96892699822
+[11:47:33 PM] ℹ️ [49/767] Adding: +96892816518
+[11:47:34 PM] ℹ️ [50/767] Adding: +96899693786
+[11:47:34 PM] ℹ️ 📊 Progress: 7% (50/767) | Rate: 120/min
+[11:47:34 PM] ℹ️ [51/767] Adding: +96896167432
+[11:47:35 PM] ℹ️ [52/767] Adding: +96890633206
+[11:47:35 PM] ℹ️ [53/767] Adding: +96892951215
+[11:47:36 PM] ℹ️ [54/767] Adding: +96899458316
+[11:47:36 PM] ℹ️ [55/767] Adding: +96899712145
+[11:47:37 PM] ℹ️ 📊 Progress: 7% (55/767) | Rate: 118/min
+[11:47:37 PM] ℹ️ [56/767] Adding: +96879196261
+[11:47:37 PM] ℹ️ [57/767] Adding: +96899081606
+[11:47:38 PM] ℹ️ [58/767] Adding: +96899099581
+[11:47:38 PM] ℹ️ [59/767] Adding: +96899586794
+[11:47:39 PM] ℹ️ [60/767] Adding: +96899644604
+[11:47:39 PM] ℹ️ 📊 Progress: 8% (60/767) | Rate: 116/min
+[11:47:39 PM] ℹ️ [61/767] Adding: +96896421919
+[11:47:40 PM] ℹ️ [62/767] Adding: +96899797154
+[11:47:40 PM] ℹ️ [63/767] Adding: +96871536864
+[11:47:41 PM] ℹ️ [64/767] Adding: +96899438125
+[11:47:41 PM] ℹ️ [65/767] Adding: +96896339063
+[11:47:42 PM] ℹ️ 📊 Progress: 8% (65/767) | Rate: 118/min
+[11:47:42 PM] ℹ️ [66/767] Adding: +96895167346
+[11:47:42 PM] ℹ️ [67/767] Adding: +96899699069
+[11:47:43 PM] ℹ️ [68/767] Adding: +96895173030
+[11:47:44 PM] ℹ️ [69/767] Adding: +96899678126
+[11:47:44 PM] ℹ️ [70/767] Adding: +96899461276
+[11:47:45 PM] ℹ️ 📊 Progress: 9% (70/767) | Rate: 117/min
+[11:47:45 PM] ℹ️ [71/767] Adding: +96878526960
+[11:47:45 PM] ℹ️ [72/767] Adding: +96899588439
+[11:47:46 PM] ℹ️ [73/767] Adding: +96899081459
+[11:47:46 PM] ℹ️ [74/767] Adding: +96899091459
+[11:47:47 PM] ℹ️ [75/767] Adding: +96894169494
+[11:47:47 PM] ℹ️ 📊 Progress: 10% (75/767) | Rate: 118/min
+[11:47:47 PM] ℹ️ [76/767] Adding: +96879827610
+[11:47:48 PM] ℹ️ [77/767] Adding: +96899745468
+[11:47:48 PM] ℹ️ [78/767] Adding: +96872269561
+[11:47:49 PM] ℹ️ [79/767] Adding: +96898931548
+[11:47:49 PM] ℹ️ [80/767] Adding: +96898068916
+[11:47:50 PM] ℹ️ 📊 Progress: 10% (80/767) | Rate: 117/min
+[11:47:50 PM] ℹ️ [81/767] Adding: +96894074230
+[11:47:50 PM] ℹ️ [82/767] Adding: +96898951178
+[11:47:51 PM] ℹ️ [83/767] Adding: +96899095378
+[11:47:51 PM] ℹ️ [84/767] Adding: +96899095876
+[11:47:52 PM] ℹ️ [85/767] Adding: +96895065269
+[11:47:52 PM] ℹ️ 📊 Progress: 11% (85/767) | Rate: 119/min
+[11:47:52 PM] ℹ️ [86/767] Adding: +96891006820
+[11:47:53 PM] ℹ️ [87/767] Adding: +96899087659
+[11:47:53 PM] ℹ️ [88/767] Adding: +96893263386
+[11:47:54 PM] ℹ️ [89/767] Adding: +96890919083
+[11:47:54 PM] ℹ️ [90/767] Adding: +96892989263
+[11:47:55 PM] ℹ️ 📊 Progress: 12% (90/767) | Rate: 117/min
+[11:47:55 PM] ℹ️ [91/767] Adding: +96892590687
+[11:47:55 PM] ℹ️ [92/767] Adding: +96898244555
+[11:47:56 PM] ℹ️ [93/767] Adding: +96893579275
+[11:47:56 PM] ℹ️ [94/767] Adding: +96891240300
+[11:47:57 PM] ℹ️ [95/767] Adding: +96896784141
+[11:47:57 PM] ℹ️ 📊 Progress: 12% (95/767) | Rate: 119/min
+[11:47:57 PM] ℹ️ [96/767] Adding: +96890984363
+[11:47:58 PM] ℹ️ [97/767] Adding: +96879849198
+[11:47:58 PM] ℹ️ [98/767] Adding: +96899090793
+[11:47:59 PM] ℹ️ [99/767] Adding: +96899692686
+[11:47:59 PM] ℹ️ [100/767] Adding: +96899682686
+[11:48:00 PM] ℹ️ 📊 Progress: 13% (100/767) | Rate: 118/min
+[11:48:00 PM] ℹ️ [101/767] Adding: +96892968463
+[11:48:00 PM] ℹ️ [102/767] Adding: +96892338397
+[11:48:01 PM] ℹ️ [103/767] Adding: +96894341076
+[11:48:01 PM] ℹ️ [104/767] Adding: +96893150813
+[11:48:02 PM] ℹ️ [105/767] Adding: +96899581933
+[11:48:02 PM] ℹ️ 📊 Progress: 14% (105/767) | Rate: 117/min
+[11:48:02 PM] ℹ️ [106/767] Adding: +96892335712
+[11:48:03 PM] ℹ️ [107/767] Adding: +96892694517
+[11:48:04 PM] ℹ️ [108/767] Adding: +96893647462
+[11:48:04 PM] ℹ️ [109/767] Adding: +96892261837
+[11:48:05 PM] ℹ️ [110/767] Adding: +96893967343
+[11:48:05 PM] ℹ️ 📊 Progress: 14% (110/767) | Rate: 118/min
+[11:48:05 PM] ℹ️ [111/767] Adding: +96892588390
+[11:48:06 PM] ℹ️ [112/767] Adding: +96899452801
+[11:48:06 PM] ℹ️ [113/767] Adding: +96898346777
+[11:48:07 PM] ℹ️ [114/767] Adding: +96898962142
+[11:48:07 PM] ℹ️ [115/767] Adding: +96896753814
+[11:48:08 PM] ℹ️ 📊 Progress: 15% (115/767) | Rate: 117/min
+[11:48:08 PM] ℹ️ [116/767] Adding: +96896923698
+[11:48:08 PM] ℹ️ [117/767] Adding: +96878403848
+[11:48:09 PM] ℹ️ [118/767] Adding: +96892124596
+[11:48:09 PM] ℹ️ [119/767] Adding: +96898283777
+[11:48:10 PM] ℹ️ [120/767] Adding: +96878868502
+[11:48:10 PM] ℹ️ 📊 Progress: 16% (120/767) | Rate: 118/min
+[11:48:10 PM] ℹ️ [121/767] Adding: +96892347867
+[11:48:11 PM] ℹ️ [122/767] Adding: +96892347869
+[11:48:11 PM] ℹ️ [123/767] Adding: +96897427701
+[11:48:12 PM] ℹ️ [124/767] Adding: +96894342258
+[11:48:12 PM] ℹ️ [125/767] Adding: +96890682829
+[11:48:13 PM] ℹ️ 📊 Progress: 16% (125/767) | Rate: 117/min
+[11:48:13 PM] ℹ️ [126/767] Adding: +96899621866
+[11:48:13 PM] ℹ️ [127/767] Adding: +96899609047
+[11:48:14 PM] ℹ️ [128/767] Adding: +96895316377
+[11:48:14 PM] ℹ️ [129/767] Adding: +96871511213
+[11:48:15 PM] ℹ️ [130/767] Adding: +96895364581
+[11:48:15 PM] ℹ️ 📊 Progress: 17% (130/767) | Rate: 118/min
+[11:48:15 PM] ℹ️ [131/767] Adding: +96899096434
+[11:48:16 PM] ℹ️ [132/767] Adding: +96899096438
+[11:48:16 PM] ℹ️ [133/767] Adding: +96891434720
+[11:48:17 PM] ℹ️ [134/767] Adding: +96891324825
+[11:48:17 PM] ℹ️ [135/767] Adding: +96892348433
+[11:48:18 PM] ℹ️ 📊 Progress: 18% (135/767) | Rate: 117/min
+[11:48:18 PM] ℹ️ [136/767] Adding: +96899596035
+[11:48:18 PM] ℹ️ [137/767] Adding: +96898249677
+[11:48:19 PM] ℹ️ [138/767] Adding: +96874284664
+[11:48:19 PM] ℹ️ [139/767] Adding: +96892156490
+[11:48:20 PM] ℹ️ [140/767] Adding: +96896588618
+[11:48:20 PM] ℹ️ 📊 Progress: 18% (140/767) | Rate: 118/min
+[11:48:20 PM] ℹ️ [141/767] Adding: +96896588518
+[11:48:21 PM] ℹ️ [142/767] Adding: +96890136396
+[11:48:21 PM] ℹ️ [143/767] Adding: +96899790948
+[11:48:22 PM] ℹ️ [144/767] Adding: +96890905790
+[11:48:22 PM] ℹ️ [145/767] Adding: +96892547107
+[11:48:23 PM] ℹ️ 📊 Progress: 19% (145/767) | Rate: 118/min
+[11:48:23 PM] ℹ️ [146/767] Adding: +96892913369
+[11:48:23 PM] ℹ️ [147/767] Adding: +96892865583
+[11:48:24 PM] ℹ️ [148/767] Adding: +96899208324
+[11:48:24 PM] ℹ️ [149/767] Adding: +96899087703
+[11:48:25 PM] ℹ️ [150/767] Adding: +96878164490
+[11:48:26 PM] ℹ️ 📊 Progress: 20% (150/767) | Rate: 117/min
+[11:48:26 PM] ℹ️ [151/767] Adding: +96891292223
+[11:48:26 PM] ℹ️ [152/767] Adding: +96879042057
+[11:48:27 PM] ℹ️ [153/767] Adding: +96899084832
+[11:48:27 PM] ℹ️ [154/767] Adding: +96878727570
+[11:48:28 PM] ℹ️ [155/767] Adding: +96871595978
+[11:48:28 PM] ℹ️ 📊 Progress: 20% (155/767) | Rate: 118/min
+[11:48:28 PM] ℹ️ [156/767] Adding: +96892764665
+[11:48:29 PM] ℹ️ [157/767] Adding: +96898153045
+[11:48:29 PM] ℹ️ [158/767] Adding: +96898952092
+[11:48:30 PM] ℹ️ [159/767] Adding: +96896241836
+[11:48:30 PM] ℹ️ [160/767] Adding: +96895961010
+[11:48:31 PM] ℹ️ 📊 Progress: 21% (160/767) | Rate: 117/min
+[11:48:31 PM] ℹ️ [161/767] Adding: +96894041968
+[11:48:31 PM] ℹ️ [162/767] Adding: +96896904449
+[11:48:32 PM] ℹ️ [163/767] Adding: +96891218541
+[11:48:32 PM] ℹ️ [164/767] Adding: +96897078738
+[11:48:33 PM] ℹ️ [165/767] Adding: +96899168991
+[11:48:33 PM] ℹ️ 📊 Progress: 22% (165/767) | Rate: 118/min
+[11:48:33 PM] ℹ️ [166/767] Adding: +96899337680
+[11:48:34 PM] ℹ️ [167/767] Adding: +96872542613
+[11:48:34 PM] ℹ️ [168/767] Adding: +96892513751
+[11:48:35 PM] ℹ️ [169/767] Adding: +96871769150
+[11:48:35 PM] ℹ️ [170/767] Adding: +96892254185
+[11:48:36 PM] ℹ️ 📊 Progress: 22% (170/767) | Rate: 117/min
+[11:48:36 PM] ℹ️ [171/767] Adding: +96892309174
+[11:48:36 PM] ℹ️ [172/767] Adding: +96894940125
+[11:48:37 PM] ℹ️ [173/767] Adding: +96899662153
+[11:48:37 PM] ℹ️ [174/767] Adding: +96899588235
+[11:48:38 PM] ℹ️ [175/767] Adding: +96892331904
+[11:48:38 PM] ℹ️ 📊 Progress: 23% (175/767) | Rate: 118/min
+[11:48:38 PM] ℹ️ [176/767] Adding: +96899697138
+[11:48:39 PM] ℹ️ [177/767] Adding: +96892106810
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892106810: Protocol error (Runtime.callFunctionOn): Target closed
+[11:48:40 PM] ℹ️ [178/767] Adding: +96892163439
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892163439: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [179/767] Adding: +96891736427
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96891736427: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [180/767] Adding: +96893670744
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96893670744: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 23% (180/767) | Rate: 119/min
+[11:48:40 PM] ℹ️ [181/767] Adding: +96879290135
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96879290135: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [182/767] Adding: +96899583540
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899583540: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [183/767] Adding: +96872117262
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96872117262: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [184/767] Adding: +96898973004
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96898973004: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [185/767] Adding: +96879333175
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96879333175: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 24% (185/767) | Rate: 122/min
+[11:48:40 PM] ℹ️ [186/767] Adding: +96892476585
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892476585: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [187/767] Adding: +96892916082
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892916082: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [188/767] Adding: +96898557264
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96898557264: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [189/767] Adding: +96892173524
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892173524: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [190/767] Adding: +96892558273
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892558273: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 25% (190/767) | Rate: 125/min
+[11:48:40 PM] ℹ️ [191/767] Adding: +96892673018
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892673018: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [192/767] Adding: +96899753354
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899753354: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [193/767] Adding: +96894600906
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96894600906: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [194/767] Adding: +96896600835
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96896600835: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [195/767] Adding: +96890668181
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96890668181: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 25% (195/767) | Rate: 129/min
+[11:48:40 PM] ℹ️ [196/767] Adding: +96892538080
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892538080: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [197/767] Adding: +96893971435
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96893971435: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [198/767] Adding: +96891334711
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96891334711: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [199/767] Adding: +96892850172
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892850172: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [200/767] Adding: +96892845007
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892845007: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 26% (200/767) | Rate: 132/min
+[11:48:40 PM] ℹ️ [201/767] Adding: +96892806066
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892806066: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [202/767] Adding: +96892133963
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892133963: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [203/767] Adding: +96896751273
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96896751273: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [204/767] Adding: +96878921622
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96878921622: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [205/767] Adding: +96879822196
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96879822196: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 27% (205/767) | Rate: 135/min
+[11:48:40 PM] ℹ️ [206/767] Adding: +96899090498
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899090498: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [207/767] Adding: +96872555781
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96872555781: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [208/767] Adding: +96896699840
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96896699840: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [209/767] Adding: +96897433597
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96897433597: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [210/767] Adding: +96892908420
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892908420: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 27% (210/767) | Rate: 138/min
+[11:48:40 PM] ℹ️ [211/767] Adding: +96892920825
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892920825: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [212/767] Adding: +96899157062
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899157062: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [213/767] Adding: +96894642173
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96894642173: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [214/767] Adding: +96894039958
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96894039958: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [215/767] Adding: +96899675351
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899675351: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 28% (215/767) | Rate: 142/min
+[11:48:40 PM] ℹ️ [216/767] Adding: +96892403716
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892403716: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [217/767] Adding: +96899099347
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899099347: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [218/767] Adding: +96878732059
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96878732059: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [219/767] Adding: +96871544903
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96871544903: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [220/767] Adding: +96895688073
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96895688073: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 29% (220/767) | Rate: 145/min
+[11:48:40 PM] ℹ️ [221/767] Adding: +96895127753
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96895127753: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [222/767] Adding: +96892570965
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892570965: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [223/767] Adding: +96892713519
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892713519: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [224/767] Adding: +96893849313
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96893849313: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [225/767] Adding: +96896037127
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96896037127: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 29% (225/767) | Rate: 147/min
+[11:48:40 PM] ℹ️ [226/767] Adding: +96897529747
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96897529747: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [227/767] Adding: +96899448270
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899448270: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [228/767] Adding: +96895088633
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96895088633: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [229/767] Adding: +96891486786
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96891486786: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [230/767] Adding: +9689971247
+[11:48:40 PM] ⚠️ ⚠️ Error adding +9689971247: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 30% (230/767) | Rate: 150/min
+[11:48:40 PM] ℹ️ [231/767] Adding: +96898823198
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96898823198: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [232/767] Adding: +96899276405
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96899276405: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [233/767] Adding: +96892795131
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892795131: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [234/767] Adding: +96893697352
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96893697352: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [235/767] Adding: +96892718945
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892718945: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 31% (235/767) | Rate: 153/min
+[11:48:40 PM] ℹ️ [236/767] Adding: +96892618945
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892618945: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [237/767] Adding: +96893944265
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96893944265: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [238/767] Adding: +96892393725
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892393725: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [239/767] Adding: +96897912572
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96897912572: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [240/767] Adding: +96892808987
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892808987: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 31% (240/767) | Rate: 157/min
+[11:48:40 PM] ℹ️ [241/767] Adding: +96892983315
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892983315: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [242/767] Adding: +96892475331
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96892475331: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [243/767] Adding: +96891348221
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96891348221: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [244/767] Adding: +96890706046
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96890706046: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ [245/767] Adding: +96898001665
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96898001665: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:40 PM] ℹ️ 📊 Progress: 32% (245/767) | Rate: 160/min
+[11:48:40 PM] ℹ️ [246/767] Adding: +96898980677
+[11:48:40 PM] ⚠️ ⚠️ Error adding +96898980677: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [247/767] Adding: +96892998169
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892998169: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [248/767] Adding: +96899729288
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899729288: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [249/767] Adding: +96890700684
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96890700684: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [250/767] Adding: +96899509247
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899509247: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 33% (250/767) | Rate: 163/min
+[11:48:41 PM] ℹ️ [251/767] Adding: +96892681873
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892681873: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [252/767] Adding: +96892983293
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892983293: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [253/767] Adding: +96898738819
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898738819: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [254/767] Adding: +96892997365
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892997365: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [255/767] Adding: +96896959606
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896959606: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 33% (255/767) | Rate: 166/min
+[11:48:41 PM] ℹ️ [256/767] Adding: +96894222036
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894222036: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [257/767] Adding: +96895721047
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895721047: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [258/767] Adding: +96895986162
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895986162: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [259/767] Adding: +96898986162
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898986162: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [260/767] Adding: +96872111965
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96872111965: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 34% (260/767) | Rate: 170/min
+[11:48:41 PM] ℹ️ [261/767] Adding: +96892529768
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892529768: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [262/767] Adding: +96898056866
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898056866: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [263/767] Adding: +96879285765
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879285765: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [264/767] Adding: +96898114041
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898114041: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [265/767] Adding: +96892586415
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892586415: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 35% (265/767) | Rate: 173/min
+[11:48:41 PM] ℹ️ [266/767] Adding: +96899258221
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899258221: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [267/767] Adding: +96899231736
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899231736: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [268/767] Adding: +96895241347
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895241347: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [269/767] Adding: +96893945638
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893945638: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [270/767] Adding: +96898075979
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898075979: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 35% (270/767) | Rate: 176/min
+[11:48:41 PM] ℹ️ [271/767] Adding: +96895226971
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895226971: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [272/767] Adding: +96896561782
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896561782: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [273/767] Adding: +96892863111
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892863111: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [274/767] Adding: +96892671756
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892671756: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [275/767] Adding: +96894744881
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894744881: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 36% (275/767) | Rate: 179/min
+[11:48:41 PM] ℹ️ [276/767] Adding: +96892495946
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892495946: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [277/767] Adding: +96893869880
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893869880: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [278/767] Adding: +96895300118
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895300118: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [279/767] Adding: +96896132214
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896132214: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [280/767] Adding: +96896132314
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896132314: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 37% (280/767) | Rate: 183/min
+[11:48:41 PM] ℹ️ [281/767] Adding: +96892341556
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892341556: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [282/767] Adding: +96899782866
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899782866: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [283/767] Adding: +96898276888
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898276888: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [284/767] Adding: +96898933524
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898933524: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [285/767] Adding: +96895279764
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895279764: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 37% (285/767) | Rate: 186/min
+[11:48:41 PM] ℹ️ [286/767] Adding: +96892998610
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892998610: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [287/767] Adding: +96898073700
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898073700: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [288/767] Adding: +96895981212
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895981212: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [289/767] Adding: +96895951212
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895951212: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [290/767] Adding: +96899473632
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899473632: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 38% (290/767) | Rate: 189/min
+[11:48:41 PM] ℹ️ [291/767] Adding: +96899318425
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899318425: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [292/767] Adding: +96895829157
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895829157: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [293/767] Adding: +968977757410
+[11:48:41 PM] ⚠️ ⚠️ Error adding +968977757410: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [294/767] Adding: +96894002755
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894002755: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [295/767] Adding: +96878616858
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96878616858: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 38% (295/767) | Rate: 192/min
+[11:48:41 PM] ℹ️ [296/767] Adding: +96899489665
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899489665: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [297/767] Adding: +96892647269
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892647269: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [298/767] Adding: +96896241509
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896241509: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [299/767] Adding: +96879276012
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879276012: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [300/767] Adding: +96892848067
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892848067: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 39% (300/767) | Rate: 196/min
+[11:48:41 PM] ℹ️ [301/767] Adding: +96893602574
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893602574: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [302/767] Adding: +96896625556
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896625556: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [303/767] Adding: +96899625556
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899625556: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [304/767] Adding: +96896272783
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896272783: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [305/767] Adding: +96899339255
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899339255: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 40% (305/767) | Rate: 199/min
+[11:48:41 PM] ℹ️ [306/767] Adding: +96891514139
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891514139: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [307/767] Adding: +9687525289
+[11:48:41 PM] ⚠️ ⚠️ Error adding +9687525289: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [308/767] Adding: +96892013692
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892013692: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [309/767] Adding: +96899835794
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899835794: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [310/767] Adding: +96892282186
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892282186: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 40% (310/767) | Rate: 202/min
+[11:48:41 PM] ℹ️ [311/767] Adding: +96899092499
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899092499: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [312/767] Adding: +96897923490
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897923490: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [313/767] Adding: +96897803600
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897803600: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [314/767] Adding: +96879626871
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879626871: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [315/767] Adding: +96894319907
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894319907: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 41% (315/767) | Rate: 205/min
+[11:48:41 PM] ℹ️ [316/767] Adding: +96897371958
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897371958: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [317/767] Adding: +96895204757
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895204757: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [318/767] Adding: +96896908813
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896908813: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [319/767] Adding: +96897442683
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897442683: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [320/767] Adding: +96891465144
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891465144: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 42% (320/767) | Rate: 209/min
+[11:48:41 PM] ℹ️ [321/767] Adding: +96878787223
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96878787223: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [322/767] Adding: +96899182862
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899182862: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [323/767] Adding: +96894158613
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894158613: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [324/767] Adding: +96893565845
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893565845: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [325/767] Adding: +96896955252
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896955252: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 42% (325/767) | Rate: 212/min
+[11:48:41 PM] ℹ️ [326/767] Adding: +96899012458
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899012458: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [327/767] Adding: +96892518212
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892518212: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [328/767] Adding: +96879897617
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879897617: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [329/767] Adding: +96892408570
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892408570: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [330/767] Adding: +96890969657
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96890969657: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 43% (330/767) | Rate: 215/min
+[11:48:41 PM] ℹ️ [331/767] Adding: +96892123656
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892123656: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [332/767] Adding: +96891657318
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891657318: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [333/767] Adding: +96893285396
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893285396: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [334/767] Adding: +96892134166
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892134166: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [335/767] Adding: +96898548295
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898548295: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 44% (335/767) | Rate: 218/min
+[11:48:41 PM] ℹ️ [336/767] Adding: +96898108300
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898108300: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [337/767] Adding: +96898018300
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898018300: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [338/767] Adding: +96893605512
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893605512: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [339/767] Adding: +96892848301
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892848301: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [340/767] Adding: +96892848302
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892848302: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 44% (340/767) | Rate: 222/min
+[11:48:41 PM] ℹ️ [341/767] Adding: +96878195213
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96878195213: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [342/767] Adding: +96896192184
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896192184: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [343/767] Adding: +96897751180
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897751180: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [344/767] Adding: +96899665258
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899665258: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [345/767] Adding: +96897868314
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897868314: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 45% (345/767) | Rate: 225/min
+[11:48:41 PM] ℹ️ [346/767] Adding: +96894157172
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894157172: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [347/767] Adding: +96899297824
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899297824: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [348/767] Adding: +96893302247
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893302247: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [349/767] Adding: +96896071137
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896071137: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [350/767] Adding: +96898832842
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898832842: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 46% (350/767) | Rate: 228/min
+[11:48:41 PM] ℹ️ [351/767] Adding: +968982069381
+[11:48:41 PM] ⚠️ ⚠️ Error adding +968982069381: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [352/767] Adding: +96895740435
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895740435: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [353/767] Adding: +96898162683
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898162683: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [354/767] Adding: +96898162383
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898162383: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [355/767] Adding: +96897138750
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897138750: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 46% (355/767) | Rate: 232/min
+[11:48:41 PM] ℹ️ [356/767] Adding: +96898526122
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898526122: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [357/767] Adding: +96895129826
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895129826: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [358/767] Adding: +96898771290
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898771290: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [359/767] Adding: +96893679039
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893679039: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [360/767] Adding: +96898105097
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898105097: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 47% (360/767) | Rate: 235/min
+[11:48:41 PM] ℹ️ [361/767] Adding: +96899675430
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899675430: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [362/767] Adding: +96898953570
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898953570: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [363/767] Adding: +96892281240
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892281240: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [364/767] Adding: +96898153215
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898153215: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [365/767] Adding: +96892600407
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892600407: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 48% (365/767) | Rate: 238/min
+[11:48:41 PM] ℹ️ [366/767] Adding: +96898216462
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898216462: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [367/767] Adding: +96898182749
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898182749: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [368/767] Adding: +96898772257
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898772257: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [369/767] Adding: +96898772251
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898772251: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [370/767] Adding: +96893367656
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893367656: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 48% (370/767) | Rate: 241/min
+[11:48:41 PM] ℹ️ [371/767] Adding: +96898279183
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898279183: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [372/767] Adding: +96892253276
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892253276: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [373/767] Adding: +96895517913
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895517913: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [374/767] Adding: +96892828167
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892828167: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [375/767] Adding: +96832828167
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96832828167: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 49% (375/767) | Rate: 245/min
+[11:48:41 PM] ℹ️ [376/767] Adding: +96879497456
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879497456: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [377/767] Adding: +96896531507
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896531507: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [378/767] Adding: +96898878039
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898878039: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [379/767] Adding: +96896567274
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896567274: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [380/767] Adding: +96898264908
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898264908: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 50% (380/767) | Rate: 248/min
+[11:48:41 PM] ℹ️ [381/767] Adding: +96899759555
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899759555: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [382/767] Adding: +96893657202
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893657202: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [383/767] Adding: +96890918898
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96890918898: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [384/767] Adding: +96895446303
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895446303: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [385/767] Adding: +96898241336
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898241336: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 50% (385/767) | Rate: 251/min
+[11:48:41 PM] ℹ️ [386/767] Adding: +96893890085
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893890085: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [387/767] Adding: +96898373594
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898373594: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [388/767] Adding: +96899071731
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899071731: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [389/767] Adding: +96896394140
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896394140: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [390/767] Adding: +96897213757
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897213757: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 51% (390/767) | Rate: 254/min
+[11:48:41 PM] ℹ️ [391/767] Adding: +96891782293
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891782293: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [392/767] Adding: +96872161219
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96872161219: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [393/767] Adding: +96891313165
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891313165: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [394/767] Adding: +96897162122
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897162122: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [395/767] Adding: +96892528240
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892528240: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 51% (395/767) | Rate: 258/min
+[11:48:41 PM] ℹ️ [396/767] Adding: +96895236474
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895236474: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [397/767] Adding: +96898582437
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898582437: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [398/767] Adding: +96892878392
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892878392: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [399/767] Adding: +96892142832
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892142832: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [400/767] Adding: +96891732525
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891732525: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 52% (400/767) | Rate: 261/min
+[11:48:41 PM] ℹ️ [401/767] Adding: +96898842692
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898842692: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [402/767] Adding: +96898060702
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898060702: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [403/767] Adding: +96892592548
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892592548: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [404/767] Adding: +96892613220
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892613220: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [405/767] Adding: +96897326216
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897326216: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 53% (405/767) | Rate: 264/min
+[11:48:41 PM] ℹ️ [406/767] Adding: +96895538153
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895538153: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [407/767] Adding: +96898823675
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898823675: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [408/767] Adding: +96879826635
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879826635: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [409/767] Adding: +96893581843
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893581843: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [410/767] Adding: +96898967537
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898967537: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 53% (410/767) | Rate: 267/min
+[11:48:41 PM] ℹ️ [411/767] Adding: +96899822446
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899822446: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [412/767] Adding: +96892721718
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892721718: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [413/767] Adding: +96894978833
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894978833: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [414/767] Adding: +96892179222
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892179222: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [415/767] Adding: +96891867700
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891867700: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 54% (415/767) | Rate: 271/min
+[11:48:41 PM] ℹ️ [416/767] Adding: +9689886417
+[11:48:41 PM] ⚠️ ⚠️ Error adding +9689886417: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [417/767] Adding: +96898886417
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898886417: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [418/767] Adding: +96892136919
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892136919: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [419/767] Adding: +96871211358
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96871211358: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [420/767] Adding: +96893674009
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893674009: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 55% (420/767) | Rate: 274/min
+[11:48:41 PM] ℹ️ [421/767] Adding: +96891901333
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891901333: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [422/767] Adding: +96892238011
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892238011: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [423/767] Adding: +96893988018
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893988018: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [424/767] Adding: +96893942650
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893942650: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [425/767] Adding: +96895387102
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895387102: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 55% (425/767) | Rate: 277/min
+[11:48:41 PM] ℹ️ [426/767] Adding: +96894750003
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894750003: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [427/767] Adding: +96894519937
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894519937: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [428/767] Adding: +9292055433
+[11:48:41 PM] ⚠️ ⚠️ Error adding +9292055433: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [429/767] Adding: +96892055433
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892055433: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [430/767] Adding: +96893590935
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893590935: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 56% (430/767) | Rate: 280/min
+[11:48:41 PM] ℹ️ [431/767] Adding: +96897636397
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897636397: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [432/767] Adding: +96896223853
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896223853: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [433/767] Adding: +96897847506
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96897847506: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [434/767] Adding: +96892529839
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892529839: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [435/767] Adding: +96895484815
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895484815: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 57% (435/767) | Rate: 284/min
+[11:48:41 PM] ℹ️ [436/767] Adding: +96895337642
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895337642: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [437/767] Adding: +96871587099
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96871587099: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [438/767] Adding: +96895792596
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895792596: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [439/767] Adding: +96896115672
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896115672: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [440/767] Adding: +96892828605
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892828605: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 57% (440/767) | Rate: 287/min
+[11:48:41 PM] ℹ️ [441/767] Adding: +96896359290
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896359290: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [442/767] Adding: +96896131540
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896131540: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [443/767] Adding: +96879764507
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96879764507: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [444/767] Adding: +96892839836
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892839836: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [445/767] Adding: +96892454802
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892454802: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 58% (445/767) | Rate: 287/min
+[11:48:41 PM] ℹ️ [446/767] Adding: +96892721853
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892721853: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [447/767] Adding: +96894262680
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96894262680: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [448/767] Adding: +96878973473
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96878973473: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [449/767] Adding: +96896763730
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896763730: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [450/767] Adding: +96896700150
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896700150: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 59% (450/767) | Rate: 290/min
+[11:48:41 PM] ℹ️ [451/767] Adding: +96898992056
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898992056: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [452/767] Adding: +96895803921
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895803921: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [453/767] Adding: +96896252196
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896252196: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [454/767] Adding: +96896995626
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896995626: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [455/767] Adding: +96898089455
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96898089455: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 59% (455/767) | Rate: 294/min
+[11:48:41 PM] ℹ️ [456/767] Adding: +96892274704
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892274704: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [457/767] Adding: +96895688032
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895688032: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [458/767] Adding: +96893232751
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96893232751: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [459/767] Adding: +96878036995
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96878036995: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [460/767] Adding: +96890973760
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96890973760: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 60% (460/767) | Rate: 297/min
+[11:48:41 PM] ℹ️ [461/767] Adding: +96895916564
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96895916564: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [462/767] Adding: +96891939433
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96891939433: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [463/767] Adding: +96892300545
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96892300545: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [464/767] Adding: +96896205832
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896205832: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [465/767] Adding: +96896588518
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96896588518: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ 📊 Progress: 61% (465/767) | Rate: 300/min
+[11:48:41 PM] ℹ️ [466/767] Adding: +96899094859
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96899094859: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [467/767] Adding: +96871991123
+[11:48:41 PM] ⚠️ ⚠️ Error adding +96871991123: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:41 PM] ℹ️ [468/767] Adding: +96893686251
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893686251: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [469/767] Adding: +96872153232
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96872153232: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [470/767] Adding: +96878047803
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878047803: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 61% (470/767) | Rate: 303/min
+[11:48:42 PM] ℹ️ [471/767] Adding: +96894121200
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894121200: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [472/767] Adding: +96896612198
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896612198: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [473/767] Adding: +96899371828
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899371828: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [474/767] Adding: +96892547290
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892547290: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [475/767] Adding: +96893296150
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893296150: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 62% (475/767) | Rate: 306/min
+[11:48:42 PM] ℹ️ [476/767] Adding: +96878804189
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878804189: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [477/767] Adding: +96879433013
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879433013: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [478/767] Adding: +96894228722
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894228722: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [479/767] Adding: +96898220678
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898220678: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [480/767] Adding: +96899592848
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899592848: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 63% (480/767) | Rate: 310/min
+[11:48:42 PM] ℹ️ [481/767] Adding: +96892577650
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892577650: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [482/767] Adding: +96898891181
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898891181: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [483/767] Adding: +96898347712
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898347712: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [484/767] Adding: +96899074719
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899074719: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [485/767] Adding: +96895468170
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895468170: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 63% (485/767) | Rate: 313/min
+[11:48:42 PM] ℹ️ [486/767] Adding: +96892097224
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892097224: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [487/767] Adding: +96898531246
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898531246: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [488/767] Adding: +96898135298
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898135298: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [489/767] Adding: +96891324747
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891324747: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [490/767] Adding: +96891393376
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891393376: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 64% (490/767) | Rate: 316/min
+[11:48:42 PM] ℹ️ [491/767] Adding: +96894683534
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894683534: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [492/767] Adding: +96899492113
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899492113: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [493/767] Adding: +96890503610
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890503610: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [494/767] Adding: +96898830165
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898830165: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [495/767] Adding: +96871671928
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871671928: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 65% (495/767) | Rate: 319/min
+[11:48:42 PM] ℹ️ [496/767] Adding: +96895471973
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895471973: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [497/767] Adding: +96898723786
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898723786: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [498/767] Adding: +96892473242
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892473242: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [499/767] Adding: +96892009483
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892009483: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [500/767] Adding: +96896104598
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896104598: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 65% (500/767) | Rate: 323/min
+[11:48:42 PM] ℹ️ [501/767] Adding: +96896124598
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896124598: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [502/767] Adding: +96891250190
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891250190: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [503/767] Adding: +96893294085
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893294085: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [504/767] Adding: +96895494092
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895494092: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [505/767] Adding: +96891331122
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891331122: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 66% (505/767) | Rate: 326/min
+[11:48:42 PM] ℹ️ [506/767] Adding: +96891690608
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891690608: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [507/767] Adding: +96878726344
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878726344: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [508/767] Adding: +96870726344
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96870726344: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [509/767] Adding: +96896401074
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896401074: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [510/767] Adding: +96897985129
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897985129: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 66% (510/767) | Rate: 329/min
+[11:48:42 PM] ℹ️ [511/767] Adding: +96892683783
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892683783: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [512/767] Adding: +96894349563
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894349563: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [513/767] Adding: +96893902975
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893902975: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [514/767] Adding: +96898384691
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898384691: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [515/767] Adding: +96896230098
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896230098: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 67% (515/767) | Rate: 332/min
+[11:48:42 PM] ℹ️ [516/767] Adding: +96895997120
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895997120: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [517/767] Adding: +96892441953
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892441953: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [518/767] Adding: +96897413576
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897413576: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [519/767] Adding: +96893302247
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893302247: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [520/767] Adding: +96896222193
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896222193: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 68% (520/767) | Rate: 335/min
+[11:48:42 PM] ℹ️ [521/767] Adding: +96898892450
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898892450: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [522/767] Adding: +96899097160
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899097160: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [523/767] Adding: +96899757873
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899757873: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [524/767] Adding: +96892307060
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892307060: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [525/767] Adding: +96892701792
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892701792: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 68% (525/767) | Rate: 339/min
+[11:48:42 PM] ℹ️ [526/767] Adding: +96891169738
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891169738: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [527/767] Adding: +96894379787
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894379787: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [528/767] Adding: +96894379797
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894379797: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [529/767] Adding: +96897194016
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897194016: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [530/767] Adding: +96898123545
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898123545: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 69% (530/767) | Rate: 342/min
+[11:48:42 PM] ℹ️ [531/767] Adding: +96893616264
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893616264: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [532/767] Adding: +96892348288
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892348288: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [533/767] Adding: +96879015002
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879015002: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [534/767] Adding: +96899166894
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899166894: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [535/767] Adding: +96879815451
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879815451: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 70% (535/767) | Rate: 345/min
+[11:48:42 PM] ℹ️ [536/767] Adding: +96894181238
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894181238: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [537/767] Adding: +96892684761
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892684761: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [538/767] Adding: +96891128059
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891128059: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [539/767] Adding: +96895481266
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895481266: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [540/767] Adding: +96892327119
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892327119: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 70% (540/767) | Rate: 348/min
+[11:48:42 PM] ℹ️ [541/767] Adding: +96892733715
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892733715: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [542/767] Adding: +96892733718
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892733718: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [543/767] Adding: +96891128083
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891128083: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [544/767] Adding: +96895577141
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895577141: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [545/767] Adding: +96890289222
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890289222: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 71% (545/767) | Rate: 352/min
+[11:48:42 PM] ℹ️ [546/767] Adding: +96896072240
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896072240: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [547/767] Adding: +96892131059
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892131059: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [548/767] Adding: +96898905180
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898905180: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [549/767] Adding: +96894258686
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894258686: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [550/767] Adding: +96892676314
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892676314: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 72% (550/767) | Rate: 355/min
+[11:48:42 PM] ℹ️ [551/767] Adding: +96893282575
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893282575: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [552/767] Adding: +96872685193
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96872685193: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [553/767] Adding: +96897183990
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897183990: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [554/767] Adding: +96892049200
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892049200: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [555/767] Adding: +96893270632
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893270632: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 72% (555/767) | Rate: 358/min
+[11:48:42 PM] ℹ️ [556/767] Adding: +96895065952
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895065952: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [557/767] Adding: +96891288012
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891288012: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [558/767] Adding: +96891124642
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891124642: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [559/767] Adding: +96899803585
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899803585: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [560/767] Adding: +96897201991
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897201991: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 73% (560/767) | Rate: 361/min
+[11:48:42 PM] ℹ️ [561/767] Adding: +96899219101
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899219101: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [562/767] Adding: +96894182086
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894182086: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [563/767] Adding: +96897198324
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897198324: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [564/767] Adding: +96896580180
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896580180: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [565/767] Adding: +96895813897
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895813897: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 74% (565/767) | Rate: 365/min
+[11:48:42 PM] ℹ️ [566/767] Adding: +96894766115
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894766115: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [567/767] Adding: +96897318138
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897318138: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [568/767] Adding: +96898797909
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898797909: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [569/767] Adding: +96890101622
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890101622: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [570/767] Adding: +96892681317
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892681317: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 74% (570/767) | Rate: 368/min
+[11:48:42 PM] ℹ️ [571/767] Adding: +96897297156
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897297156: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [572/767] Adding: +96891351312
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891351312: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [573/767] Adding: +96898122828
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898122828: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [574/767] Adding: +96893029681
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893029681: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [575/767] Adding: +96891337582
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891337582: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 75% (575/767) | Rate: 371/min
+[11:48:42 PM] ℹ️ [576/767] Adding: +96891170561
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891170561: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [577/767] Adding: +96893119905
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893119905: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [578/767] Adding: +96897601819
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897601819: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [579/767] Adding: +96899139446
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899139446: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [580/767] Adding: +96899092250
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899092250: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 76% (580/767) | Rate: 374/min
+[11:48:42 PM] ℹ️ [581/767] Adding: +96898978599
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898978599: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [582/767] Adding: +96899521388
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899521388: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [583/767] Adding: +96893642558
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893642558: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [584/767] Adding: +96871570035
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871570035: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [585/767] Adding: +96895294154
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895294154: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 76% (585/767) | Rate: 377/min
+[11:48:42 PM] ℹ️ [586/767] Adding: +96893225690
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893225690: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [587/767] Adding: +96891355931
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891355931: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [588/767] Adding: +96892189022
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892189022: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [589/767] Adding: +96893518575
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893518575: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [590/767] Adding: +96896728279
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896728279: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 77% (590/767) | Rate: 381/min
+[11:48:42 PM] ℹ️ [591/767] Adding: +96877229101
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96877229101: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [592/767] Adding: +96898277068
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898277068: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [593/767] Adding: +96895342591
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895342591: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [594/767] Adding: +96898545949
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898545949: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [595/767] Adding: +96898566241
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898566241: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 78% (595/767) | Rate: 384/min
+[11:48:42 PM] ℹ️ [596/767] Adding: +96895580175
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895580175: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [597/767] Adding: +96871240373
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871240373: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [598/767] Adding: +96892760364
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892760364: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [599/767] Adding: +96891779652
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891779652: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [600/767] Adding: +96892515686
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892515686: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 78% (600/767) | Rate: 387/min
+[11:48:42 PM] ℹ️ [601/767] Adding: +96892785073
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892785073: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [602/767] Adding: +96892369530
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892369530: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [603/767] Adding: +96892369536
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892369536: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [604/767] Adding: +96890379292
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890379292: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [605/767] Adding: +96893229424
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893229424: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 79% (605/767) | Rate: 390/min
+[11:48:42 PM] ℹ️ [606/767] Adding: +96892016776
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892016776: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [607/767] Adding: +96895424274
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895424274: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [608/767] Adding: +96878362913
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878362913: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [609/767] Adding: +96877032081
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96877032081: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [610/767] Adding: +96893828360
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893828360: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 80% (610/767) | Rate: 394/min
+[11:48:42 PM] ℹ️ [611/767] Adding: +96897164397
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897164397: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [612/767] Adding: +96891825833
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891825833: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [613/767] Adding: +96878383687
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878383687: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [614/767] Adding: +96890181564
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890181564: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [615/767] Adding: +96891434677
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891434677: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 80% (615/767) | Rate: 397/min
+[11:48:42 PM] ℹ️ [616/767] Adding: +96890828385
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890828385: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [617/767] Adding: +96893580513
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893580513: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [618/767] Adding: +96890550924
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890550924: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [619/767] Adding: +96890963588
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890963588: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [620/767] Adding: +96896009531
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96896009531: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 81% (620/767) | Rate: 400/min
+[11:48:42 PM] ℹ️ [621/767] Adding: +96898935723
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898935723: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [622/767] Adding: +96899170371
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899170371: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [623/767] Adding: +96897620050
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897620050: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [624/767] Adding: +96899506482
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899506482: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [625/767] Adding: +96897198463
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897198463: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 81% (625/767) | Rate: 403/min
+[11:48:42 PM] ℹ️ [626/767] Adding: +96879886204
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879886204: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [627/767] Adding: +96872542377
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96872542377: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [628/767] Adding: +96890934290
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890934290: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [629/767] Adding: +96891882330
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891882330: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [630/767] Adding: +96891772122
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891772122: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 82% (630/767) | Rate: 406/min
+[11:48:42 PM] ℹ️ [631/767] Adding: +96894400603
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894400603: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [632/767] Adding: +96890219037
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890219037: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [633/767] Adding: +96891901368
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891901368: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [634/767] Adding: +96899565680
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899565680: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [635/767] Adding: +968927417706
+[11:48:42 PM] ⚠️ ⚠️ Error adding +968927417706: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 83% (635/767) | Rate: 410/min
+[11:48:42 PM] ℹ️ [636/767] Adding: +96892692982
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892692982: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [637/767] Adding: +96872025300
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96872025300: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [638/767] Adding: +96892700365
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892700365: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [639/767] Adding: +96871416353
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871416353: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [640/767] Adding: +96891926352
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891926352: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 83% (640/767) | Rate: 413/min
+[11:48:42 PM] ℹ️ [641/767] Adding: +96879705527
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879705527: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [642/767] Adding: +96897678463
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897678463: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [643/767] Adding: +96871501976
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871501976: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [644/767] Adding: +96891029494
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891029494: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [645/767] Adding: +96893947163
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893947163: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 84% (645/767) | Rate: 416/min
+[11:48:42 PM] ℹ️ [646/767] Adding: +96893949519
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893949519: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [647/767] Adding: +96890941197
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890941197: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [648/767] Adding: +96891157878
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891157878: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [649/767] Adding: +96892415840
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892415840: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [650/767] Adding: +96897015225
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897015225: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 85% (650/767) | Rate: 419/min
+[11:48:42 PM] ℹ️ [651/767] Adding: +96898178762
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898178762: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [652/767] Adding: +96893831820
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893831820: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [653/767] Adding: +96893562300
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893562300: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [654/767] Adding: +96897528418
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96897528418: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [655/767] Adding: +96898528178
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898528178: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 85% (655/767) | Rate: 423/min
+[11:48:42 PM] ℹ️ [656/767] Adding: +96871543430
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871543430: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [657/767] Adding: +96898545347
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898545347: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [658/767] Adding: +96898101910
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96898101910: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [659/767] Adding: +96891484746
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891484746: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [660/767] Adding: +96895847066
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895847066: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 86% (660/767) | Rate: 426/min
+[11:48:42 PM] ℹ️ [661/767] Adding: +96871179792
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871179792: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [662/767] Adding: +96890954732
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890954732: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [663/767] Adding: +96899160221
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899160221: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [664/767] Adding: +96893818286
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96893818286: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [665/767] Adding: +96894661260
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894661260: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 87% (665/767) | Rate: 429/min
+[11:48:42 PM] ℹ️ [666/767] Adding: +96871110313
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871110313: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [667/767] Adding: +96890144665
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890144665: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [668/767] Adding: +96894299585
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894299585: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [669/767] Adding: +96871507864
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871507864: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [670/767] Adding: +96892460141
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892460141: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 87% (670/767) | Rate: 432/min
+[11:48:42 PM] ℹ️ [671/767] Adding: +96899048693
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899048693: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [672/767] Adding: +96872206461
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96872206461: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [673/767] Adding: +96871502378
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871502378: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [674/767] Adding: +96891730990
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891730990: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [675/767] Adding: +96891962302
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96891962302: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 88% (675/767) | Rate: 431/min
+[11:48:42 PM] ℹ️ [676/767] Adding: +96892212961
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892212961: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [677/767] Adding: +96892482905
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892482905: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [678/767] Adding: +96894532040
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894532040: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [679/767] Adding: +96895213467
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895213467: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [680/767] Adding: +96894184111
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894184111: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 89% (680/767) | Rate: 434/min
+[11:48:42 PM] ℹ️ [681/767] Adding: +96894585410
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894585410: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [682/767] Adding: +96890991942
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890991942: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [683/767] Adding: +96871916592
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871916592: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [684/767] Adding: +96879494296
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879494296: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [685/767] Adding: +96892621027
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892621027: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 89% (685/767) | Rate: 437/min
+[11:48:42 PM] ℹ️ [686/767] Adding: +96895719786
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895719786: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [687/767] Adding: +96879833327
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879833327: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [688/767] Adding: +96879160020
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96879160020: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [689/767] Adding: +96892563480
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96892563480: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [690/767] Adding: +96895266134
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96895266134: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 90% (690/767) | Rate: 440/min
+[11:48:42 PM] ℹ️ [691/767] Adding: +96894718209
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894718209: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [692/767] Adding: +96894503422
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96894503422: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [693/767] Adding: +96871118214
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871118214: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [694/767] Adding: +96878458889
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878458889: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [695/767] Adding: +96899815887
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96899815887: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ 📊 Progress: 91% (695/767) | Rate: 444/min
+[11:48:42 PM] ℹ️ [696/767] Adding: +96871756731
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96871756731: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [697/767] Adding: +96878534521
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96878534521: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:42 PM] ℹ️ [698/767] Adding: +96890643333
+[11:48:42 PM] ⚠️ ⚠️ Error adding +96890643333: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [699/767] Adding: +96899766802
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899766802: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [700/767] Adding: +96877226122
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96877226122: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 91% (700/767) | Rate: 447/min
+[11:48:43 PM] ℹ️ [701/767] Adding: +96872795383
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96872795383: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [702/767] Adding: +96891342998
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891342998: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [703/767] Adding: +96893870726
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893870726: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [704/767] Adding: +96893649057
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893649057: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [705/767] Adding: +96893649047
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893649047: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 92% (705/767) | Rate: 450/min
+[11:48:43 PM] ℹ️ [706/767] Adding: +96894360832
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894360832: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [707/767] Adding: +96879024081
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96879024081: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [708/767] Adding: +96879455573
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96879455573: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [709/767] Adding: +96878964987
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878964987: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [710/767] Adding: +96892923601
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892923601: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 93% (710/767) | Rate: 453/min
+[11:48:43 PM] ℹ️ [711/767] Adding: +96877275665
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96877275665: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [712/767] Adding: +96877558505
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96877558505: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [713/767] Adding: +96894097236
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894097236: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [714/767] Adding: +96893259089
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893259089: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [715/767] Adding: +9683334539740
+[11:48:43 PM] ⚠️ ⚠️ Error adding +9683334539740: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 93% (715/767) | Rate: 456/min
+[11:48:43 PM] ℹ️ [716/767] Adding: +96878153678
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878153678: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [717/767] Adding: +96891327803
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891327803: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [718/767] Adding: +96890609083
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96890609083: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [719/767] Adding: +96879155020
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96879155020: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [720/767] Adding: +96894206256
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894206256: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 94% (720/767) | Rate: 460/min
+[11:48:43 PM] ℹ️ [721/767] Adding: +96892502207
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892502207: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [722/767] Adding: +96890605340
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96890605340: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [723/767] Adding: +96894376927
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894376927: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [724/767] Adding: +94720756224
+[11:48:43 PM] ⚠️ ⚠️ Error adding +94720756224: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [725/767] Adding: +96891436746
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891436746: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 95% (725/767) | Rate: 463/min
+[11:48:43 PM] ℹ️ [726/767] Adding: +96899290569
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899290569: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [727/767] Adding: +96897911080
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96897911080: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [728/767] Adding: +96898857424
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96898857424: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [729/767] Adding: +96898857474
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96898857474: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [730/767] Adding: +96897400741
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96897400741: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 95% (730/767) | Rate: 466/min
+[11:48:43 PM] ℹ️ [731/767] Adding: +96878924331
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878924331: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [732/767] Adding: +96893951278
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893951278: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [733/767] Adding: +96897501693
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96897501693: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [734/767] Adding: +96891293557
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891293557: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [735/767] Adding: +96890930702
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96890930702: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 96% (735/767) | Rate: 469/min
+[11:48:43 PM] ℹ️ [736/767] Adding: +96892954965
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892954965: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [737/767] Adding: +96893963640
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893963640: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [738/767] Adding: +96893963482
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893963482: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [739/767] Adding: +96878733829
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878733829: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [740/767] Adding: +96899378664
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899378664: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 96% (740/767) | Rate: 472/min
+[11:48:43 PM] ℹ️ [741/767] Adding: +96891768191
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891768191: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [742/767] Adding: +96894333712
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894333712: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [743/767] Adding: +96872606690
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96872606690: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [744/767] Adding: +96891269791
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891269791: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [745/767] Adding: +96892568067
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892568067: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 97% (745/767) | Rate: 476/min
+[11:48:43 PM] ℹ️ [746/767] Adding: +96878458493
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878458493: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [747/767] Adding: +96892395123
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892395123: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [748/767] Adding: +96899054903
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899054903: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [749/767] Adding: +96894061172
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96894061172: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [750/767] Adding: +96892400738
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892400738: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 98% (750/767) | Rate: 479/min
+[11:48:43 PM] ℹ️ [751/767] Adding: +96878453778
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878453778: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [752/767] Adding: +96872537409
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96872537409: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [753/767] Adding: +96892401143
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892401143: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [754/767] Adding: +96899388153
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899388153: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [755/767] Adding: +96892241605
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892241605: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 98% (755/767) | Rate: 482/min
+[11:48:43 PM] ℹ️ [756/767] Adding: +96871713663
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96871713663: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [757/767] Adding: +96878900986
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96878900986: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [758/767] Adding: +96891138238
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891138238: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [759/767] Adding: +96871108978
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96871108978: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [760/767] Adding: +96891746239
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891746239: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 99% (760/767) | Rate: 485/min
+[11:48:43 PM] ℹ️ [761/767] Adding: +96899455807
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96899455807: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [762/767] Adding: +96893906227
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893906227: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [763/767] Adding: +96893384581
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893384581: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [764/767] Adding: +96893887376
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96893887376: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [765/767] Adding: +96891933680
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96891933680: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ 📊 Progress: 100% (765/767) | Rate: 488/min
+[11:48:43 PM] ℹ️ [766/767] Adding: +96892532992
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96892532992: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ℹ️ [767/767] Adding: +96898051467
+[11:48:43 PM] ⚠️ ⚠️ Error adding +96898051467: Protocol error (Runtime.callFunctionOn): Session closed. Most likely the page has been closed.
+[11:48:43 PM] ✅ ✅ Bot completed successfully
+[11:48:43 PM] ✅ 💾 Session saved for next run - authentication will be faster
+[11:48:43 PM] ℹ️ ⏳ Keeping browser open for 10 seconds...
+[11:55:16 PM] ✅ Loaded 767 contacts
+[11:55:16 PM] 🐛 Launching browser...
+[11:55:18 PM] ✅ Browser ready
+[11:55:18 PM] 🐛 Opening WhatsApp...
+[11:55:20 PM] ⚠️ Scan QR code (120s timeout)
+[11:56:37 PM] ✅ Loaded 767 contacts
+[11:56:37 PM] 🐛 Launching browser...
+[11:56:39 PM] ✅ Browser launched
+[11:56:39 PM] 🐛 Opening WhatsApp Web...
+[11:56:41 PM] ⚠️ Waiting for QR (120s)...
+[11:56:50 PM] ✅ Login successful!
+[11:56:52 PM] 🐛 Joining group...
+[11:56:59 PM] ✅ Group accessed
+[11:56:59 PM] ℹ️ Starting to add 767 contacts...
+[11:58:16 PM] ℹ️ [10/767] Adding: +96879163272
+[11:59:42 PM] ℹ️ [20/767] Adding: +96899086881
+[11:59:50 PM] ℹ️ Progress: 3% (20/767) - 171s
+[12:00:23 AM] ✅ Loaded 767 contacts
+[12:00:23 AM] 🐛 Launching browser...
+[12:00:24 AM] ✅ Browser launched
+[12:00:24 AM] 🐛 Opening WhatsApp Web...
+[12:00:26 AM] ⚠️ Waiting for QR (120s)...
+[12:02:26 AM] ❌ Login failed: QR timeout
+[12:02:26 AM] ❌ Fatal: QR timeout
+[12:03:33 AM] ✅ 📱 Loaded 767 contacts
+[12:03:34 AM] 🐛 🚀 Launching browser...
+[12:03:35 AM] ✅ ✅ Browser ready
+[12:03:35 AM] 🐛 📲 Opening WhatsApp Web...
+[12:03:38 AM] ⚠️ 📱 Scan QR code (120s timeout)...
+[12:04:42 AM] ✅ 📱 Loaded 767 contacts
+[12:04:42 AM] 🐛 🚀 Launching browser...
+[12:04:43 AM] ✅ ✅ Browser ready
+[12:04:43 AM] 🐛 📲 Opening WhatsApp Web...
+[12:04:45 AM] ⚠️ 📱 Scan QR code (120s timeout)...
+[12:06:46 AM] ❌ Login failed: QR timeout
+[12:06:46 AM] ❌ Fatal error: QR timeout
+[12:08:17 AM] ✅ Loaded 767 contacts
+[12:08:17 AM] 🐛 Launching browser...
+[12:08:19 AM] ✅ Browser launched
+[12:08:19 AM] 🐛 Opening WhatsApp Web...
+[12:08:21 AM] ⚠️ Waiting for QR (120s)...
+[12:09:57 AM] ✅ Login successful!
+[12:09:59 AM] 🐛 Joining group...
+[12:10:05 AM] ✅ Group accessed
+[12:10:05 AM] ℹ️ Starting to add 767 contacts...
+[12:11:21 AM] ℹ️ [10/767] Adding: +96879163272
+[12:12:36 AM] ℹ️ [20/767] Adding: +96899086881
+[12:12:42 AM] ℹ️ Progress: 3% (20/767) - 158s
+[12:13:49 AM] ℹ️ [30/767] Adding: +96899187595
+[12:15:14 AM] ℹ️ [40/767] Adding: +96896568957
+[12:15:19 AM] ℹ️ Progress: 5% (40/767) - 315s
+[12:16:30 AM] ℹ️ [50/767] Adding: +96899693786
+[12:17:48 AM] ℹ️ [60/767] Adding: +96899644604
+[12:17:56 AM] ℹ️ Progress: 8% (60/767) - 471s
+[12:19:10 AM] ℹ️ [70/767] Adding: +96899461276
+[12:20:37 AM] ℹ️ [80/767] Adding: +96898068916
+[12:20:45 AM] ℹ️ Progress: 10% (80/767) - 640s
+[12:21:58 AM] ℹ️ [90/767] Adding: +96892989263
+[12:22:19 AM] ℹ️ [100/767] Adding: +96899682686
+[12:22:19 AM] ℹ️ Progress: 13% (100/767) - 735s
+[12:22:19 AM] ℹ️ [110/767] Adding: +96893967343
+[12:22:19 AM] ℹ️ [120/767] Adding: +96878868502
+[12:22:19 AM] ℹ️ Progress: 16% (120/767) - 735s
+[12:22:19 AM] ℹ️ [130/767] Adding: +96895364581
+[12:22:19 AM] ℹ️ [140/767] Adding: +96896588618
+[12:22:19 AM] ℹ️ Progress: 18% (140/767) - 735s
+[12:22:19 AM] ℹ️ [150/767] Adding: +96878164490
+[12:22:19 AM] ℹ️ [160/767] Adding: +96895961010
+[12:22:19 AM] ℹ️ Progress: 21% (160/767) - 735s
+[12:22:19 AM] ℹ️ [170/767] Adding: +96892254185
+[12:22:19 AM] ℹ️ [180/767] Adding: +96893670744
+[12:22:19 AM] ℹ️ Progress: 23% (180/767) - 735s
+[12:22:19 AM] ℹ️ [190/767] Adding: +96892558273
+[12:22:19 AM] ℹ️ [200/767] Adding: +96892845007
+[12:22:19 AM] ℹ️ Progress: 26% (200/767) - 735s
+[12:22:19 AM] ℹ️ [210/767] Adding: +96892908420
+[12:22:19 AM] ℹ️ [220/767] Adding: +96895688073
+[12:22:19 AM] ℹ️ Progress: 29% (220/767) - 735s
+[12:22:19 AM] ℹ️ [230/767] Adding: +9689971247
+[12:22:19 AM] ℹ️ [240/767] Adding: +96892808987
+[12:22:19 AM] ℹ️ Progress: 31% (240/767) - 735s
+[12:22:19 AM] ℹ️ [250/767] Adding: +96899509247
+[12:22:19 AM] ℹ️ [260/767] Adding: +96872111965
+[12:22:19 AM] ℹ️ Progress: 34% (260/767) - 735s
+[12:22:19 AM] ℹ️ [270/767] Adding: +96898075979
+[12:22:19 AM] ℹ️ [280/767] Adding: +96896132314
+[12:22:19 AM] ℹ️ Progress: 37% (280/767) - 735s
+[12:22:19 AM] ℹ️ [290/767] Adding: +96899473632
+[12:22:19 AM] ℹ️ [300/767] Adding: +96892848067
+[12:22:19 AM] ℹ️ Progress: 39% (300/767) - 735s
+[12:22:19 AM] ℹ️ [310/767] Adding: +96892282186
+[12:22:19 AM] ℹ️ [320/767] Adding: +96891465144
+[12:22:19 AM] ℹ️ Progress: 42% (320/767) - 735s
+[12:22:19 AM] ℹ️ [330/767] Adding: +96890969657
+[12:22:19 AM] ℹ️ [340/767] Adding: +96892848302
+[12:22:19 AM] ℹ️ Progress: 44% (340/767) - 735s
+[12:22:19 AM] ℹ️ [350/767] Adding: +96898832842
+[12:22:19 AM] ℹ️ [360/767] Adding: +96898105097
+[12:22:19 AM] ℹ️ Progress: 47% (360/767) - 735s
+[12:22:19 AM] ℹ️ [370/767] Adding: +96893367656
+[12:22:19 AM] ℹ️ [380/767] Adding: +96898264908
+[12:22:19 AM] ℹ️ Progress: 50% (380/767) - 735s
+[12:22:19 AM] ℹ️ [390/767] Adding: +96897213757
+[12:22:19 AM] ℹ️ [400/767] Adding: +96891732525
+[12:22:19 AM] ℹ️ Progress: 52% (400/767) - 735s
+[12:22:19 AM] ℹ️ [410/767] Adding: +96898967537
+[12:22:19 AM] ℹ️ [420/767] Adding: +96893674009
+[12:22:19 AM] ℹ️ Progress: 55% (420/767) - 735s
+[12:22:19 AM] ℹ️ [430/767] Adding: +96893590935
+[12:22:19 AM] ℹ️ [440/767] Adding: +96892828605
+[12:22:19 AM] ℹ️ Progress: 57% (440/767) - 735s
+[12:22:19 AM] ℹ️ [450/767] Adding: +96896700150
+[12:22:19 AM] ℹ️ [460/767] Adding: +96890973760
+[12:22:19 AM] ℹ️ Progress: 60% (460/767) - 735s
+[12:22:19 AM] ℹ️ [470/767] Adding: +96878047803
+[12:22:19 AM] ℹ️ [480/767] Adding: +96899592848
+[12:22:19 AM] ℹ️ Progress: 63% (480/767) - 735s
+[12:22:19 AM] ℹ️ [490/767] Adding: +96891393376
+[12:22:19 AM] ℹ️ [500/767] Adding: +96896104598
+[12:22:19 AM] ℹ️ Progress: 65% (500/767) - 735s
+[12:22:19 AM] ℹ️ [510/767] Adding: +96897985129
+[12:22:19 AM] ℹ️ [520/767] Adding: +96896222193
+[12:22:19 AM] ℹ️ Progress: 68% (520/767) - 735s
+[12:22:19 AM] ℹ️ [530/767] Adding: +96898123545
+[12:22:19 AM] ℹ️ [540/767] Adding: +96892327119
+[12:22:19 AM] ℹ️ Progress: 70% (540/767) - 735s
+[12:22:19 AM] ℹ️ [550/767] Adding: +96892676314
+[12:22:19 AM] ℹ️ [560/767] Adding: +96897201991
+[12:22:19 AM] ℹ️ Progress: 73% (560/767) - 735s
+[12:22:19 AM] ℹ️ [570/767] Adding: +96892681317
+[12:22:19 AM] ℹ️ [580/767] Adding: +96899092250
+[12:22:19 AM] ℹ️ Progress: 76% (580/767) - 735s
+[12:22:19 AM] ℹ️ [590/767] Adding: +96896728279
+[12:22:19 AM] ℹ️ [600/767] Adding: +96892515686
+[12:22:19 AM] ℹ️ Progress: 78% (600/767) - 735s
+[12:22:19 AM] ℹ️ [610/767] Adding: +96893828360
+[12:22:19 AM] ℹ️ [620/767] Adding: +96896009531
+[12:22:19 AM] ℹ️ Progress: 81% (620/767) - 735s
+[12:22:19 AM] ℹ️ [630/767] Adding: +96891772122
+[12:22:19 AM] ℹ️ [640/767] Adding: +96891926352
+[12:22:19 AM] ℹ️ Progress: 83% (640/767) - 735s
+[12:22:20 AM] ℹ️ [650/767] Adding: +96897015225
+[12:22:20 AM] ℹ️ [660/767] Adding: +96895847066
+[12:22:20 AM] ℹ️ Progress: 86% (660/767) - 735s
+[12:22:20 AM] ℹ️ [670/767] Adding: +96892460141
+[12:22:20 AM] ℹ️ [680/767] Adding: +96894184111
+[12:22:20 AM] ℹ️ Progress: 89% (680/767) - 735s
+[12:22:20 AM] ℹ️ [690/767] Adding: +96895266134
+[12:22:20 AM] ℹ️ [700/767] Adding: +96877226122
+[12:22:20 AM] ℹ️ Progress: 91% (700/767) - 735s
+[12:22:20 AM] ℹ️ [710/767] Adding: +96892923601
+[12:22:20 AM] ℹ️ [720/767] Adding: +96894206256
+[12:22:20 AM] ℹ️ Progress: 94% (720/767) - 735s
+[12:22:20 AM] ℹ️ [730/767] Adding: +96897400741
+[12:22:20 AM] ℹ️ [740/767] Adding: +96899378664
+[12:22:20 AM] ℹ️ Progress: 96% (740/767) - 735s
+[12:22:20 AM] ℹ️ [750/767] Adding: +96892400738
+[12:22:20 AM] ℹ️ [760/767] Adding: +96891746239
+[12:22:20 AM] ℹ️ Progress: 99% (760/767) - 735s
