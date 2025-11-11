@@ -1,0 +1,12 @@
+const fs = require('fs');
+const p = 'c:/Users/khuza/Academy-Goal/debug_index_script.js';
+const s = fs.readFileSync(p, 'utf8');
+const count = (c) => (s.split(c).length - 1);
+console.log('backticks:', count('`'));
+console.log("single quotes:", count("'"));
+console.log('double quotes:', count('"'));
+console.log('braces { }:', count('{'), count('}'));
+console.log('parens ( ):', count('('), count(')'));
+console.log('brackets [ ]:', count('['), count(']'));
+console.log('\n--- tail (last 400 chars) ---\n');
+console.log(s.slice(-400));
